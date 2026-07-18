@@ -20,7 +20,10 @@ module Airtable
       @buckets_mutex = Mutex.new
     end
 
-    # Block until a request slot is available for the given base.
+    # Blocks until a request slot is available for the given base.
+    #
+    # @param base_id [String] the base id the request targets
+    # @return [void]
     def wait!(base_id)
       bucket = bucket_for(base_id)
       bucket.wait!

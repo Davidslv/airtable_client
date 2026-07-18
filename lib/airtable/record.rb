@@ -1,19 +1,42 @@
 module Airtable
 
+  # A single Airtable record: a set of fields plus (once persisted) an id.
+  #
+  # Attributes are readable by original column name, underscored symbol, or
+  # generated accessor method:
+  #
+  #   record = Airtable::Record.new('Full Name' => 'Sarah Jaine')
+  #   record['Full Name']  # => "Sarah Jaine"
+  #   record[:full_name]   # => "Sarah Jaine"
+  #   record.full_name     # => "Sarah Jaine"
+  #
+  # Writing back to the API uses {#fields}, which preserves the original
+  # column-name capitalisation.
   class Record
+    # @param attrs [Hash] field name => value; include +id+ for an
+    #   already-persisted record
     def initialize(attrs={})
       override_attributes!(attrs)
     end
 
+    # @return [String, nil] the record id, nil until persisted
     def id; @attrs[:id]; end
+
+    # @param val [String] the record id
     def id=(val); @attrs[:id] = val; end
 
-    # Return given attribute based on name or blank otherwise
+    # Reads an attribute by column name or underscored symbol.
+    #
+    # @param name [String, Symbol]
+    # @return [Object] the value, or +""+ when the attribute is absent
     def [](name)
       @attrs.has_key?(to_key(name)) ? @attrs[to_key(name)] : ""
     end
 
-    # Set the given attribute to value
+    # Sets an attribute, defining an accessor method for it when possible.
+    #
+    # @param name [String, Symbol]
+    # @param value [Object]
     def []=(name, value)
       @column_keys << name
       @attrs[to_key(name)] = value
@@ -24,22 +47,29 @@ module Airtable
       "#<Airtable::Record #{attributes.map { |a, v| ":#{a}=>#{v.inspect}" }.join(", ")}>"
     end
 
-    # Hash of attributes with underscored column names
+    # @return [Hash{Symbol => Object}] attributes keyed by underscored symbol
     def attributes; @attrs; end
 
-    # Removes old and add new attributes for the record
+    # Replaces all attributes. Called by {Table#create} and {Table#update}
+    # with the API response.
+    #
+    # @param attrs [Hash] field name => value
     def override_attributes!(attrs={})
       @column_keys = attrs.keys
       @attrs = attrs.to_h { |k, v| [to_key(k), v] }
       @attrs.each_key { |k| define_accessor(k) }
     end
 
-    # Hash with keys based on airtable original column names
+    # @return [Hash] attributes keyed by the original column names, as sent
+    #   in API request bodies
     def fields
       @column_keys.to_h { |k| [k, @attrs[to_key(k)]] }
     end
 
-    # Airtable will complain if we pass an 'id' as part of the request body.
+    # {#fields} without the id in any spelling — Airtable rejects an +id+
+    # inside a request body.
+    #
+    # @return [Hash] attributes safe to send in an update request
     def fields_for_update
       fields.reject { |k, _| to_key(k) == :id }
     end

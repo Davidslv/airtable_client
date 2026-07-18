@@ -1,10 +1,26 @@
 module Airtable
 
+  # A table in an Airtable base: querying, single-record CRUD, and batch
+  # operations. Obtain instances via {Client#table}.
+  #
+  # Each Table holds its own persistent HTTP connection (opened lazily), so
+  # instances are cheap to create and efficient to reuse — but they must not
+  # be shared across threads. All requests pass through the process-global
+  # {RateLimiter} and retry automatically on HTTP 429/503.
   class Table < Resource
+    # Records fetched per request when paginating with {#all}.
     LIMIT_MAX = 100
 
-    # Fetch all records iterating through offsets until retrieving the entire collection
-    # all(:sort => ["Name", :desc])
+    # Fetches every record in the table, following pagination offsets until
+    # the collection is exhausted (one request per {LIMIT_MAX} records).
+    #
+    # Loads the entire table into memory; for bounded queries use {#select}.
+    #
+    # @param options [Hash] the same options as {#records}
+    # @return [Array<Record>] every record in the table
+    # @raise [Error] when the API returns an error
+    # @example
+    #   table.all(sort: ["Name", :asc])
     def all(options={})
       offset = nil
       results = []
@@ -17,9 +33,22 @@ module Airtable
       results
     end
 
-    # Fetch records from the sheet given the list options
-    # Options: limit = 100, offset = "as345g", sort = ["Name", "asc"]
-    # records(:sort => ["Name", :desc], :limit => 50, :offset => "as345g")
+    # Fetches one page of records.
+    #
+    # @param options [Hash] query options; any other keys pass through as
+    #   raw query parameters
+    # @option options [Array(String, Symbol)] :sort field name and direction,
+    #   e.g. +["Name", :asc]+
+    # @option options [Integer] :limit maximum records to return (API cap 100)
+    # @option options [String] :offset pagination offset from a previous
+    #   {RecordSet#offset}
+    # @option options [Array<String>] :fields only return these fields
+    # @option options [String] :view scope the query to a view
+    # @return [RecordSet] the page of records plus the next pagination offset
+    # @raise [Error] when the API returns an error
+    # @example
+    #   page = table.records(sort: ["Name", :asc], limit: 50)
+    #   more = table.records(offset: page.offset)
     def records(options={})
       options["sortField"], options["sortDirection"] = options.delete(:sort) if options[:sort]
       options['fields[]'] = options.delete(:fields) if options[:fields]
@@ -32,11 +61,22 @@ module Airtable
       RecordSet.new(result)
     end
 
-    # Query for records using a string formula
-    # Options: limit = 100, offset = "as345g", sort = ["Name", "asc"],
-    #          fields = [Name, Email], formula = "Count > 5", view = "Main View"
+    # Queries records, optionally filtered by an Airtable formula.
     #
-    # select(limit: 10, sort: ["Name", "asc"], formula: "Order < 2")
+    # @param options [Hash] query options; any other keys pass through as
+    #   raw query parameters
+    # @option options [String] :formula an Airtable formula, sent as
+    #   +filterByFormula+ — escape user input with
+    #   {Airtable.escape_formula_value}
+    # @option options [Array(String, Symbol)] :sort field name and direction
+    # @option options [Integer] :limit maximum records, sent as +maxRecords+
+    # @option options [Array<String>] :fields only return these fields
+    # @option options [String] :view scope the query to a view
+    # @return [RecordSet] the matching records
+    # @raise [ArgumentError] when +:formula+ is not a String
+    # @raise [Error] when the API returns an error
+    # @example
+    #   table.select(formula: "Active = 1", fields: %w[Name Email], limit: 10)
     def select(options={})
       options['sortField'], options['sortDirection'] = options.delete(:sort) if options[:sort]
       options['maxRecords'] = options.delete(:limit) if options[:limit]
@@ -61,7 +101,12 @@ module Airtable
       raise ArgumentError.new("The value for filter should be a String.")
     end
 
-    # Returns record based given row id
+    # Fetches a single record by id.
+    #
+    # @param id [String] the record id, e.g. +"rec02sKGVIzU65eV2"+
+    # @return [Record, nil] the record, or nil when the response has no id
+    # @raise [Error] when the API returns an error (type +"NOT_FOUND"+ for
+    #   a missing record)
     def find(id)
       request = build_get_request("#{worksheet_url}/#{id}")
       response = perform_request(request)
@@ -71,7 +116,16 @@ module Airtable
       Record.new(result_attributes(result)) if result.is_a?(Hash) && result["id"]
     end
 
-    # Creates a record by posting to airtable
+    # Creates a record.
+    #
+    # @param record [Record] the record to create
+    # @return [Record] the same record, mutated in place with the assigned
+    #   id and any server-computed fields
+    # @raise [Error] when the API returns an error
+    # @example
+    #   record = Airtable::Record.new('Name' => 'Sarah Jaine')
+    #   table.create(record)
+    #   record.id # => "rec03sKOVIzU65eV4"
     def create(record)
       request = build_post_request(worksheet_url, body: { "fields" => record.fields })
       response = perform_request(request)
@@ -84,7 +138,13 @@ module Airtable
       record
     end
 
-    # Replaces record in airtable based on id
+    # Replaces a record (HTTP PUT — destructive). Fields not present on the
+    # given record are cleared server-side; for a partial update use
+    # {#update_record_fields}.
+    #
+    # @param record [Record] a record with an id and the full desired fields
+    # @return [Record] the same record, mutated in place with the response
+    # @raise [Error] when the API returns an error
     def update(record)
       request = build_put_request("#{worksheet_url}/#{record.id}", body: { "fields" => record.fields_for_update })
       response = perform_request(request)
@@ -97,6 +157,15 @@ module Airtable
       record
     end
 
+    # Partially updates a record (HTTP PATCH). Only the given fields change;
+    # everything else is left untouched.
+    #
+    # @param record_id [String] the record id
+    # @param fields_for_update [Hash{String => Object}] field name => new value
+    # @return [Record] a new Record built from the response
+    # @raise [Error] when the API returns an error
+    # @example
+    #   table.update_record_fields('rec123', 'Email' => 'new@example.com')
     def update_record_fields(record_id, fields_for_update)
       request = build_patch_request("#{worksheet_url}/#{record_id}", body: { "fields" => fields_for_update })
       response = perform_request(request)
@@ -108,7 +177,11 @@ module Airtable
       Record.new(result_attributes(result))
     end
 
-    # Deletes record in table based on id
+    # Deletes a record by id.
+    #
+    # @param id [String] the record id
+    # @return [Hash] the API response, e.g. +{"deleted" => true, "id" => ...}+
+    # @raise [Error] when the API returns an error
     def destroy(id)
       request = build_delete_request("#{worksheet_url}/#{id}")
       response = perform_request(request)
@@ -118,9 +191,17 @@ module Airtable
       result
     end
 
-    # Batch create records. Accepts an array of Record objects, auto-chunks
-    # into groups of Airtable.configuration.batch_size (default 10). Returns
-    # a BatchResult with successes and failures for partial failure handling.
+    # Creates records in bulk, auto-chunking into groups of
+    # {Configuration#batch_size} (default 10) — one request per chunk.
+    #
+    # Does not raise on per-chunk API errors; inspect the returned
+    # {BatchResult} for partial failures.
+    #
+    # @param records [Array<Record>] the records to create
+    # @return [BatchResult] successes and failures across all chunks
+    # @example
+    #   result = table.create_batch(records)
+    #   result.failures.each { |f| warn "#{f[:record].inspect}: #{f[:error].message}" }
     def create_batch(records)
       batch_operation(records) do |chunk|
         body = { "records" => chunk.map { |r| { "fields" => r.fields } } }
@@ -128,8 +209,11 @@ module Airtable
       end
     end
 
-    # Batch update records via PATCH (partial update). Each record must have
-    # an id. Auto-chunks like create_batch. Returns a BatchResult.
+    # Partially updates records in bulk (HTTP PATCH), auto-chunking like
+    # {#create_batch}.
+    #
+    # @param records [Array<Record>] records to update; each must have an id
+    # @return [BatchResult] successes and failures across all chunks
     def update_batch(records)
       batch_operation(records) do |chunk|
         body = { "records" => chunk.map { |r| { "id" => r.id, "fields" => r.fields_for_update } } }
@@ -137,8 +221,10 @@ module Airtable
       end
     end
 
-    # Batch delete records by ID. Accepts an array of record ID strings.
-    # Auto-chunks like create_batch. Returns a BatchResult.
+    # Deletes records in bulk by id, auto-chunking like {#create_batch}.
+    #
+    # @param record_ids [Array<String>] ids of the records to delete
+    # @return [BatchResult] successes and failures across all chunks
     def destroy_batch(record_ids)
       batch_result = BatchResult.new
       record_ids = Array(record_ids)
@@ -167,10 +253,19 @@ module Airtable
       batch_result
     end
 
-    # Upsert records. Find-or-create in a single call using Airtable's
-    # performUpsert parameter. Accepts an array of Record objects and an
-    # array of field names to merge on. Returns a BatchResult with
-    # created_record_ids indicating which records were newly created.
+    # Upserts records — find-or-create in one call via Airtable's
+    # +performUpsert+. Existing records matching on the merge fields are
+    # updated; the rest are created. Auto-chunks like {#create_batch}.
+    #
+    # @param records [Array<Record>] the records to upsert
+    # @param fields_to_merge_on [Array<String>] 1–3 field names used to match
+    #   existing records
+    # @return [BatchResult] all resulting records in
+    #   {BatchResult#successes}, with {BatchResult#created_record_ids}
+    #   listing the ones that were newly created
+    # @example
+    #   result = table.upsert(records, fields_to_merge_on: ['Email'])
+    #   result.created_record_ids # => ids created rather than updated
     def upsert(records, fields_to_merge_on:)
       batch_result = BatchResult.new
       records = Array(records)

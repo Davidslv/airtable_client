@@ -5,11 +5,14 @@ require 'openssl'
 require 'delegate'
 
 module Airtable
-  # Escape a value for safe interpolation into Airtable formula strings.
-  # Airtable formulas use single-quoted strings. This method escapes
-  # backslashes and single quotes, then wraps in single quotes.
+  # Escapes a value for safe interpolation into an Airtable formula string.
+  # Airtable formulas use single-quoted strings; this escapes backslashes
+  # and single quotes, then wraps the value in single quotes. Always use it
+  # when a formula includes user input.
   #
-  # Usage:
+  # @param value [#to_s] the raw value
+  # @return [String] the quoted, escaped formula literal
+  # @example
   #   formula = "{Email} = #{Airtable.escape_formula_value(user.email)}"
   #   table.select(formula: formula)
   def self.escape_formula_value(value)

@@ -1,12 +1,24 @@
 module Airtable
 
-  # Contains records and the offset after a record query
+  # One page of query results: the records plus the pagination offset for
+  # the next page. Delegates array behaviour to {#records}, so it can be
+  # iterated and indexed directly.
+  #
+  # @example
+  #   page = table.records(limit: 50)
+  #   page.each { |record| ... }
+  #   next_page = table.records(offset: page.offset) if page.offset
   class RecordSet < SimpleDelegator
 
-    attr_reader :records, :offset
+    # @return [Array<Record>] the records in this page
+    attr_reader :records
 
-    # results = { "records" => [{ ... }], "offset" => "abc5643" }
-    # response from records api
+    # @return [String, nil] pass to the next query's +offset:+ option to
+    #   fetch the following page; nil on the last page
+    attr_reader :offset
+
+    # @param results [Hash] a parsed list-records response,
+    #   e.g. +{ "records" => [...], "offset" => "itr..." }+
     def initialize(results)
       # Parse records
       @records = results && results["records"] ?

@@ -1,8 +1,30 @@
 
 module Airtable
+  # Raised for every Airtable API error. Carries the Airtable error type and
+  # the HTTP status, so callers can branch on the failure mode.
+  #
+  # Note that HTTP 429 and 503 are retried automatically (up to 3 attempts)
+  # before this is raised.
+  #
+  # @example
+  #   begin
+  #     table.find('recMissing')
+  #   rescue Airtable::Error => e
+  #     e.type         # => "NOT_FOUND"
+  #     e.status_code  # => 404
+  #   end
   class Error < StandardError
 
-    attr_reader :message, :type, :status_code
+    # @return [String, nil] human-readable message from the API
+    attr_reader :message
+
+    # @return [String, nil] Airtable's error type when the response includes
+    #   one (e.g. +"UNKNOWN_COLUMN_NAME"+), otherwise classified from the
+    #   status code via {STATUS_CODE_ERROR_TYPES}
+    attr_reader :type
+
+    # @return [Integer, nil] the HTTP status code
+    attr_reader :status_code
 
     # Maps HTTP status codes to named error types, matching the official airtable.js error handler.
     # Used as a fallback when the response body doesn't include a type.
@@ -16,7 +38,9 @@ module Airtable
       503 => 'SERVICE_UNAVAILABLE'
     }.freeze
 
-    # {"error"=>{"type"=>"UNKNOWN_COLUMN_NAME", "message"=>"Could not find fields foo"}}
+    # @param error_hash [Hash] the API's error object,
+    #   e.g. +{"type" => "UNKNOWN_COLUMN_NAME", "message" => "..."}+
+    # @param status_code [Integer, nil] the HTTP status code
     def initialize(error_hash, status_code: nil)
       @message = error_hash['message']
       @type = error_hash['type']
@@ -24,11 +48,15 @@ module Airtable
       super(@message)
     end
 
-    # Build an Error from a raw HTTP status code and response body.
+    # Builds an Error from a raw HTTP status code and response body.
     # Attempts JSON parse first; falls back to classifying by status code.
-    # The type from the JSON body takes precedence over the status code mapping,
-    # because Airtable returns specific types (e.g. UNKNOWN_COLUMN_NAME) that
-    # are more informative than the generic status-code-based type.
+    # The type from the JSON body takes precedence over the status code
+    # mapping, because Airtable returns specific types (e.g.
+    # UNKNOWN_COLUMN_NAME) that are more informative.
+    #
+    # @param status_code [Integer]
+    # @param body [String, nil] the raw response body
+    # @return [Error]
     def self.from_response(status_code, body)
       error_hash = parse_error_body(body)
       error_hash['type'] ||= STATUS_CODE_ERROR_TYPES.fetch(status_code, 'UNKNOWN_ERROR')
