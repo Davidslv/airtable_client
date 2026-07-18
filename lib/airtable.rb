@@ -3,7 +3,6 @@ require 'json'
 require 'uri'
 require 'openssl'
 require 'delegate'
-require 'active_support/core_ext/hash'
 
 module Airtable
   # Escape a value for safe interpolation into Airtable formula strings.

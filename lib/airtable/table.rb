@@ -68,7 +68,7 @@ module Airtable
       result = parse_response(response)
       log_response(response, 'GET', parsed_result: result)
       check_and_raise_error(result, status_code: response.code.to_i)
-      Record.new(result_attributes(result)) if result.present? && result["id"]
+      Record.new(result_attributes(result)) if result.is_a?(Hash) && result["id"]
     end
 
     # Creates a record by posting to airtable
@@ -254,7 +254,7 @@ module Airtable
     end
 
     def result_attributes(res)
-      res["fields"].merge("id" => res["id"]) if res.present? && res["id"]
+      res["fields"].merge("id" => res["id"]) if res.is_a?(Hash) && res["id"]
     end
 
     def worksheet_url
