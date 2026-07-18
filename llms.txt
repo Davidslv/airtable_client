@@ -8,6 +8,7 @@ Install with `gem 'airtable-rb'`, then `require 'airtable'`. Authenticate with a
 
 - [README](README.md): Overview, quick start, and feature summary
 - [Getting started](docs/getting-started.md): Install, tokens, reading/writing records, batch ops, upsert, formula escaping, configuration
+- [How-to recipes](docs/how-to.md): Rails/Sidekiq usage, testing your app with WebMock, pagination, handling partial batch failures
 - [Architecture](docs/architecture.md): Components, the request pipeline, design rationale, thread-safety contract, known limits
 
 ## API reference
