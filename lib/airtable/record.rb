@@ -71,6 +71,8 @@ module Airtable
     end
 
     def define_accessor(name)
+      return if self.class.method_defined?(name)
+
       self.class.send(:define_method, name) { @attrs[name] }
     end
 
