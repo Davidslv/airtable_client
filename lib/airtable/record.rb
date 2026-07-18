@@ -5,8 +5,8 @@ module Airtable
       override_attributes!(attrs)
     end
 
-    def id; @attrs["id"]; end
-    def id=(val); @attrs["id"] = val; end
+    def id; @attrs[:id]; end
+    def id=(val); @attrs[:id] = val; end
 
     # Return given attribute based on name or blank otherwise
     def [](name)
@@ -30,17 +30,19 @@ module Airtable
     # Removes old and add new attributes for the record
     def override_attributes!(attrs={})
       @column_keys = attrs.keys
-      @attrs = HashWithIndifferentAccess.new(Hash[attrs.map { |k, v| [ to_key(k), v ] }])
-      @attrs.map { |k, v| define_accessor(k) }
+      @attrs = attrs.to_h { |k, v| [to_key(k), v] }
+      @attrs.each_key { |k| define_accessor(k) }
     end
 
     # Hash with keys based on airtable original column names
     def fields
-      HashWithIndifferentAccess.new(Hash[@column_keys.map { |k| [ k, @attrs[to_key(k)] ] }])
+      @column_keys.to_h { |k| [k, @attrs[to_key(k)]] }
     end
 
     # Airtable will complain if we pass an 'id' as part of the request body.
-    def fields_for_update; fields.except(:id); end
+    def fields_for_update
+      fields.reject { |k, _| to_key(k) == :id }
+    end
 
     def method_missing(name, *args, &blk)
       # Accessor for attributes
@@ -69,6 +71,8 @@ module Airtable
     end
 
     def define_accessor(name)
+      return if self.class.method_defined?(name)
+
       self.class.send(:define_method, name) { @attrs[name] }
     end
 

@@ -1,139 +1,171 @@
-# Airtable Ruby Client
+# airtable-rb
 
-Easily connect to [airtable](https://airtable.com) data using ruby with access to all of the airtable features.
+[![CI](https://github.com/Davidslv/airtable-rb/actions/workflows/ci.yml/badge.svg)](https://github.com/Davidslv/airtable-rb/actions/workflows/ci.yml)
 
-# Note on library status
+A resilient Ruby client for the [Airtable Web API](https://airtable.com/developers/web/api/introduction) with **zero runtime dependencies**.
 
-We are currently transitioning this gem to be supported by
-Airtable. We will maintain it moving forward, but until we fully
-support it, it will stay in the status of "community libraries". At
-that time we will remove this notice and add a "ruby" section to the
-API docs.
+Built on the Ruby standard library (`Net::HTTP`), with the operational behaviour you need when Airtable sits in a production path:
+
+- **Persistent connections** — each table keeps a keep-alive connection, reconnecting transparently when it drops
+- **Client-side rate limiting** — a thread-safe sliding-window limiter holds you under Airtable's 5 requests/second/base cap instead of bouncing off 429s
+- **Automatic retries** — HTTP 429/503 responses retry up to 3 times with exponential backoff and full jitter
+- **Error classification** — every API error raises `Airtable::Error` with a `type` (matching [airtable.js](https://github.com/Airtable/airtable.js) naming) and `status_code`
+- **Batch operations** — create/update/delete in bulk with automatic 10-record chunking and per-record partial-failure reporting
+- **Upsert** — find-or-create in one call via Airtable's `performUpsert`
+- **Pluggable observability** — bring your own logger and metrics via `Airtable.configure`
 
 ## Installation
 
-Add this line to your application's Gemfile:
-
-    gem 'airtable'
-
-And then execute:
-
-    $ bundle
-
-Or install it yourself as:
-
-    $ gem install airtable
-
-## Usage
-
-### Creating a Client
-
-First, be sure to register for an [airtable](https://airtable.com) account, create a data worksheet and [get an api key](https://airtable.com/account). Now, setup your Airtable client:
+Add to your Gemfile:
 
 ```ruby
-# Pass in api key to client
-@client = Airtable::Client.new("keyPCx5W")
+gem 'airtable-rb'
 ```
 
-Your API key carries the same privileges as your user account, so be sure to keep it secret!
+Or install directly:
 
-### Accessing a Table
+```console
+$ gem install airtable-rb
+```
 
-Now we can access any table in our Airsheet account by referencing the [API docs](https://airtable.com/api):
+Requires Ruby 3.1+.
+
+## Authentication
+
+Create a [personal access token](https://airtable.com/create/tokens) with the scopes you need (typically `data.records:read` and `data.records:write`) and access to your base. Keep it out of source control — read it from the environment:
 
 ```ruby
-# Pass in the app key and table name
-@table = @client.table("appPo84QuCy2BPgLk", "Table Name")
+require 'airtable'
+
+client = Airtable::Client.new(ENV.fetch('AIRTABLE_ACCESS_TOKEN'))
+table  = client.table('appXXXXXXXXXXXXXX', 'Table Name')
 ```
 
-### Querying Records
-
-Once you have access to a table from above, we can query a set of records in the table with:
+## Reading records
 
 ```ruby
-@records = @table.records
+# One page (up to 100 records), with sorting
+records = table.records(sort: ['Name', :asc], limit: 50)
+records.first[:name]  # => "Bill Lowry"
+records.offset        # => pagination offset for the next page
+
+# Every record in the table (paginates for you)
+all = table.all(sort: ['Name', :asc])
+
+# Filter with a formula, select specific fields, scope to a view
+active = table.select(
+  formula: 'Active = 1',
+  fields: %w[Name Email],
+  view: 'Main View',
+  sort: ['Order', 'asc']
+)
+
+# A single record by id
+record = table.find('rec02sKGVIzU65eV2')
 ```
 
-We can specify a `sort` order, `limit`, and `offset` as part of our query:
+When interpolating user input into a formula, escape it:
 
 ```ruby
-@records = @table.records(:sort => ["Name", :asc], :limit => 50)
-@records # => [#<Airtable::Record :name=>"Bill Lowry", :email=>"billery@gmail.com">, ...]
-@records.offset #=> "itrEN2TCbrcSN2BMs"
+formula = "{Email} = #{Airtable.escape_formula_value(user_email)}"
+table.select(formula: formula)
 ```
 
-This will return the records based on the query as well as an `offset` for the next round of records. We can then access the contents of any record:
+## Writing records
 
 ```ruby
-@bill = @record.first
-# => #<Airtable::Record :name=>"Bill Lowry", :email=>"billery@gmail.com", :id=>"rec02sKGVIzU65eV1">
-@bill[:id] # => "rec02sKGVIzU65eV2"
-@bill[:name] # => "Bill Lowry"
-@bill[:email] # => "billery@gmail.com"
+# Create
+record = Airtable::Record.new(name: 'Sarah Jaine', email: 'sarah@jaine.com')
+table.create(record)
+record.id  # => "rec03sKOVIzU65eV4"
+
+# Full replace (PUT)
+record[:email] = 'sarahjaine@updated.com'
+table.update(record)
+
+# Partial update (PATCH) — only the given fields change
+table.update_record_fields('rec03sKOVIzU65eV4', 'Email' => 'new@example.com')
+
+# Delete
+table.destroy('rec03sKOVIzU65eV4')
 ```
 
-Note that you can only request a maximimum of 100 records in a single query. To retrieve more records, use the "batch" feature below.
+## Batch operations
 
-### Batch Querying All Records
-
-We can also query all records in the table through a series of batch requests with:
+Batch methods chunk into groups of 10 (the API maximum per request) and return an `Airtable::BatchResult` instead of raising on partial failure:
 
 ```ruby
-@records = @table.all(:sort => ["Name", :asc])
+records = names.map { |n| Airtable::Record.new(name: n) }
+result  = table.create_batch(records)
+
+result.successes  # => [Airtable::Record, ...]
+result.failures   # => [[record, Airtable::Error], ...]
+
+table.update_batch(records)      # PATCH, records need ids
+table.destroy_batch(record_ids)  # by id
 ```
 
-This executes a variable number of network requests (100 records per batch) to retrieve all records in a sheet.
-
-We can also use  `select` method to query based on specific conditions using `formula` parameter
+### Upsert
 
 ```ruby
-@records = @table.select(sort: ["Order", "asc"], formula: "Active = 1")
+result = table.upsert(records, fields_to_merge_on: ['Email'])
+result.created_record_ids  # ids that were newly created rather than updated
 ```
 
-This will return all the records that has `Active` column value as `true` from table.
+## Error handling
 
-
-### Finding a Record
-
-Records can be queried by `id` using the `find` method on a table:
+API failures raise `Airtable::Error`:
 
 ```ruby
-@record = @table.find("rec02sKGVIzU65eV2")
-# => #<Airtable::Record :name=>"Bill Lowry", :email=>"billery@gmail.com", :id=>"rec02sKGVIzU65eV1">
+begin
+  table.find('recDoesNotExist')
+rescue Airtable::Error => e
+  e.type         # => "NOT_FOUND" (Airtable's type when given, else classified from the status)
+  e.status_code  # => 404
+  e.message      # => "Record not found"
+end
 ```
 
-### Inserting Records
+Types follow airtable.js: `AUTHENTICATION_REQUIRED` (401), `NOT_AUTHORIZED` (403), `NOT_FOUND` (404), `INVALID_REQUEST` (422), `TOO_MANY_REQUESTS` (429), `SERVER_ERROR` (500), `SERVICE_UNAVAILABLE` (503). Note that 429/503 are retried automatically before they ever raise.
 
-Records can be inserted using the `create` method on a table:
+## Configuration
 
 ```ruby
-@record = Airtable::Record.new(:name => "Sarah Jaine", :email => "sarah@jaine.com")
-@table.create(@record)
-# => #<Airtable::Record :name=>"Sarah Jaine", :email=>"sarah@jaine.com", :id=>"rec03sKOVIzU65eV4">
+Airtable.configure do |config|
+  # Anything responding to debug/info/warn. Without one, info/warn lines
+  # go to $stderr and debug (connection lifecycle) is suppressed.
+  config.logger = Logger.new($stdout)
+
+  # Called after every API response — wire up metrics here.
+  config.on_request = lambda do |event|
+    # event: { status_code:, table:, http_method:, duration_ms:,
+    #          request_body_size:, response_body_size:,
+    #          error_type:, error_message: }
+    StatsD.increment('airtable.request', tags: ["status:#{event[:status_code]}"])
+  end
+end
 ```
 
-### Updating Records
+## Thread safety
 
-Records can be updated using the `update` method on a table:
+- `Airtable::Table` holds a persistent connection and is **not** thread-safe — give each thread its own instance.
+- The rate limiter is process-global, thread-safe, and shared across all tables keyed by base, so concurrent threads collectively respect the 5 rps/base limit.
 
-```ruby
-@record[:email] = "sarahjaine@updated.com"
-@table.update(record)
-# => #<Airtable::Record :name=>"Sarah Jaine", :email=>"sarahjaine@updated.com", :id=>"rec03sKOVIzU65eV4">
+## Documentation
+
+- [Getting started](docs/getting-started.md) — the guided tour
+- [Architecture](docs/architecture.md) — how the gem is built and why
+- [Airtable Web API reference](docs/api/) — the official API contract, extracted locally
+
+## Development
+
+```console
+$ bundle install
+$ bundle exec rake   # runs the minitest suite (WebMock — no live API calls)
 ```
 
-### Deleting Records
+See [CONTRIBUTING.md](CONTRIBUTING.md) for conventions and [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
 
-Records can be destroyed using the `destroy` method on a table:
+## Acknowledgements
 
-```ruby
-@table.destroy(record)
-```
-
-## Contributing
-
-1. Fork it ( https://github.com/nesquena/airtable-ruby/fork )
-2. Create your feature branch (`git checkout -b my-new-feature`)
-3. Commit your changes (`git commit -am 'Add some feature'`)
-4. Push to the branch (`git push origin my-new-feature`)
-5. Create a new Pull Request
+Forked from [nesquena/airtable-ruby](https://github.com/nesquena/airtable-ruby) by Nathan Esquenazi and Alexander Sorokin, then substantially reworked: HTTParty replaced with persistent `Net::HTTP`, rate limiting, retries, error classification, batch/upsert support, and the removal of all runtime dependencies. Released under the [MIT License](LICENSE.txt).
