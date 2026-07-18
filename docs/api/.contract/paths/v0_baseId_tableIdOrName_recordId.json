@@ -1,0 +1,482 @@
+{
+  "delete": {
+    "description": "Deletes a single record",
+    "operationId": "delete-record",
+    "parameters": [],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success Response",
+                "summary": "Success response",
+                "value": {
+                  "deleted": true,
+                  "id": "rec560UJdUtocSouk"
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "deleted": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "id": {
+                  "description": "Record ID",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "deleted"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "data.records:write"
+        ]
+      }
+    ],
+    "summary": "Delete record",
+    "tags": [
+      "record"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ]
+  },
+  "get": {
+    "description": "Retrieve a single record. Any \"empty\" fields (e.g. **\"\"**, **[]**, or **false**) in the record will not be returned.\n\n**Note** If we can't locate the record on a given table, the request will fallback to a base wide search and will still return the record if the Record ID is valid and the record is located within the same base.",
+    "operationId": "get-record",
+    "parameters": [
+      {
+        "in": "query",
+        "name": "cellFormat",
+        "schema": {
+          "anyOf": [
+            {
+              "enum": [
+                "json",
+                "string"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The format that should be used for cell values. Supported values are:\n\n - `json:` cells will be formatted as JSON, depending on the field type.\n - `string:` cells will be formatted as user-facing strings, regardless of the field type. The `timeZone` and `userLocale` parameters are required when using `string` as the `cellFormat`.\n\n**Note:** You should not rely on the format of these strings, as it is subject to change.\n\nThe default is `json`.",
+          "x-airtable-hide-null": true
+        }
+      },
+      {
+        "in": "query",
+        "name": "returnFieldsByFieldId",
+        "schema": {
+          "description": "An optional boolean value that lets you return field objects where the key is the field id.\n\nThis defaults to `false`, which returns field objects where the key is the field name.",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "x-airtable-hide-null": true
+        }
+      },
+      {
+        "in": "query",
+        "name": "includeDateDependencyMetadata",
+        "schema": {
+          "description": "An optional boolean value that returns linked record cell values as objects instead of record IDs.\n\nWhen `true`, all linked record fields return an array of objects with an `id` property.\nLinked record fields configured for date dependencies include an optional\n`dateDependencyMetadata` object with `dependencyType` and `buffer` fields (when date dependencies are configured\nin fixed mode).\nWhen `false` or unset, linked record fields return an array of record ID strings.\n\nThis defaults to `false`.",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "x-airtable-hide-null": true
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success Response",
+                "summary": "Success response",
+                "value": {
+                  "createdTime": "2022-09-12T21:03:48.000Z",
+                  "fields": {
+                    "Address": "333 Post St",
+                    "Name": "Union Square",
+                    "Visited": true
+                  },
+                  "id": "rec560UJdUtocSouk"
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "createdTime": {
+                  "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                  "type": "string"
+                },
+                "fields": {
+                  "additionalProperties": {
+                    "$ref": "#/components/schemas/Cell-value"
+                  },
+                  "description": "Cell values are keyed by either field name or field ID (conditioned on `returnFieldsByFieldId`).\n\nSee [Cell Values](/api/field-model) for more information on cell value response types.",
+                  "type": "object"
+                },
+                "id": {
+                  "description": "Record ID",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "createdTime",
+                "fields"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "data.records:read"
+        ]
+      }
+    ],
+    "summary": "Get record",
+    "tags": [
+      "record"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ]
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "tableIdOrName",
+      "required": true,
+      "schema": {
+        "pattern": "[^/]+$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "recordId",
+      "required": true,
+      "schema": {
+        "pattern": "rec[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "patch": {
+    "description": "Updates a single record. Table names and table ids can be used interchangeably.\nWe recommend using table IDs so you don't need to modify your API request when your table name changes.\nA **PATCH** request will only update the fields you specify, leaving the rest as they were.\nA **PUT** request will perform a destructive update and clear all unspecified cell values.\n\nYour request body should include a **fields** property whose value is an object containing your record's cell values, keyed by either field name or field id.\n\nAutomatic data conversion for update actions can be enabled via **typecast** parameter. The Airtable API will perform best-effort automatic data conversion\nfrom string values if the **typecast** parameter is passed in. Automatic conversion is disabled by default to ensure data integrity,\nbut it may be helpful for integrating with 3rd party data sources.",
+    "operationId": "update-record",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success response post": {
+              "description": "Success Response Post",
+              "summary": "Success response post",
+              "value": {
+                "fields": {
+                  "Address": "1 Ferry Building",
+                  "Name": "Ferry Building",
+                  "Visited": true
+                }
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "fields": {
+                "additionalProperties": {},
+                "type": "object"
+              },
+              "returnFieldsByFieldId": {
+                "description": "An optional boolean value that lets you return field objects keyed by the field id.\n\nThis defaults to `false`, which returns field objects where the key is the field name.",
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "x-airtable-hide-null": true
+              },
+              "typecast": {
+                "description": "The Airtable API will perform best-effort automatic data conversion from string values\nif the typecast parameter is passed in. Automatic conversion is disabled by default to\nensure data integrity, but it may be helpful for integrating with 3rd party data sources.",
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "x-airtable-hide-null": true
+              }
+            },
+            "required": [
+              "fields"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response post": {
+                "description": "Success Response Post",
+                "summary": "Success response post",
+                "value": {
+                  "createdTime": "2022-09-12T21:03:48.000Z",
+                  "fields": {
+                    "Address": "1 Ferry Building",
+                    "Name": "Ferry Building",
+                    "Visited": true
+                  },
+                  "id": "rec3lbPRG4aVqkeOQ"
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "createdTime": {
+                  "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                  "type": "string"
+                },
+                "details": {
+                  "properties": {
+                    "message": {
+                      "const": "partialSuccess",
+                      "type": "string"
+                    },
+                    "reasons": {
+                      "items": {
+                        "enum": [
+                          "attachmentsFailedUploading",
+                          "attachmentUploadRateIsTooHigh"
+                        ],
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "reasons"
+                  ],
+                  "type": "object"
+                },
+                "fields": {
+                  "additionalProperties": {
+                    "$ref": "#/components/schemas/Cell-value"
+                  },
+                  "description": "Cell values are keyed by either field name or field ID (conditioned on `returnFieldsByFieldId`).\n\nSee [Cell Values](/api/field-model) for more information on cell value response types.",
+                  "type": "object"
+                },
+                "id": {
+                  "description": "Record ID",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "createdTime",
+                "fields",
+                "id"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "data.records:write"
+        ]
+      }
+    ],
+    "summary": "Update record",
+    "tags": [
+      "record"
+    ],
+    "x-airtable-alternate-request-types": [
+      "put"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ]
+  },
+  "put": {
+    "description": "Updates a single record. Any unspecified fields are **not updated**. Table names and table ids can be used interchangeably.\nWe recommend using table IDs so you don't need to modify your API request when your table name changes.\n\nYour request body should include a **fields** property whose value is an object containing your record's cell values, keyed by either field name or field id.\n\nAutomatic data conversion for update actions can be enabled via **typecast** parameter. The Airtable API will perform best-effort automatic data conversion\nfrom string values if the **typecast** parameter is passed in. Automatic conversion is disabled by default to ensure data integrity,\nbut it may be helpful for integrating with 3rd party data sources.",
+    "operationId": "update-record-put",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success response patch": {
+              "description": "Success Response Patch",
+              "summary": "Success response patch",
+              "value": {
+                "fields": {
+                  "Visited": true
+                }
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "fields": {
+                "additionalProperties": {},
+                "type": "object"
+              },
+              "returnFieldsByFieldId": {
+                "description": "An optional boolean value that lets you return field objects keyed by the field id.\n\nThis defaults to `false`, which returns field objects where the key is the field name.",
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "x-airtable-hide-null": true
+              },
+              "typecast": {
+                "description": "The Airtable API will perform best-effort automatic data conversion from string values\nif the typecast parameter is passed in. Automatic conversion is disabled by default to\nensure data integrity, but it may be helpful for integrating with 3rd party data sources.",
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "x-airtable-hide-null": true
+              }
+            },
+            "required": [
+              "fields"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response patch": {
+                "description": "Success Response Patch",
+                "summary": "Success response patch",
+                "value": {
+                  "createdTime": "2022-09-12T21:03:48.000Z",
+                  "fields": {
+                    "Address": "1 Ferry Building",
+                    "Name": "Ferry Building",
+                    "Visited": true
+                  },
+                  "id": "rec3lbPRG4aVqkeOQ"
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "createdTime": {
+                  "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                  "type": "string"
+                },
+                "details": {
+                  "properties": {
+                    "message": {
+                      "const": "partialSuccess",
+                      "type": "string"
+                    },
+                    "reasons": {
+                      "items": {
+                        "enum": [
+                          "attachmentsFailedUploading",
+                          "attachmentUploadRateIsTooHigh"
+                        ],
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "reasons"
+                  ],
+                  "type": "object"
+                },
+                "fields": {
+                  "additionalProperties": {
+                    "$ref": "#/components/schemas/Cell-value"
+                  },
+                  "description": "Cell values are keyed by either field name or field ID (conditioned on `returnFieldsByFieldId`).\n\nSee [Cell Values](/api/field-model) for more information on cell value response types.",
+                  "type": "object"
+                },
+                "id": {
+                  "description": "Record ID",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "createdTime",
+                "fields",
+                "id"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "data.records:write"
+        ]
+      }
+    ],
+    "summary": "Update record (put)",
+    "tags": [
+      "doNotRender"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ]
+  }
+}

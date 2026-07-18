@@ -1,0 +1,245 @@
+{
+  "get": {
+    "description": "List groups as [SCIM Groups](https://datatracker.ietf.org/doc/html/rfc7643#section-4.2) objects.\n[SCIM specification for list responses.](https://datatracker.ietf.org/doc/html/rfc7644#section-3.4.2)",
+    "operationId": "list-scim-groups",
+    "parameters": [
+      {
+        "in": "query",
+        "name": "count",
+        "schema": {
+          "description": "Number of groups to return, defaults to all groups.",
+          "type": "number"
+        }
+      },
+      {
+        "in": "query",
+        "name": "filter",
+        "schema": {
+          "description": "The SCIM spec includes additional filter options, but\nwe only support equality filtering by the Group display name, which is the SCIM displayName.",
+          "type": "string"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success response",
+                "summary": "Success response",
+                "value": {
+                  "Resources": [
+                    {
+                      "displayName": "ExampleGroup",
+                      "id": "ugpQ7PJ2boxzMAKFU",
+                      "schemas": [
+                        "urn:ietf:params:scim:schemas:core:2.0:Group"
+                      ]
+                    }
+                  ],
+                  "itemsPerPage": 1,
+                  "schemas": [
+                    "urn:ietf:params:scim:api:messages:2.0:ListResponse"
+                  ],
+                  "startIndex": 1,
+                  "totalResults": 1
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "Resources": {
+                  "items": {
+                    "properties": {
+                      "displayName": {
+                        "description": "Becomes the displayName of the group in Airtable. It must not be in use already.",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "id": {
+                        "description": "A user group ID",
+                        "type": "string"
+                      },
+                      "schemas": {
+                        "description": "A list of schemas, including at least SCIM's core group schema URI.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "schemas",
+                      "id",
+                      "displayName"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "itemsPerPage": {
+                  "type": "number"
+                },
+                "schemas": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "startIndex": {
+                  "description": "Position of the first result from the full list of groups, starting from 1, defaults to 1.",
+                  "type": "number"
+                },
+                "totalResults": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "schemas",
+                "totalResults",
+                "startIndex",
+                "itemsPerPage",
+                "Resources"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.scim.usersAndGroups:manage"
+        ]
+      }
+    ],
+    "summary": "List groups",
+    "tags": [
+      "scim"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken",
+      "userApiKey"
+    ],
+    "x-airtable-is-non-api-domain": true
+  },
+  "parameters": [],
+  "post": {
+    "description": "Create a new group from a [SCIM Group](https://datatracker.ietf.org/doc/html/rfc7643#section-4.2) object.\n\nThis endpoint creates a group with no members. Use the [patch group](/api/patch-scim-group) or [put group](/api/put-scim-group) endpoints to populate the new group with members.",
+    "operationId": "create-scim-group",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Create user group example": {
+              "description": "Newly created group",
+              "summary": "Create user group example",
+              "value": {
+                "displayName": "ExampleGroup",
+                "schemas": [
+                  "urn:ietf:params:scim:schemas:core:2.0:Group"
+                ]
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "displayName": {
+                "description": "Becomes the displayName of the group in Airtable. It must not be in use already.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "schemas": {
+                "description": "A list of schemas, including at least SCIM's core group schema URI.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "schemas",
+              "displayName"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Create user group example": {
+                "description": "Newly created group",
+                "summary": "Create user group example",
+                "value": {
+                  "displayName": "ExampleGroup",
+                  "id": "ugpEOS67LautSwEKM",
+                  "schemas": [
+                    "urn:ietf:params:scim:schemas:core:2.0:Group"
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "displayName": {
+                  "description": "Becomes the displayName of the group in Airtable. It must not be in use already.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "id": {
+                  "description": "A user group ID",
+                  "type": "string"
+                },
+                "schemas": {
+                  "description": "A list of schemas, including at least SCIM's core group schema URI.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "schemas",
+                "id",
+                "displayName"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.scim.usersAndGroups:manage"
+        ]
+      }
+    ],
+    "summary": "Create group",
+    "tags": [
+      "scim"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken",
+      "userApiKey"
+    ],
+    "x-airtable-is-non-api-domain": true
+  }
+}

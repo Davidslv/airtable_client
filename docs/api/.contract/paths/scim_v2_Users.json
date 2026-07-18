@@ -1,0 +1,229 @@
+{
+  "get": {
+    "description": "List users as [SCIM User](https://datatracker.ietf.org/doc/html/rfc7643#section-4.1) objects.\n\nSee the SCIM specification for [list responses](https://datatracker.ietf.org/doc/html/rfc7644#section-3.4.2) for more.",
+    "operationId": "list-scim-users",
+    "parameters": [
+      {
+        "in": "query",
+        "name": "startIndex",
+        "schema": {
+          "description": "Position of the first result from the full list of users, starting from 1,\ndefaults to 1.",
+          "type": "number"
+        }
+      },
+      {
+        "in": "query",
+        "name": "count",
+        "schema": {
+          "description": "Number of users to return, defaults to all users.",
+          "type": "number"
+        }
+      },
+      {
+        "in": "query",
+        "name": "filter",
+        "schema": {
+          "description": "The SCIM spec includes additional filter options, but we only support equality\nfiltering by the Airtable user email, which is the SCIM user name.",
+          "type": "string"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success": {
+                "description": "Success response",
+                "summary": "Success",
+                "value": {
+                  "Resources": [
+                    {
+                      "active": true,
+                      "id": "usrogvSbotRtzdtZW",
+                      "meta": {
+                        "created": "2021-06-02T07:37:19.000Z",
+                        "location": "/scim/v2/Users/usr00000000000000",
+                        "resourceType": "User"
+                      },
+                      "name": {
+                        "familyName": "Jane",
+                        "givenName": "Doe"
+                      },
+                      "schemas": [
+                        "urn:ietf:params:scim:schemas:core:2.0:User"
+                      ],
+                      "userName": "foo@bar.com"
+                    }
+                  ],
+                  "itemsPerPage": 1,
+                  "schemas": [
+                    "urn:ietf:params:scim:api:messages:2.0:ListResponse"
+                  ],
+                  "startIndex": 2,
+                  "totalResults": 3
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "Resources": {
+                  "items": {
+                    "$ref": "#/components/schemas/SCIM-user-schema"
+                  },
+                  "type": "array"
+                },
+                "itemsPerPage": {
+                  "type": "number"
+                },
+                "schemas": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "startIndex": {
+                  "description": "Position of the first result from the full list of groups, starting from 1, defaults to 1.",
+                  "type": "number"
+                },
+                "totalResults": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "schemas",
+                "totalResults",
+                "startIndex",
+                "itemsPerPage",
+                "Resources"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.scim.usersAndGroups:manage"
+        ]
+      }
+    ],
+    "summary": "List users",
+    "tags": [
+      "scim"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken",
+      "userApiKey"
+    ],
+    "x-airtable-is-non-api-domain": true,
+    "x-airtable-override-documentation-billing-plan": [
+      "business",
+      "enterprise",
+      "enterpriseScale"
+    ]
+  },
+  "parameters": [],
+  "post": {
+    "description": "Create a new user from a [SCIM User](https://datatracker.ietf.org/doc/html/rfc7643#section-4.1) object.\n\nThe response is the SCIM user object representing the newly created user.\nOn creation, the user will always be marked active, and the emails array will include a single entry that matches the username.\nSee the [SCIM User schema](https://datatracker.ietf.org/doc/html/rfc7643#section-4.1) for details.\n\n*WARNING*: As the user is provisioned without a password, the use of this endpoint is only intended on environments with SSO Active.\n\n*WARNING*: If your enterprise is not capturing the user's email domain, it is possible this will fail with a conflict against an\nalready created user that is not a member of your enterprise (and this not visible when [listing users](/api/list-scim-users)).  If this occurs, it is recommended you\nadd the user to your enterprise (e.g. add them to a workspace and then claim them).",
+    "operationId": "create-scim-user",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success response": {
+              "description": "Newly created user",
+              "summary": "Success response",
+              "value": {
+                "name": {
+                  "familyName": "Jane",
+                  "givenName": "Doe"
+                },
+                "schemas": [
+                  "urn:ietf:params:scim:schemas:core:2.0:User",
+                  "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User"
+                ],
+                "title": "Manager",
+                "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
+                  "costCenter": "Example cost center",
+                  "department": "Example department",
+                  "division": "Example division",
+                  "manager": {
+                    "displayName": "John Doe",
+                    "value": "foo@bam.com"
+                  },
+                  "organization": "Example organization"
+                },
+                "userName": "foo@bar.com"
+              }
+            }
+          },
+          "schema": {
+            "$ref": "#/components/schemas/SCIM-user-schema"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Newly created user",
+                "summary": "Success response",
+                "value": {
+                  "active": true,
+                  "id": "usrogvSbotRtzdtZW",
+                  "meta": {
+                    "created": "2021-06-02T07:37:19.000Z",
+                    "location": "/scim/v2/Users/usr00000000000000",
+                    "resourceType": "User"
+                  },
+                  "name": {
+                    "familyName": "Jane",
+                    "givenName": "Doe"
+                  },
+                  "schemas": [
+                    "urn:ietf:params:scim:schemas:core:2.0:User"
+                  ],
+                  "userName": "foo@bar.com"
+                }
+              }
+            },
+            "schema": {
+              "$ref": "#/components/schemas/SCIM-user-schema"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.scim.usersAndGroups:manage"
+        ]
+      }
+    ],
+    "summary": "Create user",
+    "tags": [
+      "scim"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken",
+      "userApiKey"
+    ],
+    "x-airtable-is-non-api-domain": true,
+    "x-airtable-override-documentation-billing-plan": [
+      "business",
+      "enterprise",
+      "enterpriseScale"
+    ]
+  }
+}

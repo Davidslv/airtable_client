@@ -1,0 +1,99 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "workspaceId",
+      "required": true,
+      "schema": {
+        "pattern": "[0-9a-zA-Z]{17}$",
+        "type": "string"
+      }
+    }
+  ],
+  "post": {
+    "description": "Update [sharing restrictions settings](https://support.airtable.com/docs/workspace-sharing-restrictions) for the workspace.",
+    "operationId": "update-workspace-restrictions",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Example request": {
+              "description": "Example Request",
+              "summary": "Example request",
+              "value": {
+                "inviteCreationRestriction": "onlyOwners"
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "inviteCreationRestriction": {
+                "enum": [
+                  "unrestricted",
+                  "onlyOwners"
+                ],
+                "type": "string"
+              },
+              "shareCreationRestriction": {
+                "enum": [
+                  "unrestricted",
+                  "onlyOwners"
+                ],
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {}
+          }
+        },
+        "description": "200 Response"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Not owner": {
+                "description": "Only a workspace owner can perform this action.",
+                "summary": "Not owner",
+                "value": {
+                  "error": {
+                    "message": "You are not permitted to perform this operation",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "403 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases:write"
+        ]
+      }
+    ],
+    "summary": "Update workspace restrictions",
+    "tags": [
+      "workspace"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ],
+    "x-airtable-override-documentation-scopes-and-user-role": {
+      "userRoleMarkdown": "Workspace creator"
+    }
+  }
+}

@@ -1,0 +1,458 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "enterpriseAccountId",
+      "required": true,
+      "schema": {
+        "pattern": "ent[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "userId",
+      "required": true,
+      "schema": {
+        "pattern": "usr[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "post": {
+    "description": "Unshare a user from all enterprise workspaces, bases, interfaces, and user groups. If applicable, the user will also have their admin access revoked.\n\nReturns lists of unsharing and sharing actions performed as part of the user removal.",
+    "operationId": "remove-user-from-enterprise",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success Response": {
+              "description": "Success Response",
+              "summary": "Success Response",
+              "value": {
+                "replacementOwnerId": "usrL2PNC5o3H4lBEi"
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "isDryRun": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "x-airtable-hide-null": true
+              },
+              "removeFromDescendants": {
+                "description": "If true, removes the user from descendant enterprise accounts as well.\nOnly enterprise accounts with the Enterprise Hub feature enabled have descendant enterprise accounts.",
+                "type": "boolean"
+              },
+              "replacementOwnerId": {
+                "anyOf": [
+                  {
+                    "description": "A user ID",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "If the user is the sole owner of any workspaces, you must specify a\nreplacementOwnerId to be added as the new owner of such workspaces. If the\nuser is not the sole owner of any workspaces, replacementOwnerId is optional\nand will be ignored if provided.",
+                "x-airtable-hide-null": true
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success Response": {
+                "description": "Success Response",
+                "summary": "Success Response",
+                "value": {
+                  "shared": {
+                    "workspaces": [
+                      {
+                        "deletedTime": null,
+                        "permissionLevel": "owner",
+                        "userId": "usrL2PNC5o3H4lBEi",
+                        "workspaceId": "wsp00000000000000",
+                        "workspaceName": "Workspace name"
+                      }
+                    ]
+                  },
+                  "unshared": {
+                    "bases": [
+                      {
+                        "baseId": "app00000000000000",
+                        "baseName": "Base name",
+                        "deletedTime": null,
+                        "formerPermissionLevel": "create",
+                        "userId": "usr00000000000000"
+                      }
+                    ],
+                    "interfaces": [
+                      {
+                        "baseId": "app00000000000000",
+                        "deletedTime": null,
+                        "formerPermissionLevel": "create",
+                        "interfaceId": "pgb00000000000000",
+                        "interfaceName": "Interface name",
+                        "userId": "usr00000000000000"
+                      }
+                    ],
+                    "workspaces": [
+                      {
+                        "deletedTime": null,
+                        "formerPermissionLevel": "owner",
+                        "userId": "usr00000000000000",
+                        "workspaceId": "wsp00000000000000",
+                        "workspaceName": "Workspace name"
+                      }
+                    ]
+                  },
+                  "wasUserRemovedAsAdmin": true
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "shared": {
+                  "description": "A list of JSON objects representing workspaces that replacementOwnerId was shared to.",
+                  "properties": {
+                    "workspaces": {
+                      "items": {
+                        "properties": {
+                          "deletedTime": {
+                            "anyOf": [
+                              {
+                                "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "enterpriseAccountId": {
+                            "description": "Only returned when removeFromDescendants is true",
+                            "type": "string"
+                          },
+                          "permissionLevel": {
+                            "enum": [
+                              "none",
+                              "read",
+                              "comment",
+                              "edit",
+                              "create",
+                              "owner"
+                            ],
+                            "type": "string"
+                          },
+                          "userId": {
+                            "description": "A user ID",
+                            "type": "string"
+                          },
+                          "workspaceId": {
+                            "type": "string"
+                          },
+                          "workspaceName": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "workspaceId",
+                          "workspaceName",
+                          "permissionLevel",
+                          "deletedTime"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "workspaces"
+                  ],
+                  "type": "object"
+                },
+                "unshared": {
+                  "description": "A list of JSON objects representing workspaces, bases, and interfaces the user was\nunshared from.",
+                  "properties": {
+                    "bases": {
+                      "items": {
+                        "properties": {
+                          "baseId": {
+                            "description": "Base ID, a unique identifier for a base.",
+                            "type": "string"
+                          },
+                          "baseName": {
+                            "type": "string"
+                          },
+                          "deletedTime": {
+                            "anyOf": [
+                              {
+                                "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "enterpriseAccountId": {
+                            "description": "Only returned when removeFromDescendants is true",
+                            "type": "string"
+                          },
+                          "formerPermissionLevel": {
+                            "enum": [
+                              "none",
+                              "read",
+                              "comment",
+                              "edit",
+                              "create",
+                              "owner"
+                            ],
+                            "type": "string"
+                          },
+                          "userId": {
+                            "description": "A user ID",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "baseId",
+                          "baseName",
+                          "userId",
+                          "formerPermissionLevel",
+                          "deletedTime"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "interfaces": {
+                      "items": {
+                        "properties": {
+                          "baseId": {
+                            "description": "Base ID, a unique identifier for a base.",
+                            "type": "string"
+                          },
+                          "deletedTime": {
+                            "anyOf": [
+                              {
+                                "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "enterpriseAccountId": {
+                            "description": "Only returned when removeFromDescendants is true",
+                            "type": "string"
+                          },
+                          "formerPermissionLevel": {
+                            "enum": [
+                              "none",
+                              "read",
+                              "comment",
+                              "edit",
+                              "create",
+                              "owner"
+                            ],
+                            "type": "string"
+                          },
+                          "interfaceId": {
+                            "type": "string"
+                          },
+                          "interfaceName": {
+                            "type": "string"
+                          },
+                          "userId": {
+                            "description": "A user ID",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "interfaceId",
+                          "baseId",
+                          "interfaceName",
+                          "userId",
+                          "formerPermissionLevel",
+                          "deletedTime"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "workspaces": {
+                      "items": {
+                        "properties": {
+                          "deletedTime": {
+                            "anyOf": [
+                              {
+                                "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "enterpriseAccountId": {
+                            "description": "Only returned when removeFromDescendants is true",
+                            "type": "string"
+                          },
+                          "formerPermissionLevel": {
+                            "enum": [
+                              "none",
+                              "read",
+                              "comment",
+                              "edit",
+                              "create",
+                              "owner"
+                            ],
+                            "type": "string"
+                          },
+                          "userId": {
+                            "description": "A user ID",
+                            "type": "string"
+                          },
+                          "workspaceId": {
+                            "type": "string"
+                          },
+                          "workspaceName": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "workspaceId",
+                          "workspaceName",
+                          "userId",
+                          "formerPermissionLevel",
+                          "deletedTime"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "interfaces",
+                    "bases",
+                    "workspaces"
+                  ],
+                  "type": "object"
+                },
+                "wasUserRemovedAsAdmin": {
+                  "description": "If removeFromDescendants is true, this field represents whether the user was removed\nas an admin of this enterprise account or its descendants.",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "shared",
+                "unshared",
+                "wasUserRemovedAsAdmin"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Cannot perform action on self": {
+                "description": "You are not permitted to perform this operation on yourself. If necessary, another admin should do it.",
+                "summary": "Cannot perform action on self",
+                "value": {
+                  "error": {
+                    "message": "You are not permitted to perform this operation on yourself",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              },
+              "Email not verified": {
+                "description": "replacementOwnerId, if required, must correspond to a verified user account.",
+                "summary": "Email not verified",
+                "value": {
+                  "error": {
+                    "message": "Replacement owner must have verified email",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              },
+              "Enterprise invite restrictions": {
+                "description": "replacementOwnerId, if required, must abide by the enteprise account's invite restrictions.",
+                "summary": "Enterprise invite restrictions",
+                "value": {
+                  "error": {
+                    "message": "You cannot use that replacementOwnerId because of this enterprise account's invite restrictions",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              },
+              "Removing replacement owner": {
+                "description": "TBD",
+                "summary": "Removing replacement owner",
+                "value": {
+                  "error": {
+                    "message": "Replacement owner must be different from the users being removed",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              },
+              "Removing sole owner": {
+                "description": "If the user is the sole owner of a workspace, replacementOwnerId must be provided in the request body.",
+                "summary": "Removing sole owner",
+                "value": {
+                  "error": {
+                    "message": "Replacement owner is required if to-be-removed users are the sole owners on workspace(s)",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              },
+              "Replacement owner not found": {
+                "description": "TBD",
+                "summary": "Replacement owner not found",
+                "value": {
+                  "error": {
+                    "message": "No user with that replacementOwnerId could be found",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "403 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.user:write"
+        ]
+      }
+    ],
+    "summary": "Remove user from enterprise",
+    "tags": [
+      "enterprise"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ]
+  }
+}

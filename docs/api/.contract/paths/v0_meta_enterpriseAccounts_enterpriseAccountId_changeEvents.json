@@ -1,0 +1,384 @@
+{
+  "get": {
+    "description": "Retrieve change events for enterprise bases. These change events are available for 14 days from the date of the event.\n\nThis endpoint requires change events to be enabled for your enterprise account and toggled on in your enterprise admin panel. Please contact your account team or support to start this process. Events are generated only after you turn change events on in your admin panel.",
+    "operationId": "change-events",
+    "parameters": [
+      {
+        "in": "query",
+        "name": "startTime",
+        "schema": {
+          "description": "Earliest change event to retrieve (inclusive), in ISO 8601 date time format. Optional.",
+          "type": "string"
+        }
+      },
+      {
+        "in": "query",
+        "name": "endTime",
+        "schema": {
+          "description": "Latest change event to retrieve (exclusive), in ISO 8601 date time format. Optional.",
+          "type": "string"
+        }
+      },
+      {
+        "in": "query",
+        "name": "pageSize",
+        "schema": {
+          "description": "The number of records per page. Maximum value of 100; defaults to 10.",
+          "type": "number"
+        }
+      },
+      {
+        "in": "query",
+        "name": "offset",
+        "schema": {
+          "description": "If there may be more to retrieve, an **offset** is returned.\nPass the **offset** to the next call to retrieve the next page. Do not pass **offset** when retrieving the first page.",
+          "type": "string"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success Response",
+                "summary": "Success response",
+                "value": {
+                  "events": [
+                    {
+                      "actor": {
+                        "type": "user",
+                        "user": {
+                          "email": "foo@bar.com",
+                          "id": "usrL2PNC5o3H4lBEi",
+                          "name": "Jane Doe"
+                        }
+                      },
+                      "context": {
+                        "baseId": "appLkNDICXNqxSDhG"
+                      },
+                      "eventTimestamp": "2022-02-01T21:25:05.663Z",
+                      "id": "01FYFFDE39BDDBC0HWK51R6GPF",
+                      "objectId": "appLkNDICXNqxSDhG",
+                      "objectType": "base",
+                      "origin": {
+                        "ipAddress": "1.2.3.4"
+                      },
+                      "payload": {
+                        "data": {
+                          "changedTablesById": {
+                            "tbltp8DGLhqbUmjK1": {
+                              "changedFieldsById": {
+                                "fldoi0c3GaRQJ3xnI": {
+                                  "current": {
+                                    "name": "new name"
+                                  },
+                                  "previous": {
+                                    "name": "previous name"
+                                  }
+                                }
+                              },
+                              "changedMetadata": {
+                                "current": {
+                                  "description": "table description",
+                                  "name": "table name"
+                                },
+                                "previous": {
+                                  "description": "previous name",
+                                  "name": "previous name"
+                                }
+                              },
+                              "changedRecordsById": {
+                                "rec560UJdUtocSouk": {
+                                  "current": {
+                                    "cellValuesByFieldId": {
+                                      "fldgdCnvrkNsrWnDn": [
+                                        {
+                                          "id": "rec560UJdUtocSouk",
+                                          "name": "Record primary column value"
+                                        }
+                                      ],
+                                      "fldoi0c3GaRQJ3xnI": "Updated hello world"
+                                    }
+                                  },
+                                  "previous": {
+                                    "cellValuesByFieldId": {
+                                      "fldgdCnvrkNsrWnDn": null,
+                                      "fldoi0c3GaRQJ3xnI": "Hello world"
+                                    }
+                                  }
+                                }
+                              },
+                              "changedRecordsMetadataById": {
+                                "rec560UJdUtocSouk": {
+                                  "changedCommentsById": {
+                                    "comB5z37Mg9zaEPw6": {
+                                      "current": {
+                                        "text": "updated comment text"
+                                      },
+                                      "previous": {
+                                        "text": "previous comment text"
+                                      }
+                                    }
+                                  },
+                                  "createdCommentsById": {
+                                    "comB5z37Mg9zaEPw6": {
+                                      "text": "comment text"
+                                    }
+                                  },
+                                  "destroyedCommentIds": [
+                                    "comB5z37Mg9zaEPw6"
+                                  ]
+                                }
+                              },
+                              "createdFieldsById": {
+                                "fldoi0c3GaRQJ3xnI": {
+                                  "name": "new name",
+                                  "type": "number"
+                                }
+                              },
+                              "createdRecordsById": {
+                                "rec560UJdUtocSouk": {
+                                  "cellValuesByFieldId": {
+                                    "fldoi0c3GaRQJ3xnI": "Hello world"
+                                  },
+                                  "createdTime": "2022-02-01T21:25:05.663Z"
+                                }
+                              },
+                              "destroyedFieldIds": [
+                                "fldoi0c3GaRQJ3xnI"
+                              ]
+                            }
+                          },
+                          "createdTablesById": {
+                            "tbltp8DGLhqbUmjK1": {
+                              "fieldsById": {
+                                "fldoi0c3GaRQJ3xnI": {
+                                  "name": "Name",
+                                  "type": "singleLineText"
+                                }
+                              },
+                              "metadata": {
+                                "description": "new table description",
+                                "name": "new table"
+                              },
+                              "recordsById": {
+                                "rec560UJdUtocSouk": {
+                                  "cellValuesByFieldId": {
+                                    "fldoi0c3GaRQJ3xnI": "Hello world"
+                                  },
+                                  "createdTime": "2022-02-01T21:25:05.663Z"
+                                }
+                              },
+                              "recordsMetadataById": {
+                                "rec560UJdUtocSouk": {
+                                  "commentsById": {
+                                    "comB5z37Mg9zaEPw6": {
+                                      "text": "comment text"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "destroyedTableIds": [
+                            "tbltp8DGLhqbUmjK1"
+                          ]
+                        },
+                        "version": "v0"
+                      },
+                      "timestamp": "2022-02-01T21:25:05.663Z",
+                      "type": "base_modified"
+                    }
+                  ],
+                  "offset": "01FYET2W5BGQ24DXT5C4AG36PR"
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "events": {
+                  "description": "Events are returned newest to oldest.",
+                  "items": {
+                    "properties": {
+                      "actor": {
+                        "$ref": "#/components/schemas/Change-events-actor",
+                        "description": "The actor that caused the change event. Note that this could be a user or an internal system."
+                      },
+                      "context": {
+                        "description": "Additional context about the change event.",
+                        "properties": {
+                          "actionId": {
+                            "type": "string"
+                          },
+                          "applicationId": {
+                            "description": "Deprecated. Use `baseId` instead.",
+                            "type": "string"
+                          },
+                          "baseId": {
+                            "description": "Base ID, a unique identifier for a base.",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "baseId"
+                        ],
+                        "type": "object"
+                      },
+                      "eventTimestamp": {
+                        "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "objectId": {
+                        "description": "ID of the affected object.",
+                        "type": "string"
+                      },
+                      "objectType": {
+                        "const": "base",
+                        "description": "Type of the affected object. Currently only 'base'.",
+                        "type": "string"
+                      },
+                      "origin": {
+                        "description": "Contains additional information about the request origin, including IP address.",
+                        "properties": {
+                          "ipAddress": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "ipAddress"
+                        ],
+                        "type": "object"
+                      },
+                      "payload": {
+                        "description": "Payload of base changes. This captures changes to base's schema, cell values, attachment URLs, and record comments.\n\nEach **created\\***, **destroyed\\***, **changed\\*** field is optional.\n\nRefer to [field types](/api/field-model) for more information about cell value payloads.",
+                        "properties": {
+                          "data": {
+                            "$ref": "#/components/schemas/Change-events-data"
+                          },
+                          "version": {
+                            "const": "v0",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "version",
+                          "data"
+                        ],
+                        "type": "object"
+                      },
+                      "timestamp": {
+                        "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                        "type": "string"
+                      },
+                      "type": {
+                        "description": "The type of event. **base_modified** is currently the only value.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "timestamp",
+                      "eventTimestamp",
+                      "actor",
+                      "origin",
+                      "type",
+                      "context",
+                      "objectId",
+                      "objectType",
+                      "payload"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "offset": {
+                  "description": "Pagination token. Pass this value as the **offset** query parameter to retrieve the next page.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "events"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Invalid offset": {
+                "description": "Invalid **offset**. See error message for exact reason.",
+                "summary": "Invalid offset",
+                "value": {
+                  "error": {
+                    "message": "Offset token is invalid for this query",
+                    "type": "INVALID_OFFSET_VALUE"
+                  }
+                }
+              },
+              "Invalid pageSize": {
+                "description": "Invalid **pageSize**. See error message for exact reason.",
+                "summary": "Invalid pageSize",
+                "value": {
+                  "error": {
+                    "message": "Maximum pageSize is 100",
+                    "type": "INVALID_PAGE_SIZE_ARGUMENT"
+                  }
+                }
+              },
+              "Invalid time": {
+                "description": "Invalid **startTime** or **endTime**. See error message for exact reason.",
+                "summary": "Invalid time",
+                "value": {
+                  "error": {
+                    "message": "startTime cannot be same or after endTime",
+                    "type": "INVALID_TIME_RANGE"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "422 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.changeEvents:read"
+        ]
+      }
+    ],
+    "summary": "Change events",
+    "tags": [
+      "changeEvents"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ],
+    "x-airtable-override-documentation-billing-plan": [
+      "enterpriseScale"
+    ]
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "enterpriseAccountId",
+      "required": true,
+      "schema": {
+        "pattern": "ent[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ]
+}

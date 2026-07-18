@@ -1,0 +1,100 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "tableIdOrName",
+      "required": true,
+      "schema": {
+        "pattern": "[^/]+$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "apiEndpointSyncId",
+      "required": true,
+      "schema": {
+        "pattern": "[0-9a-zA-Z]{8}$",
+        "type": "string"
+      }
+    }
+  ],
+  "post": {
+    "description": "Syncs raw CSV data into a Sync API table.\nYou must first set up a sync from a base (instructions in this [support article](https://support.airtable.com/docs/airtable-sync-integration-api-endpoint)).\nThe **apiEndpointSyncId** in the path parameters can be found in the setup flow when\ncreating a new Sync API table, or from the synced table settings.\n\nThe CSV data can contain up to 10k rows, 500 columns, and the HTTP request's size is limited to 2 MB.\n\nUp to 10k rows will be synced per sync run. If you send two requests that each contain a CSV with\n10k rows before a sync run occurs, then only 10k rows will be synced.\n\nThere is a rate limit of 20 requests, per 5 minutes, per base for this endpoint.",
+    "operationId": "post-sync-api-endpoint",
+    "requestBody": {
+      "content": {
+        "text/csv": {
+          "examples": {
+            "Success example": {
+              "description": "CSV sync example",
+              "summary": "Success example",
+              "value": {
+                "rawCsv": "column1,column2\nrow1-column1,row1-column2\nrow2-column1,row2-column2"
+              }
+            }
+          },
+          "schema": {
+            "properties": {},
+            "required": [],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "text/csv": {
+            "examples": {},
+            "schema": {
+              "properties": {
+                "success": {
+                  "const": true,
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "success"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "data.records:write",
+          "schema.bases:write"
+        ]
+      }
+    ],
+    "summary": "Sync CSV data",
+    "tags": [
+      "record"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken"
+    ],
+    "x-airtable-override-documentation-billing-plan": [
+      "pro",
+      "enterprise",
+      "enterpriseScale"
+    ],
+    "x-airtable-override-documentation-scopes-and-user-role": {
+      "userRoleMarkdown": "Base creator"
+    }
+  }
+}

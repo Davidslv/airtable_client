@@ -1,0 +1,154 @@
+{
+  "delete": {
+    "description": "Delete a view.",
+    "operationId": "delete-view",
+    "parameters": [],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "null"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases:write"
+        ]
+      }
+    ],
+    "summary": "Delete view",
+    "tags": [
+      "view"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ],
+    "x-airtable-override-documentation-scopes-and-user-role": {
+      "userRoleMarkdown": "Base editor"
+    }
+  },
+  "get": {
+    "description": "Get basic information of base view.",
+    "operationId": "get-view-metadata",
+    "parameters": [
+      {
+        "in": "query",
+        "name": "include",
+        "schema": {
+          "description": "If specified, additional fields to include in the `views` object response; currently, this list only allows a single literal value `visibleFieldIds` (for views of type `grid` only)",
+          "items": {
+            "const": "visibleFieldIds",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success Response": {
+                "description": "Success Response",
+                "summary": "Success Response",
+                "value": {
+                  "id": "viwQpsuEDqHFqegkp",
+                  "name": "My Grid View",
+                  "personalForUserId": "usrL2PNC5o3H4lBEi",
+                  "type": "grid"
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "personalForUserId": {
+                  "description": "Present if the view is personal for a user.",
+                  "type": "string"
+                },
+                "type": {
+                  "description": "Gantt views have a type of 'block'",
+                  "enum": [
+                    "grid",
+                    "form",
+                    "calendar",
+                    "gallery",
+                    "kanban",
+                    "timeline",
+                    "block"
+                  ],
+                  "type": "string"
+                },
+                "visibleFieldIds": {
+                  "description": "Available on `grid` views only: list of visible (non-hidden) field IDs, when requested with `include` query paremeter",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "type"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases:read"
+        ]
+      }
+    ],
+    "summary": "Get view metadata",
+    "tags": [
+      "view"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ],
+    "x-airtable-override-documentation-billing-plan": []
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "viewId",
+      "required": true,
+      "schema": {
+        "pattern": "viw[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ]
+}

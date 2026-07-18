@@ -1,0 +1,168 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "enterpriseAccountId",
+      "required": true,
+      "schema": {
+        "pattern": "ent[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "post": {
+    "description": "Batch move user groups between two enterprise accounts belonging to the same organization.\n\nThis endpoint can only be used if your enterprise account has the Enterprise Hub feature enabled.\n\nIf the target enterprise account has the invites settings restricted to org unit members, group members who are non-org\nunit members will be removed when the user groups are moved.\n\nFor more information about invites settings, please see [our support article](https://support.airtable.com/docs/settings-airtable-admin-panel#sharing-and-data-in-the-admin-panel).",
+    "operationId": "move-user-groups",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success response": {
+              "description": "Success Response",
+              "summary": "Success response",
+              "value": {
+                "groupIds": [
+                  "ugp1mKGb3KXUyQfOZ",
+                  "ugp1mKGb3KXUyQfOZ",
+                  "ugpR8ZT9KtIgp8Bh3",
+                  "ugp1UdbspZKMrIOjk"
+                ],
+                "targetEnterpriseAccountId": "entUBq2RGdihxl3vU"
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "groupIds": {
+                "description": "ID of the groups to be moved. Up to 100 groupIds can be provided.",
+                "items": {
+                  "description": "A user group ID",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "targetEnterpriseAccountId": {
+                "description": "ID of the target enterprise account of the move. The target enterprise account must be in the same Hub-enabled\norganization as the source enterprise account, and you must have admin rights over the target enterprise account.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "groupIds",
+              "targetEnterpriseAccountId"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success Response",
+                "summary": "Success response",
+                "value": {
+                  "errors": [
+                    {
+                      "id": "ugp1mKGb3KXUyQfOZ",
+                      "message": "Duplicate group",
+                      "type": "DUPLICATE"
+                    },
+                    {
+                      "id": "ugpR8ZT9KtIgp8Bh3",
+                      "message": "Group not found",
+                      "type": "NOT_FOUND"
+                    },
+                    {
+                      "id": "ugp1UdbspZKMrIOjk",
+                      "message": "Group is not managed by the enterprise account",
+                      "type": "INVALID_PERMISSIONS"
+                    }
+                  ],
+                  "movedGroups": [
+                    {
+                      "id": "ugp1mKGb3KXUyQfOZ"
+                    }
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "errors": {
+                  "items": {
+                    "properties": {
+                      "id": {
+                        "description": "A user group ID",
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "type",
+                      "message"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "movedGroups": {
+                  "items": {
+                    "properties": {
+                      "id": {
+                        "description": "A user group ID",
+                        "type": "string"
+                      },
+                      "removedUserIds": {
+                        "description": "A list of group members removed from the group as part of the move.\nOnly returned when the target enterprise account has the invites settings restricted to org unit members.",
+                        "items": {
+                          "description": "A user ID",
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "errors",
+                "movedGroups"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.groups:manage"
+        ]
+      }
+    ],
+    "summary": "Move user groups",
+    "tags": [
+      "userManagement"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "oauthAccessToken"
+    ]
+  }
+}

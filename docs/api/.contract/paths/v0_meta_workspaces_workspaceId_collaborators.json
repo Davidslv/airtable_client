@@ -1,0 +1,171 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "workspaceId",
+      "required": true,
+      "schema": {
+        "pattern": "wsp[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "post": {
+    "description": "Add a new workspace collaborator. Despite the name, this route currently only supports adding one collaborator at a time.",
+    "operationId": "add-workspace-collaborator",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success request": {
+              "description": "Example Request",
+              "summary": "Success request",
+              "value": {
+                "collaborators": [
+                  {
+                    "permissionLevel": "edit",
+                    "user": {
+                      "id": "usr00000000000000"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "collaborators": {
+                "description": "This endpoint accepts two types of collaborators: **individual user** and **group**.",
+                "items": {
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "permissionLevel": {
+                          "$ref": "#/components/schemas/Workspace-Permission-Levels"
+                        },
+                        "user": {
+                          "properties": {
+                            "id": {
+                              "description": "A user ID",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id"
+                          ],
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "permissionLevel",
+                        "user"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "properties": {
+                        "group": {
+                          "properties": {
+                            "id": {
+                              "description": "A user group ID",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id"
+                          ],
+                          "type": "object"
+                        },
+                        "permissionLevel": {
+                          "$ref": "#/components/schemas/Workspace-Permission-Levels"
+                        }
+                      },
+                      "required": [
+                        "group",
+                        "permissionLevel"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "collaborators"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {}
+          }
+        },
+        "description": "200 Response"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Add more than one collaborator": {
+                "description": "This route currently supports adding only one collaborator at a time.",
+                "summary": "Add more than one collaborator",
+                "value": {
+                  "error": {
+                    "message": "You are only permitted to add one collaborator at a time",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              },
+              "Email not verified": {
+                "description": "The userId must correspond to a verified account.",
+                "summary": "Email not verified",
+                "value": {
+                  "error": {
+                    "message": "User must be active and email verified",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              },
+              "Groups cannot be owners": {
+                "description": "Cannot assign a group as a workspace owner.",
+                "summary": "Groups cannot be owners",
+                "value": {
+                  "error": {
+                    "message": "Groups cannot be the owners of a workspace",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "403 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases:write"
+        ]
+      }
+    ],
+    "summary": "Add workspace collaborator",
+    "tags": [
+      "collaborators"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ],
+    "x-airtable-override-documentation-scopes-and-user-role": {
+      "userRoleMarkdown": "Workspace collaborators subject to [sharing restrictions](https://support.airtable.com/docs/workspace-sharing-restrictions)"
+    }
+  }
+}

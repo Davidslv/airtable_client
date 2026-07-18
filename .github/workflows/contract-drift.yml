@@ -1,0 +1,62 @@
+name: Contract drift
+
+# Weekly canary: re-extracts Airtable's published OpenAPI contract and fails
+# if it no longer matches the committed snapshot in docs/api/.contract/.
+# Red here means Airtable changed the documented API, not that the gem broke.
+# On drift, an issue labelled api-drift is opened with the diff (one at a
+# time — no new issue while a previous drift issue is still open).
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.0'
+      - name: Re-extract the live contract
+        run: ruby tools/extract_api_contract.rb
+      - name: Diff against committed snapshot
+        id: diff
+        run: |
+          if git diff --quiet -- docs/api/.contract; then
+            echo "No drift — contract matches the committed snapshot."
+          else
+            git diff --stat -- docs/api/.contract
+            git diff -- docs/api/.contract > /tmp/contract.diff
+            echo "drifted=true" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+      - name: Open drift issue
+        if: failure() && steps.diff.outputs.drifted == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "$(gh issue list --label api-drift --state open --json number --jq '.[0].number')" ]; then
+            echo "An open api-drift issue already exists; not creating another."
+            exit 0
+          fi
+          {
+            echo "The weekly contract check found that Airtable's published OpenAPI contract no longer matches \`docs/api/.contract/\`."
+            echo
+            echo "To update the baseline: \`ruby tools/extract_api_contract.rb\`, review the diff, adjust the gem and \`docs/api/\` if the change affects implemented behaviour, then commit."
+            echo
+            echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            echo '```diff'
+            head -c 60000 /tmp/contract.diff
+            echo '```'
+          } > /tmp/issue-body.md
+          gh issue create \
+            --title "API contract drift detected $(date -u +%Y-%m-%d)" \
+            --label api-drift \
+            --body-file /tmp/issue-body.md

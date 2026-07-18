@@ -1,0 +1,159 @@
+{
+  "get": {
+    "description": "List personal access tokens for users administered by this enterprise account. Only supported for root (organization-level) enterprise accounts; a request for a descendant (org unit) enterprise account returns an error. For enterprise-scoped tokens, resourceAccess.enterpriseAccountId is returned only when the scoped enterprise is the requested root enterprise account or one of its descendants.",
+    "operationId": "list-enterprise-personal-access-tokens",
+    "parameters": [
+      {
+        "in": "query",
+        "name": "includeResources",
+        "schema": {
+          "type": "boolean"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "properties": {
+                "personalAccessTokens": {
+                  "items": {
+                    "properties": {
+                      "createdByUserId": {
+                        "description": "A user ID",
+                        "type": "string"
+                      },
+                      "createdTime": {
+                        "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "resourceAccess": {
+                        "anyOf": [
+                          {
+                            "properties": {
+                              "mode": {
+                                "const": "all",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "mode"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "properties": {
+                              "enterpriseAccountId": {
+                                "type": "string"
+                              },
+                              "mode": {
+                                "const": "enterprise",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "mode"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "properties": {
+                              "mode": {
+                                "const": "specificModelIds",
+                                "type": "string"
+                              },
+                              "resourceModelIds": {
+                                "items": {
+                                  "type": "string"
+                                },
+                                "type": "array"
+                              }
+                            },
+                            "required": [
+                              "mode"
+                            ],
+                            "type": "object"
+                          }
+                        ]
+                      },
+                      "scopes": {
+                        "items": {
+                          "$ref": "#/components/schemas/Scope"
+                        },
+                        "type": "array"
+                      },
+                      "state": {
+                        "enum": [
+                          "active",
+                          "deactivated"
+                        ],
+                        "type": "string"
+                      },
+                      "userId": {
+                        "description": "A user ID",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "state",
+                      "scopes",
+                      "resourceAccess",
+                      "createdTime",
+                      "userId",
+                      "createdByUserId"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "personalAccessTokens"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.user:read"
+        ]
+      }
+    ],
+    "summary": "List personal access tokens",
+    "tags": [
+      "enterprise"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "oauthAccessToken"
+    ],
+    "x-airtable-feature-flagged": [
+      "enterprisePatListingPublicApi"
+    ]
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "enterpriseAccountId",
+      "required": true,
+      "schema": {
+        "pattern": "ent[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ]
+}

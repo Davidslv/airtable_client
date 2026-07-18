@@ -1,0 +1,155 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "enterpriseAccountId",
+      "required": true,
+      "schema": {
+        "pattern": "ent[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "packageId",
+      "required": true,
+      "schema": {
+        "pattern": "pkg[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "post": {
+    "description": "Creates a new base by installing a package template for an enterprise account, and returns the schema for the newly created base.\n\nProvide the packageId as part of the request path and the packageReleaseId in the request body to create a base from a package template. You can retrieve them with the [List packages](/api/list-enterprise-packages) endpoint.\n\nThe package will be installed into a new base, creating all tables, fields, and views defined in the package.",
+    "operationId": "create-base-from-package-enterprise",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success response": {
+              "description": "Success description",
+              "summary": "Success response",
+              "value": {
+                "description": "A new enterprise managed app",
+                "name": "New Enterprise Managed App",
+                "packageReleaseId": "pkrsTB7Ic2RhsA4pe",
+                "workspaceId": "wspmhESAta6clCCwF"
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "description": {
+                "description": "Optional description for the base.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "description": "The name for the new base.",
+                "type": "string"
+              },
+              "packageReleaseId": {
+                "description": "The package release ID to install.",
+                "type": "string"
+              },
+              "workspaceId": {
+                "description": "The workspace where the base will be created.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "workspaceId",
+              "packageReleaseId",
+              "name"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success description",
+                "summary": "Success response",
+                "value": {
+                  "id": "appLkNDICXNqxSDhG",
+                  "tables": [
+                    {
+                      "fields": [
+                        {
+                          "description": "Name of the field",
+                          "id": "fld1VnoyuotSTyxW1",
+                          "name": "Name",
+                          "type": "singleLineText"
+                        },
+                        {
+                          "id": "fldoi0c3GaRQJ3xnI",
+                          "name": "Notes about the field",
+                          "type": "singleLineText"
+                        }
+                      ],
+                      "id": "tbltp8DGLhqbUmjK1",
+                      "name": "New Enterprise Managed App 1",
+                      "primaryFieldId": "fld1VnoyuotSTyxW1",
+                      "views": [
+                        {
+                          "id": "viwQpsuEDqHFqegkp",
+                          "name": "Grid view",
+                          "type": "grid"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "id": {
+                  "description": "Base ID, a unique identifier for a base.",
+                  "type": "string"
+                },
+                "tables": {
+                  "items": {
+                    "$ref": "#/components/schemas/Table-model"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "tables"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.account:write"
+        ]
+      }
+    ],
+    "summary": "Create base from package",
+    "tags": [
+      "enterprise"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "oauthAccessToken"
+    ],
+    "x-airtable-feature-flagged": [
+      "enablePackagesPublicApi"
+    ]
+  }
+}

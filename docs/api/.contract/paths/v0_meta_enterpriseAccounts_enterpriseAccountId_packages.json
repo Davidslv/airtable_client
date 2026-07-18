@@ -1,0 +1,165 @@
+{
+  "get": {
+    "description": "List all packages for an enterprise account",
+    "operationId": "list-enterprise-packages",
+    "parameters": [
+      {
+        "in": "query",
+        "name": "shouldGetAllPackagesInGrid",
+        "schema": {
+          "description": "If true and the enterprise account is the root enterprise account, returns all packages across the entire enterprise grid. Defaults to false.",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "x-airtable-hide-null": true
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success description",
+                "summary": "Success response",
+                "value": {
+                  "packages": [
+                    {
+                      "createdByUserId": "usrL2PNC5o3H4lBEi",
+                      "createdTime": "2022-09-12T21:03:48.000Z",
+                      "description": "A new enterprise managed app for the entire grid.",
+                      "enterpriseAccountId": "entUBq2RGdihxl3vU",
+                      "id": "pkggUqk9xHiC4BeeH",
+                      "installCount": 12,
+                      "lastUpdatedByUserId": "usrsOEchC9xuwRgKk",
+                      "lastUpdatedTime": "2022-11-15T01:02:04.400Z",
+                      "latestReleaseId": "pkrsTB7Ic2RhsA4pe",
+                      "name": "New Enterprise Managed App 1",
+                      "sourceApplicationId": "appLkNDICXNqxSDhG",
+                      "tagline": "A new enterprise managed app",
+                      "type": "appTemplate"
+                    }
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "packages": {
+                  "items": {
+                    "properties": {
+                      "createdByUserId": {
+                        "type": "string"
+                      },
+                      "createdTime": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "enterpriseAccountId": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "installCount": {
+                        "type": "number"
+                      },
+                      "lastUpdatedByUserId": {
+                        "type": "string"
+                      },
+                      "lastUpdatedTime": {
+                        "type": "string"
+                      },
+                      "latestReleaseId": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "sourceApplicationId": {
+                        "type": "string"
+                      },
+                      "tagline": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "latestReleaseId",
+                      "sourceApplicationId",
+                      "enterpriseAccountId",
+                      "name",
+                      "tagline",
+                      "description",
+                      "installCount",
+                      "type",
+                      "createdTime",
+                      "createdByUserId",
+                      "lastUpdatedTime",
+                      "lastUpdatedByUserId"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "packages"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.account:read"
+        ]
+      }
+    ],
+    "summary": "List packages",
+    "tags": [
+      "enterprise"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "oauthAccessToken"
+    ],
+    "x-airtable-feature-flagged": [
+      "enablePackagesPublicApi"
+    ]
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "enterpriseAccountId",
+      "required": true,
+      "schema": {
+        "pattern": "ent[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ]
+}

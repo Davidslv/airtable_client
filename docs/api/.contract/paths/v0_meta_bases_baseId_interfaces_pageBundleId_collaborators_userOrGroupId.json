@@ -1,0 +1,116 @@
+{
+  "delete": {
+    "description": "Delete an interface collaborator. Requires base collaborator access to remove others, but can be used to remove yourself even with interface-only collaborator access.",
+    "operationId": "delete-interface-collaborator",
+    "parameters": [],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {}
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases:write"
+        ]
+      }
+    ],
+    "summary": "Delete interface collaborator",
+    "tags": [
+      "collaborators"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ],
+    "x-airtable-override-documentation-scopes-and-user-role": {
+      "userRoleMarkdown": "Base collaborators subject to [sharing restrictions](https://support.airtable.com/docs/workspace-sharing-restrictions)"
+    }
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "pageBundleId",
+      "required": true,
+      "schema": {
+        "pattern": "pbd[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "userOrGroupId",
+      "required": true,
+      "schema": {
+        "pattern": "usr[0-9a-zA-Z]{14}|ugp[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "patch": {
+    "description": "Use this to update permissions for an interface-only collaborator.",
+    "operationId": "update-interface-collaborator",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "schema": {
+            "properties": {
+              "permissionLevel": {
+                "enum": [
+                  "read",
+                  "comment",
+                  "edit"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "permissionLevel"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {}
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases:write"
+        ]
+      }
+    ],
+    "summary": "Update interface collaborator",
+    "tags": [
+      "collaborators"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ],
+    "x-airtable-override-documentation-scopes-and-user-role": {
+      "userRoleMarkdown": "Base collaborators subject to [sharing restrictions](https://support.airtable.com/docs/workspace-sharing-restrictions)"
+    }
+  }
+}

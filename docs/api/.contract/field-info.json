@@ -1,0 +1,2874 @@
+{
+  "publicColumnTypeSchemas": {
+    "properties": {
+      "aiText": {
+        "properties": {
+          "cellValueExample": {
+            "anyOf": [
+              {
+                "properties": {
+                  "isStale": {
+                    "description": "If the cell should be recomputed due to a dependency change.\nThis can either be a dependent field or the field configuration.",
+                    "type": "boolean"
+                  },
+                  "state": {
+                    "description": "The current state of the cell.",
+                    "enum": [
+                      "empty",
+                      "loading",
+                      "generated"
+                    ],
+                    "type": "string"
+                  },
+                  "value": {
+                    "description": "The value that is shown to the user inside of the cell",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "isStale",
+                  "state",
+                  "value"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "errorType": {
+                    "description": "A short string that describes the error.",
+                    "type": "string"
+                  },
+                  "isStale": {
+                    "description": "If the cell should be recomputed due to a dependency change.\nThis can either be a dependent field or the field configuration.",
+                    "type": "boolean"
+                  },
+                  "state": {
+                    "const": "error",
+                    "description": "Whether the cell is currently in an error state.",
+                    "type": "string"
+                  },
+                  "value": {
+                    "description": "The value that is shown to the user inside of the cell",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "errorType",
+                  "isStale",
+                  "state",
+                  "value"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "options": {
+                "properties": {
+                  "prompt": {
+                    "description": "The prompt that is used to generate the results in the AI field, additional object\ntypes may be added in the future. Currently, this is an array of strings or objects that identify any fields interpolated into the prompt.\n\nThe prompt will not currently be provided if this field config is within another\nfields configuration (like a lookup field)",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "properties": {
+                            "field": {
+                              "properties": {
+                                "fieldId": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "fieldId"
+                              ],
+                              "type": "object"
+                            }
+                          },
+                          "required": [
+                            "field"
+                          ],
+                          "type": "object"
+                        }
+                      ]
+                    },
+                    "type": "array"
+                  },
+                  "referencedFieldIds": {
+                    "description": "The other fields in the record that are used in the ai field\n\nThe referencedFieldIds will not currently be provided if this field config is within another\nfields configuration (like a lookup field)",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              },
+              "type": {
+                "const": "aiText",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "options"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "autoNumber": {
+        "properties": {
+          "cellValueExample": {
+            "type": "number"
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "type": {
+                "const": "autoNumber",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "barcode": {
+        "properties": {
+          "cellValueExample": {
+            "description": "The barcode object may contain the following two properties, both of which are optional.",
+            "properties": {
+              "text": {
+                "description": "Barcode data",
+                "type": "string"
+              },
+              "type": {
+                "description": "Barcode symbology, e.g. \"upce\" or \"code39\"",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "type": "object"
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "type": {
+                "const": "barcode",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "button": {
+        "properties": {
+          "cellValueExample": {
+            "description": "Object providing details about the button configuration.",
+            "properties": {
+              "label": {
+                "description": "Button label",
+                "type": "string"
+              },
+              "url": {
+                "description": "For \"Open URL\" actions, the computed url value",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "label",
+              "url"
+            ],
+            "type": "object"
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "type": {
+                "const": "button",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "checkbox": {
+        "properties": {
+          "cellValueExample": {
+            "const": true,
+            "description": "This field is \"true\" when checked and otherwise empty.\n\nYou can write to the cell with \"false\", but the read value will be still be \"empty\" (unchecked).",
+            "type": "boolean"
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "description": "Bases on a free or plus plan are limited to using the `'check'` icon and `'greenBright'` color.",
+            "properties": {
+              "options": {
+                "properties": {
+                  "color": {
+                    "description": "The color of the checkbox.",
+                    "enum": [
+                      "greenBright",
+                      "tealBright",
+                      "cyanBright",
+                      "blueBright",
+                      "purpleBright",
+                      "pinkBright",
+                      "redBright",
+                      "orangeBright",
+                      "yellowBright",
+                      "grayBright"
+                    ],
+                    "type": "string"
+                  },
+                  "icon": {
+                    "description": "The icon name of the checkbox.",
+                    "enum": [
+                      "check",
+                      "xCheckbox",
+                      "star",
+                      "heart",
+                      "thumbsUp",
+                      "flag",
+                      "dot"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "color",
+                  "icon"
+                ],
+                "type": "object"
+              },
+              "type": {
+                "const": "checkbox",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "options"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "collaborator": {
+        "properties": {
+          "cellValueExample": {
+            "description": "Object providing details about the user collaborator in this field.",
+            "properties": {
+              "email": {
+                "description": "User's email address",
+                "type": "string"
+              },
+              "id": {
+                "description": "User id or group id",
+                "type": "string"
+              },
+              "name": {
+                "description": "User's display name (may be omitted if the user hasn't created an account)",
+                "type": "string"
+              },
+              "permissionLevel": {
+                "description": "User's collaborator permission Level\n\nThis is only included if you're observing a webhooks response.",
+                "enum": [
+                  "none",
+                  "read",
+                  "comment",
+                  "edit",
+                  "create"
+                ],
+                "type": "string"
+              },
+              "profilePicUrl": {
+                "description": "User's profile picture\n\nThis is only included if it exists for the user **and** you're observing a webhooks response.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "options": {
+                "type": "object"
+              },
+              "type": {
+                "const": "singleCollaborator",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "anyOf": [
+              {
+                "properties": {
+                  "id": {
+                    "description": "The user id, group id of the user",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "email": {
+                    "description": "The user's email address",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "email"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample",
+          "writeCellValueExample"
+        ],
+        "type": "object"
+      },
+      "count": {
+        "properties": {
+          "cellValueExample": {
+            "type": "number"
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "options": {
+                "properties": {
+                  "isValid": {
+                    "description": "`false` when recordLinkFieldId is null, e.g. the referenced column was deleted.",
+                    "type": "boolean"
+                  },
+                  "recordLinkFieldId": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "isValid"
+                ],
+                "type": "object"
+              },
+              "type": {
+                "const": "count",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "options"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "createdBy": {
+        "properties": {
+          "cellValueExample": {
+            "description": "Object providing details about the user collaborator in this field.",
+            "properties": {
+              "email": {
+                "description": "User's email address",
+                "type": "string"
+              },
+              "id": {
+                "description": "User id or group id",
+                "type": "string"
+              },
+              "name": {
+                "description": "User's display name (may be omitted if the user hasn't created an account)",
+                "type": "string"
+              },
+              "permissionLevel": {
+                "description": "User's collaborator permission Level\n\nThis is only included if you're observing a webhooks response.",
+                "enum": [
+                  "none",
+                  "read",
+                  "comment",
+                  "edit",
+                  "create"
+                ],
+                "type": "string"
+              },
+              "profilePicUrl": {
+                "description": "User's profile picture\n\nThis is only included if it exists for the user **and** you're observing a webhooks response.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "type": {
+                "const": "createdBy",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "createdTime": {
+        "properties": {
+          "cellValueExample": {
+            "type": "string"
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "options": {
+                "properties": {
+                  "result": {
+                    "anyOf": [
+                      {
+                        "properties": {
+                          "options": {
+                            "properties": {
+                              "dateFormat": {
+                                "properties": {
+                                  "format": {
+                                    "description": "`format` is always provided when reading.\n(`l` for local, `LL` for friendly, `M/D/YYYY` for us, `D/M/YYYY` for european, `YYYY-MM-DD` for iso)",
+                                    "enum": [
+                                      "l",
+                                      "LL",
+                                      "M/D/YYYY",
+                                      "D/M/YYYY",
+                                      "YYYY-MM-DD"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "enum": [
+                                      "local",
+                                      "friendly",
+                                      "us",
+                                      "european",
+                                      "iso"
+                                    ],
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "format"
+                                ],
+                                "type": "object"
+                              }
+                            },
+                            "required": [
+                              "dateFormat"
+                            ],
+                            "type": "object"
+                          },
+                          "type": {
+                            "const": "date",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "options"
+                        ],
+                        "type": "object",
+                        "x-airtable-name": "Date field config",
+                        "x-airtable-redirect-to-relative-path": "field-model#dateonly"
+                      },
+                      {
+                        "properties": {
+                          "options": {
+                            "properties": {
+                              "dateFormat": {
+                                "properties": {
+                                  "format": {
+                                    "description": "`format` is always provided when reading.\n(`l` for local, `LL` for friendly, `M/D/YYYY` for us, `D/M/YYYY` for european, `YYYY-MM-DD` for iso)",
+                                    "enum": [
+                                      "l",
+                                      "LL",
+                                      "M/D/YYYY",
+                                      "D/M/YYYY",
+                                      "YYYY-MM-DD"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "enum": [
+                                      "local",
+                                      "friendly",
+                                      "us",
+                                      "european",
+                                      "iso"
+                                    ],
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "format"
+                                ],
+                                "type": "object"
+                              },
+                              "timeFormat": {
+                                "properties": {
+                                  "format": {
+                                    "enum": [
+                                      "h:mma",
+                                      "HH:mm"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "enum": [
+                                      "12hour",
+                                      "24hour"
+                                    ],
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "format"
+                                ],
+                                "type": "object"
+                              },
+                              "timeZone": {
+                                "$ref": "#/components/schemas/Timezone"
+                              }
+                            },
+                            "required": [
+                              "dateFormat",
+                              "timeFormat",
+                              "timeZone"
+                            ],
+                            "type": "object"
+                          },
+                          "type": {
+                            "const": "dateTime",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "options"
+                        ],
+                        "type": "object",
+                        "x-airtable-name": "Date-time field config",
+                        "x-airtable-redirect-to-relative-path": "field-model#dateandtime"
+                      }
+                    ],
+                    "description": "This will always be a `date` or `dateTime` field config."
+                  }
+                },
+                "type": "object"
+              },
+              "type": {
+                "const": "createdTime",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "options"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "currencyNumber": {
+        "properties": {
+          "cellValueExample": {
+            "type": "number"
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "options": {
+                "properties": {
+                  "precision": {
+                    "description": "Indicates the number of digits shown to the right of the decimal point for this field. (0-7 inclusive)",
+                    "type": "number"
+                  },
+                  "symbol": {
+                    "description": "Currency symbol to use.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "precision",
+                  "symbol"
+                ],
+                "type": "object"
+              },
+              "type": {
+                "const": "currency",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "options"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "dateAndTime": {
+        "properties": {
+          "cellValueExample": {
+            "description": "A date and time.\n\nWhen reading from and writing to a date field, the cell value will always be an\n[ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html)\nformatted date. (Field options specify how it's formatted in the main Airtable UI - format\ncan be used with [moment.js](https://momentjs.com/) to match that.)\n\nWhen using the Airtable.js library you can also use a [Date object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date).\n\nWhen writing to a `dateTime` field configured with a non `utc` or `client` time zone like `America/Los_Angeles`,\nambiguous string inputs like \"2020-09-05T07:00:00\" and \"2020-09-08\" will be interpreted according\nto the `timeZone` of the field instead of `utc`, and nonambiguous string inputs with zone offset like \"2020-09-05T07:00:00.000Z\"\nand \"2020-09-08T00:00:00-07:00\" will be interpreted correctly as the underlying timestamp.",
+            "type": "string"
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "options": {
+                "properties": {
+                  "dateFormat": {
+                    "properties": {
+                      "format": {
+                        "description": "`format` is always provided when reading.\n(`l` for local, `LL` for friendly, `M/D/YYYY` for us, `D/M/YYYY` for european, `YYYY-MM-DD` for iso)",
+                        "enum": [
+                          "l",
+                          "LL",
+                          "M/D/YYYY",
+                          "D/M/YYYY",
+                          "YYYY-MM-DD"
+                        ],
+                        "type": "string"
+                      },
+                      "name": {
+                        "enum": [
+                          "local",
+                          "friendly",
+                          "us",
+                          "european",
+                          "iso"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "format"
+                    ],
+                    "type": "object"
+                  },
+                  "timeFormat": {
+                    "properties": {
+                      "format": {
+                        "enum": [
+                          "h:mma",
+                          "HH:mm"
+                        ],
+                        "type": "string"
+                      },
+                      "name": {
+                        "enum": [
+                          "12hour",
+                          "24hour"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "format"
+                    ],
+                    "type": "object"
+                  },
+                  "timeZone": {
+                    "$ref": "#/components/schemas/Timezone"
+                  }
+                },
+                "required": [
+                  "dateFormat",
+                  "timeFormat",
+                  "timeZone"
+                ],
+                "type": "object"
+              },
+              "type": {
+                "const": "dateTime",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "options"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "properties": {
+              "options": {
+                "properties": {
+                  "dateFormat": {
+                    "properties": {
+                      "format": {
+                        "description": "Format is optional when writing, but it must match\nthe corresponding name if provided.\n\n(`l` for local, `LL` for friendly, `M/D/YYYY` for us, `D/M/YYYY` for european, `YYYY-MM-DD` for iso)",
+                        "enum": [
+                          "l",
+                          "LL",
+                          "M/D/YYYY",
+                          "D/M/YYYY",
+                          "YYYY-MM-DD"
+                        ],
+                        "type": "string"
+                      },
+                      "name": {
+                        "enum": [
+                          "local",
+                          "friendly",
+                          "us",
+                          "european",
+                          "iso"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ],
+                    "type": "object"
+                  },
+                  "timeFormat": {
+                    "properties": {
+                      "format": {
+                        "enum": [
+                          "h:mma",
+                          "HH:mm"
+                        ],
+                        "type": "string"
+                      },
+                      "name": {
+                        "enum": [
+                          "12hour",
+                          "24hour"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ],
+                    "type": "object"
+                  },
+                  "timeZone": {
+                    "$ref": "#/components/schemas/Timezone"
+                  }
+                },
+                "required": [
+                  "dateFormat",
+                  "timeFormat",
+                  "timeZone"
+                ],
+                "type": "object"
+              },
+              "type": {
+                "const": "dateTime",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "options"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample",
+          "writeFieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "dateOnly": {
+        "properties": {
+          "cellValueExample": {
+            "description": "A date.\n\nWhen reading from and writing to a date field, the cell value will always be an\n[ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html)\nformatted date. (Field options specify how it's formatted in the main Airtable UI - format\ncan be used with [moment.js](https://momentjs.com/) to match that.)\n\nThe date format string follows the moment.js structure documented\n[here](https://momentjs.com/docs/#/parsing/string-format/).\n\nWhen using the Airtable.js library you can also use a [Date object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date).",
+            "type": "string"
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "options": {
+                "properties": {
+                  "dateFormat": {
+                    "properties": {
+                      "format": {
+                        "description": "`format` is always provided when reading.\n(`l` for local, `LL` for friendly, `M/D/YYYY` for us, `D/M/YYYY` for european, `YYYY-MM-DD` for iso)",
+                        "enum": [
+                          "l",
+                          "LL",
+                          "M/D/YYYY",
+                          "D/M/YYYY",
+                          "YYYY-MM-DD"
+                        ],
+                        "type": "string"
+                      },
+                      "name": {
+                        "enum": [
+                          "local",
+                          "friendly",
+                          "us",
+                          "european",
+                          "iso"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "format"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "dateFormat"
+                ],
+                "type": "object"
+              },
+              "type": {
+                "const": "date",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "options"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "properties": {
+              "options": {
+                "properties": {
+                  "dateFormat": {
+                    "properties": {
+                      "format": {
+                        "description": "Format is optional when writing, but it must match\nthe corresponding name if provided.\n\n(`l` for local, `LL` for friendly, `M/D/YYYY` for us, `D/M/YYYY` for european, `YYYY-MM-DD` for iso)",
+                        "enum": [
+                          "l",
+                          "LL",
+                          "M/D/YYYY",
+                          "D/M/YYYY",
+                          "YYYY-MM-DD"
+                        ],
+                        "type": "string"
+                      },
+                      "name": {
+                        "enum": [
+                          "local",
+                          "friendly",
+                          "us",
+                          "european",
+                          "iso"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "dateFormat"
+                ],
+                "type": "object"
+              },
+              "type": {
+                "const": "date",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "options"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample",
+          "writeFieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "decimalOrIntegerNumber": {
+        "properties": {
+          "cellValueExample": {
+            "type": "number"
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "options": {
+                "properties": {
+                  "precision": {
+                    "description": "Indicates the number of digits shown to the right of the decimal point for this field. (0-8 inclusive)",
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "precision"
+                ],
+                "type": "object"
+              },
+              "type": {
+                "const": "number",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "options"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "durationNumber": {
+        "properties": {
+          "cellValueExample": {
+            "type": "number"
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "options": {
+                "properties": {
+                  "durationFormat": {
+                    "enum": [
+                      "h:mm",
+                      "h:mm:ss",
+                      "h:mm:ss.S",
+                      "h:mm:ss.SS",
+                      "h:mm:ss.SSS"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "durationFormat"
+                ],
+                "type": "object"
+              },
+              "type": {
+                "const": "duration",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "options"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "emailText": {
+        "properties": {
+          "cellValueExample": {
+            "type": "string"
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "type": {
+                "const": "email",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "foreignKey": {
+        "properties": {
+          "cellValueExample": {
+            "anyOf": [
+              {
+                "items": {
+                  "description": "Record ID",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "items": {
+                  "properties": {
+                    "dateDependencyMetadata": {
+                      "$ref": "#/components/schemas/Date-Dependency-Metadata",
+                      "description": "Date dependency metadata. Only present when the field is configured\nas the predecessor field and date dependencies rescheduling mode is set to 'fixed'."
+                    },
+                    "id": {
+                      "description": "Record ID",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            ],
+            "description": "Array of either linked record IDs or objects with `id` and optional `dateDependencyMetadata`.\nMost APIs will return record IDs by default; some accept an `includeDateDependencyMetadata` query parameter\nto return the second format including date dependency information."
+          },
+          "cellValueV2Example": {
+            "items": {
+              "properties": {
+                "id": {
+                  "description": "Record ID",
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "options": {
+                "properties": {
+                  "inverseLinkFieldId": {
+                    "description": "The ID of the field in the linked table that links back\nto this one",
+                    "type": "string"
+                  },
+                  "isReversed": {
+                    "description": "Whether linked records are rendered in the reverse order from the cell value in the\nAirtable UI (i.e. most recent first).\n\nYou generally do not need to rely on this option.",
+                    "type": "boolean"
+                  },
+                  "linkedTableId": {
+                    "description": "The ID of the table this field links to",
+                    "type": "string"
+                  },
+                  "prefersSingleRecordLink": {
+                    "description": "Whether this field prefers to only have a single linked record. While this preference\nis enforced in the Airtable UI, it is possible for a field that prefers single linked\nrecords to have multiple record links (for example, via copy-and-paste or programmatic\nupdates).",
+                    "type": "boolean"
+                  },
+                  "viewIdForRecordSelection": {
+                    "description": "The ID of the view in the linked table to use when showing\na list of records to select from.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "linkedTableId",
+                  "isReversed",
+                  "prefersSingleRecordLink"
+                ],
+                "type": "object"
+              },
+              "type": {
+                "const": "multipleRecordLinks",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "options"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "description": "Array of linked records IDs from the linked table.",
+            "items": {
+              "description": "Record ID",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "writeFieldConfigExample": {
+            "description": "Creating \"multipleRecordLinks\" fields is supported but updating options for\nexisting \"multipleRecordLinks\" fields is not supported.",
+            "properties": {
+              "options": {
+                "properties": {
+                  "linkedTableId": {
+                    "description": "The ID of the table this field links to",
+                    "type": "string"
+                  },
+                  "viewIdForRecordSelection": {
+                    "description": "The ID of the view in the linked table\nto use when showing a list of records to select from",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "linkedTableId"
+                ],
+                "type": "object"
+              },
+              "type": {
+                "const": "multipleRecordLinks",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "options"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample",
+          "cellValueV2Example",
+          "writeCellValueExample",
+          "writeFieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "formula": {
+        "properties": {
+          "cellValueExample": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "const": true,
+                "type": "boolean"
+              },
+              {
+                "items": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                },
+                "type": "array"
+              }
+            ],
+            "description": "Computed value - Check options.result to know the resulting field type."
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "options": {
+                "properties": {
+                  "formula": {
+                    "description": "The formula including fields referenced by their IDs. For example, LEFT(4, {Birthday})\nin the Airtable.com formula editor will be returned as LEFT(4, {fldXXXXXXXXXXXXXX}) via API.",
+                    "type": "string"
+                  },
+                  "isValid": {
+                    "description": "`false` if the formula contains an error.",
+                    "type": "boolean"
+                  },
+                  "referencedFieldIds": {
+                    "anyOf": [
+                      {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "All fields in the record that are used in the formula."
+                  },
+                  "result": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/Field-type-and-options"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The resulting field type and options returned by the formula. See other field\ntype configs on this page for the possible values. Can be null if invalid."
+                  }
+                },
+                "required": [
+                  "isValid",
+                  "formula",
+                  "referencedFieldIds",
+                  "result"
+                ],
+                "type": "object"
+              },
+              "type": {
+                "const": "formula",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "options"
+            ],
+            "type": "object",
+            "x-airtable-redirect-to-relative-path": "field-model"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "lastModifiedBy": {
+        "properties": {
+          "cellValueExample": {
+            "description": "Object providing details about the user collaborator in this field.",
+            "properties": {
+              "email": {
+                "description": "User's email address",
+                "type": "string"
+              },
+              "id": {
+                "description": "User id or group id",
+                "type": "string"
+              },
+              "name": {
+                "description": "User's display name (may be omitted if the user hasn't created an account)",
+                "type": "string"
+              },
+              "permissionLevel": {
+                "description": "User's collaborator permission Level\n\nThis is only included if you're observing a webhooks response.",
+                "enum": [
+                  "none",
+                  "read",
+                  "comment",
+                  "edit",
+                  "create"
+                ],
+                "type": "string"
+              },
+              "profilePicUrl": {
+                "description": "User's profile picture\n\nThis is only included if it exists for the user **and** you're observing a webhooks response.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "type": {
+                "const": "lastModifiedBy",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "lastModifiedTime": {
+        "properties": {
+          "cellValueExample": {
+            "type": "string"
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "options": {
+                "properties": {
+                  "isValid": {
+                    "description": "False if this formula/field configuation has an error",
+                    "type": "boolean"
+                  },
+                  "referencedFieldIds": {
+                    "anyOf": [
+                      {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The fields to check the last modified time of"
+                  },
+                  "result": {
+                    "anyOf": [
+                      {
+                        "properties": {
+                          "options": {
+                            "properties": {
+                              "dateFormat": {
+                                "properties": {
+                                  "format": {
+                                    "description": "`format` is always provided when reading.\n(`l` for local, `LL` for friendly, `M/D/YYYY` for us, `D/M/YYYY` for european, `YYYY-MM-DD` for iso)",
+                                    "enum": [
+                                      "l",
+                                      "LL",
+                                      "M/D/YYYY",
+                                      "D/M/YYYY",
+                                      "YYYY-MM-DD"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "enum": [
+                                      "local",
+                                      "friendly",
+                                      "us",
+                                      "european",
+                                      "iso"
+                                    ],
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "format"
+                                ],
+                                "type": "object"
+                              }
+                            },
+                            "required": [
+                              "dateFormat"
+                            ],
+                            "type": "object"
+                          },
+                          "type": {
+                            "const": "date",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "options"
+                        ],
+                        "type": "object",
+                        "x-airtable-name": "Date field config",
+                        "x-airtable-redirect-to-relative-path": "field-model#dateonly"
+                      },
+                      {
+                        "properties": {
+                          "options": {
+                            "properties": {
+                              "dateFormat": {
+                                "properties": {
+                                  "format": {
+                                    "description": "`format` is always provided when reading.\n(`l` for local, `LL` for friendly, `M/D/YYYY` for us, `D/M/YYYY` for european, `YYYY-MM-DD` for iso)",
+                                    "enum": [
+                                      "l",
+                                      "LL",
+                                      "M/D/YYYY",
+                                      "D/M/YYYY",
+                                      "YYYY-MM-DD"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "enum": [
+                                      "local",
+                                      "friendly",
+                                      "us",
+                                      "european",
+                                      "iso"
+                                    ],
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "format"
+                                ],
+                                "type": "object"
+                              },
+                              "timeFormat": {
+                                "properties": {
+                                  "format": {
+                                    "enum": [
+                                      "h:mma",
+                                      "HH:mm"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "enum": [
+                                      "12hour",
+                                      "24hour"
+                                    ],
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "format"
+                                ],
+                                "type": "object"
+                              },
+                              "timeZone": {
+                                "$ref": "#/components/schemas/Timezone"
+                              }
+                            },
+                            "required": [
+                              "dateFormat",
+                              "timeFormat",
+                              "timeZone"
+                            ],
+                            "type": "object"
+                          },
+                          "type": {
+                            "const": "dateTime",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "options"
+                        ],
+                        "type": "object",
+                        "x-airtable-name": "Date-time field config",
+                        "x-airtable-redirect-to-relative-path": "field-model#dateandtime"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "This will always be a `date` or `dateTime` field config."
+                  }
+                },
+                "required": [
+                  "isValid",
+                  "referencedFieldIds",
+                  "result"
+                ],
+                "type": "object"
+              },
+              "type": {
+                "const": "lastModifiedTime",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "options"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "lookup": {
+        "properties": {
+          "cellValueExample": {
+            "description": "Array of cell values from a field in the linked table.",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "boolean"
+                },
+                {}
+              ]
+            },
+            "type": "array"
+          },
+          "cellValueV2Example": {
+            "properties": {
+              "linkedRecordIds": {
+                "items": {
+                  "description": "Record ID",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "valuesByLinkedRecordId": {
+                "additionalProperties": {
+                  "items": {},
+                  "type": "array"
+                },
+                "propertyNames": {
+                  "description": "Record ID"
+                },
+                "type": "object"
+              }
+            },
+            "required": [
+              "linkedRecordIds",
+              "valuesByLinkedRecordId"
+            ],
+            "type": "object"
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "options": {
+                "properties": {
+                  "fieldIdInLinkedTable": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The field in the linked table that this field is looking up."
+                  },
+                  "isValid": {
+                    "description": "Is the field currently valid (e.g. false if the linked record field has\nbeen deleted)",
+                    "type": "boolean"
+                  },
+                  "recordLinkFieldId": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The linked record field in the current table."
+                  },
+                  "result": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/Field-type-and-options"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The field type and options inside of the linked table. See other field\ntype configs on this page for the possible values. Can be null if invalid."
+                  }
+                },
+                "required": [
+                  "isValid",
+                  "recordLinkFieldId",
+                  "fieldIdInLinkedTable",
+                  "result"
+                ],
+                "type": "object"
+              },
+              "type": {
+                "const": "multipleLookupValues",
+                "type": "string"
+              }
+            },
+            "required": [
+              "options",
+              "type"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample",
+          "cellValueV2Example"
+        ],
+        "type": "object"
+      },
+      "multiCollaborator": {
+        "properties": {
+          "cellValueExample": {
+            "items": {
+              "description": "Object providing details about the user collaborator in this field.",
+              "properties": {
+                "email": {
+                  "description": "User's email address",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "User id or group id",
+                  "type": "string"
+                },
+                "name": {
+                  "description": "User's display name (may be omitted if the user hasn't created an account)",
+                  "type": "string"
+                },
+                "permissionLevel": {
+                  "description": "User's collaborator permission Level\n\nThis is only included if you're observing a webhooks response.",
+                  "enum": [
+                    "none",
+                    "read",
+                    "comment",
+                    "edit",
+                    "create"
+                  ],
+                  "type": "string"
+                },
+                "profilePicUrl": {
+                  "description": "User's profile picture\n\nThis is only included if it exists for the user **and** you're observing a webhooks response.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "options": {
+                "type": "object"
+              },
+              "type": {
+                "const": "multipleCollaborators",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "options"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "description": "Array of user or group ids\n\nSimilar to [multipleAttachments](/api/field-model#multiple-attachment) and\n[multipleSelects](/api/field-model#multi-select), this array-type field will override the current\ncell value when being updated. Be sure to spread the current cell value if you want to keep\nthe currently selected collaborators.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample",
+          "writeCellValueExample"
+        ],
+        "type": "object"
+      },
+      "multiSelect": {
+        "properties": {
+          "cellValueExample": {
+            "description": "Array of selected option names.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "cellValueV2Example": {
+            "items": {
+              "properties": {
+                "color": {
+                  "description": "Optional when the select field is configured to not use colors.\n\nAllowed values: \"blueLight2\", \"cyanLight2\", \"tealLight2\", \"greenLight2\", \"yellowLight2\", \"orangeLight2\", \"redLight2\", \"pinkLight2\", \"purpleLight2\", \"grayLight2\", \"blueLight1\", \"cyanLight1\", \"tealLight1\", \"greenLight1\", \"yellowLight1\", \"orangeLight1\", \"redLight1\", \"pinkLight1\", \"purpleLight1\", \"grayLight1\", \"blueBright\", \"cyanBright\", \"tealBright\", \"greenBright\", \"yellowBright\", \"orangeBright\", \"redBright\", \"pinkBright\", \"purpleBright\", \"grayBright\", \"blueDark1\", \"cyanDark1\", \"tealDark1\", \"greenDark1\", \"yellowDark1\", \"orangeDark1\", \"redDark1\", \"pinkDark1\", \"purpleDark1\", \"grayDark1\"",
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "options": {
+                "properties": {
+                  "choices": {
+                    "items": {
+                      "properties": {
+                        "color": {
+                          "description": "Optional when the select field is configured to not use colors.\n\nAllowed values: \"blueLight2\", \"cyanLight2\", \"tealLight2\", \"greenLight2\", \"yellowLight2\", \"orangeLight2\", \"redLight2\", \"pinkLight2\", \"purpleLight2\", \"grayLight2\", \"blueLight1\", \"cyanLight1\", \"tealLight1\", \"greenLight1\", \"yellowLight1\", \"orangeLight1\", \"redLight1\", \"pinkLight1\", \"purpleLight1\", \"grayLight1\", \"blueBright\", \"cyanBright\", \"tealBright\", \"greenBright\", \"yellowBright\", \"orangeBright\", \"redBright\", \"pinkBright\", \"purpleBright\", \"grayBright\", \"blueDark1\", \"cyanDark1\", \"tealDark1\", \"greenDark1\", \"yellowDark1\", \"orangeDark1\", \"redDark1\", \"pinkDark1\", \"purpleDark1\", \"grayDark1\"",
+                          "type": "string"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "choices"
+                ],
+                "type": "object"
+              },
+              "type": {
+                "const": "multipleSelects",
+                "type": "string"
+              }
+            },
+            "required": [
+              "options",
+              "type"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "properties": {
+              "options": {
+                "properties": {
+                  "choices": {
+                    "items": {
+                      "properties": {
+                        "color": {
+                          "description": "Optional when creating an option.",
+                          "type": "string"
+                        },
+                        "id": {
+                          "description": "This is not specified when creating new options, useful when specifing existing\noptions (for example: reordering options, keeping old options and adding new ones, etc)",
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "choices"
+                ],
+                "type": "object"
+              },
+              "type": {
+                "const": "multipleSelects",
+                "type": "string"
+              }
+            },
+            "required": [
+              "options",
+              "type"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample",
+          "cellValueV2Example",
+          "writeFieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "multilineText": {
+        "properties": {
+          "cellValueExample": {
+            "description": "Multiple lines of text, which may contain \"mention tokens\", e.g.\n`<airtable:mention id=\"menE1i9oBaGX3DseR\">@Alex</airtable:mention>`",
+            "type": "string"
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "type": {
+                "const": "multilineText",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "multipleAttachment": {
+        "properties": {
+          "cellValueExample": {
+            "items": {
+              "properties": {
+                "filename": {
+                  "description": "Filename, e.g. \"foo.jpg\"",
+                  "type": "string"
+                },
+                "height": {
+                  "description": "Height, in pixels (these may be available if the attachment is an image)",
+                  "type": "number"
+                },
+                "id": {
+                  "description": "Unique attachment id",
+                  "type": "string"
+                },
+                "size": {
+                  "description": "File size, in bytes",
+                  "type": "number"
+                },
+                "thumbnails": {
+                  "description": "These small, large, and full thumbnails may be available if attachment is an image or document",
+                  "properties": {
+                    "full": {
+                      "properties": {
+                        "height": {
+                          "type": "number"
+                        },
+                        "url": {
+                          "description": "These may be available if the attachment is an image or document. See notes under `url` about the lifetime of these URLs.",
+                          "type": "string"
+                        },
+                        "width": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "url",
+                        "width",
+                        "height"
+                      ],
+                      "type": "object"
+                    },
+                    "large": {
+                      "properties": {
+                        "height": {
+                          "type": "number"
+                        },
+                        "url": {
+                          "description": "These may be available if the attachment is an image or document. See notes under `url` about the lifetime of these URLs.",
+                          "type": "string"
+                        },
+                        "width": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "url",
+                        "width",
+                        "height"
+                      ],
+                      "type": "object"
+                    },
+                    "small": {
+                      "properties": {
+                        "height": {
+                          "type": "number"
+                        },
+                        "url": {
+                          "description": "These may be available if the attachment is an image or document. See notes under `url` about the lifetime of these URLs.",
+                          "type": "string"
+                        },
+                        "width": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "url",
+                        "width",
+                        "height"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": {
+                  "description": "Content type, e.g. \"image/jpeg\"",
+                  "type": "string"
+                },
+                "url": {
+                  "description": "url, e.g. \"https://v5.airtableusercontent.com/foo\".\n\nURLs returned will expire 2 hours after being returned from our API.\nIf you want to persist the attachments, we recommend downloading them instead of saving the URL.\nSee [our support article](https://support.airtable.com/docs/airtable-attachment-url-behavior)\nfor more information.",
+                  "type": "string"
+                },
+                "width": {
+                  "description": "Width, in pixels (these may be available if the attachment is an image)",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "url",
+                "filename",
+                "size",
+                "type",
+                "width",
+                "height",
+                "thumbnails"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "options": {
+                "properties": {
+                  "isReversed": {
+                    "description": "Whether attachments are rendered in the reverse order from the cell value in the\nAirtable UI (i.e. most recent first).\n\nYou generally do not need to rely on this option.",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "isReversed"
+                ],
+                "type": "object"
+              },
+              "type": {
+                "const": "multipleAttachments",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "options"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "items": {
+              "anyOf": [
+                {
+                  "description": "To create new attachments, provide the url and optionally filename.\n\nYou must also provide the id's for any existing attachment objects you wish to keep.\n\nNote that in most cases the API does not currently return an error code for failed attachment object creation\ngiven attachment uploading happens in an asynchronous manner, such cases will manifest with the\nattachment object either being cleared from the cell or persisted with generated URLs that return\nerror responses when queried. If the same attachment URL fails to upload multiple times in a short time interval then\nthe API may return an ATTACHMENTS_FAILED_UPLOADING error code in the details field of the response and the attachment object will\nbe cleared from the cell synchronously.\n\nWe also require URLs used to upload have the https:// or http:// protocol (Note: http:// support will be removed in the\nnear future), have a limit of 3 max redirects, and a file size limit of 1GB. In addition,\nURLs must be publicly accessible, in cases where cookie authentication or logging\nin to access the file is required, the login page HTML will be downloaded instead of the file.",
+                  "properties": {
+                    "filename": {
+                      "description": "Filename, e.g. \"foo.jpg\"",
+                      "type": "string"
+                    },
+                    "url": {
+                      "description": "url, e.g. \"https://v5.airtableusercontent.com/foo\".\n\nURLs returned will expire 2 hours after being returned from our API.\nIf you want to persist the attachments, we recommend downloading them instead of saving the URL.\nSee [our support article](https://support.airtable.com/docs/airtable-attachment-url-behavior)\nfor more information.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "url"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "properties": {
+                    "id": {
+                      "description": "When writing an attachment object, be sure to include all existing attachment objects\nby providing an `id`. This can be retrieved using the [get record endpoint](/api/get-record).\n\nTo remove attachments, include the existing array of attachment objects,\nexcluding any that you wish to remove.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "writeFieldConfigExample": {
+            "properties": {
+              "type": {
+                "const": "multipleAttachments",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample",
+          "writeCellValueExample",
+          "writeFieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "percentNumber": {
+        "properties": {
+          "cellValueExample": {
+            "type": "number"
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "options": {
+                "properties": {
+                  "precision": {
+                    "description": "Indicates the number of digits shown to the right of the decimal point for this field. (0-8 inclusive)",
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "precision"
+                ],
+                "type": "object"
+              },
+              "type": {
+                "const": "percent",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "options"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "phone": {
+        "properties": {
+          "cellValueExample": {
+            "type": "string"
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "type": {
+                "const": "phoneNumber",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "rating": {
+        "properties": {
+          "cellValueExample": {
+            "type": "number"
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "description": "Bases on a free or plus plan are limited to using the 'star' icon and 'yellowBright' color.",
+            "properties": {
+              "options": {
+                "properties": {
+                  "color": {
+                    "description": "The color of selected icons.",
+                    "enum": [
+                      "yellowBright",
+                      "orangeBright",
+                      "redBright",
+                      "pinkBright",
+                      "purpleBright",
+                      "blueBright",
+                      "cyanBright",
+                      "tealBright",
+                      "greenBright",
+                      "grayBright"
+                    ],
+                    "type": "string"
+                  },
+                  "icon": {
+                    "description": "The icon name used to display the rating.",
+                    "enum": [
+                      "star",
+                      "heart",
+                      "thumbsUp",
+                      "flag",
+                      "dot"
+                    ],
+                    "type": "string"
+                  },
+                  "max": {
+                    "description": "The maximum value for the rating, from 1 to 10 inclusive.",
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "color",
+                  "icon",
+                  "max"
+                ],
+                "type": "object"
+              },
+              "type": {
+                "const": "rating",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "options"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "richText": {
+        "properties": {
+          "cellValueExample": {
+            "type": "string"
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "type": {
+                "const": "richText",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "rollup": {
+        "properties": {
+          "cellValueExample": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "const": true,
+                "type": "boolean"
+              }
+            ]
+          },
+          "cellValueV2Example": {},
+          "fieldConfigExample": {
+            "properties": {
+              "options": {
+                "properties": {
+                  "fieldIdInLinkedTable": {
+                    "description": "The id of the field in the linked table",
+                    "type": "string"
+                  },
+                  "isValid": {
+                    "type": "boolean"
+                  },
+                  "recordLinkFieldId": {
+                    "description": "The linked field id",
+                    "type": "string"
+                  },
+                  "referencedFieldIds": {
+                    "description": "The ids of any fields referenced in the rollup formula",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "result": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/Field-type-and-options"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The resulting field type and options for the rollup. See other field\ntype configs on this page for the possible values. Can be null if invalid."
+                  }
+                },
+                "type": "object"
+              },
+              "type": {
+                "const": "rollup",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "options"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample",
+          "cellValueV2Example"
+        ],
+        "type": "object"
+      },
+      "select": {
+        "properties": {
+          "cellValueExample": {
+            "type": "string"
+          },
+          "cellValueV2Example": {
+            "properties": {
+              "color": {
+                "description": "Optional when the select field is configured to not use colors.\n\nAllowed values: \"blueLight2\", \"cyanLight2\", \"tealLight2\", \"greenLight2\", \"yellowLight2\", \"orangeLight2\", \"redLight2\", \"pinkLight2\", \"purpleLight2\", \"grayLight2\", \"blueLight1\", \"cyanLight1\", \"tealLight1\", \"greenLight1\", \"yellowLight1\", \"orangeLight1\", \"redLight1\", \"pinkLight1\", \"purpleLight1\", \"grayLight1\", \"blueBright\", \"cyanBright\", \"tealBright\", \"greenBright\", \"yellowBright\", \"orangeBright\", \"redBright\", \"pinkBright\", \"purpleBright\", \"grayBright\", \"blueDark1\", \"cyanDark1\", \"tealDark1\", \"greenDark1\", \"yellowDark1\", \"orangeDark1\", \"redDark1\", \"pinkDark1\", \"purpleDark1\", \"grayDark1\"",
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "type": "object"
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "options": {
+                "properties": {
+                  "choices": {
+                    "items": {
+                      "properties": {
+                        "color": {
+                          "description": "Optional when the select field is configured to not use colors.\n\nAllowed values: \"blueLight2\", \"cyanLight2\", \"tealLight2\", \"greenLight2\", \"yellowLight2\", \"orangeLight2\", \"redLight2\", \"pinkLight2\", \"purpleLight2\", \"grayLight2\", \"blueLight1\", \"cyanLight1\", \"tealLight1\", \"greenLight1\", \"yellowLight1\", \"orangeLight1\", \"redLight1\", \"pinkLight1\", \"purpleLight1\", \"grayLight1\", \"blueBright\", \"cyanBright\", \"tealBright\", \"greenBright\", \"yellowBright\", \"orangeBright\", \"redBright\", \"pinkBright\", \"purpleBright\", \"grayBright\", \"blueDark1\", \"cyanDark1\", \"tealDark1\", \"greenDark1\", \"yellowDark1\", \"orangeDark1\", \"redDark1\", \"pinkDark1\", \"purpleDark1\", \"grayDark1\"",
+                          "type": "string"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "choices"
+                ],
+                "type": "object"
+              },
+              "type": {
+                "const": "singleSelect",
+                "type": "string"
+              }
+            },
+            "required": [
+              "options",
+              "type"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "properties": {
+              "options": {
+                "properties": {
+                  "choices": {
+                    "items": {
+                      "properties": {
+                        "color": {
+                          "description": "Optional when creating an option.",
+                          "type": "string"
+                        },
+                        "id": {
+                          "description": "This is not specified when creating new options, useful when specifing existing\noptions (for example: reordering options, keeping old options and adding new ones, etc)",
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "choices"
+                ],
+                "type": "object"
+              },
+              "type": {
+                "const": "singleSelect",
+                "type": "string"
+              }
+            },
+            "required": [
+              "options",
+              "type"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample",
+          "cellValueV2Example",
+          "writeFieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "simpleText": {
+        "properties": {
+          "cellValueExample": {
+            "type": "string"
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "type": {
+                "const": "singleLineText",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample"
+        ],
+        "type": "object"
+      },
+      "syncSource": {
+        "properties": {
+          "cellValueExample": {
+            "description": "The sync source name.",
+            "type": "string"
+          },
+          "cellValueV2Example": {
+            "properties": {
+              "color": {
+                "type": "string"
+              },
+              "id": {
+                "description": "The id unique for this source within this base. **Not** the baseId.",
+                "type": "string"
+              },
+              "name": {
+                "description": "The sync source name.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "type": "object"
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "options": {
+                "properties": {
+                  "choices": {
+                    "items": {
+                      "properties": {
+                        "color": {
+                          "description": "Optional when the select field is configured to not use colors.\n\nAllowed values: \"blueLight2\", \"cyanLight2\", \"tealLight2\", \"greenLight2\", \"yellowLight2\", \"orangeLight2\", \"redLight2\", \"pinkLight2\", \"purpleLight2\", \"grayLight2\", \"blueLight1\", \"cyanLight1\", \"tealLight1\", \"greenLight1\", \"yellowLight1\", \"orangeLight1\", \"redLight1\", \"pinkLight1\", \"purpleLight1\", \"grayLight1\", \"blueBright\", \"cyanBright\", \"tealBright\", \"greenBright\", \"yellowBright\", \"orangeBright\", \"redBright\", \"pinkBright\", \"purpleBright\", \"grayBright\", \"blueDark1\", \"cyanDark1\", \"tealDark1\", \"greenDark1\", \"yellowDark1\", \"orangeDark1\", \"redDark1\", \"pinkDark1\", \"purpleDark1\", \"grayDark1\"",
+                          "type": "string"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "choices"
+                ],
+                "type": "object"
+              },
+              "type": {
+                "const": "externalSyncSource",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "options"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample",
+          "cellValueV2Example"
+        ],
+        "type": "object"
+      },
+      "urlText": {
+        "properties": {
+          "cellValueExample": {
+            "type": "string"
+          },
+          "cellValueV2Example": {
+            "not": {}
+          },
+          "fieldConfigExample": {
+            "properties": {
+              "type": {
+                "const": "url",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "type": "object"
+          },
+          "writeCellValueExample": {
+            "not": {}
+          },
+          "writeFieldConfigExample": {
+            "not": {}
+          }
+        },
+        "required": [
+          "cellValueExample",
+          "fieldConfigExample"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "autoNumber",
+      "aiText",
+      "barcode",
+      "button",
+      "checkbox",
+      "collaborator",
+      "createdBy",
+      "lastModifiedBy",
+      "syncSource",
+      "count",
+      "dateOnly",
+      "dateAndTime",
+      "foreignKey",
+      "formula",
+      "createdTime",
+      "lastModifiedTime",
+      "lookup",
+      "multiCollaborator",
+      "multiSelect",
+      "multilineText",
+      "multipleAttachment",
+      "decimalOrIntegerNumber",
+      "currencyNumber",
+      "durationNumber",
+      "percentNumber",
+      "phone",
+      "rating",
+      "richText",
+      "rollup",
+      "select",
+      "urlText",
+      "emailText",
+      "simpleText"
+    ],
+    "type": "object"
+  }
+}

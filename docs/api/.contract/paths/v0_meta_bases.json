@@ -1,0 +1,269 @@
+{
+  "get": {
+    "description": "Returns the list of bases the token can access, 1000 bases at a time.\nIf there is another page to request, pass the offset as a URL query parameter.\n(e.g. `?offset=itr23sEjsdfEr3282/appSW9R5uCNmRmfl6`)",
+    "operationId": "list-bases",
+    "parameters": [
+      {
+        "in": "query",
+        "name": "offset",
+        "schema": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-airtable-hide-null": true
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Example bases",
+                "summary": "Success response",
+                "value": {
+                  "bases": [
+                    {
+                      "id": "appLkNDICXNqxSDhG",
+                      "name": "Apartment Hunting",
+                      "permissionLevel": "create"
+                    },
+                    {
+                      "id": "appSW9R5uCNmRmfl6",
+                      "name": "Project Tracker",
+                      "permissionLevel": "edit"
+                    }
+                  ],
+                  "offset": "itr23sEjsdfEr3282/appSW9R5uCNmRmfl6"
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "bases": {
+                  "items": {
+                    "properties": {
+                      "id": {
+                        "description": "Base ID, a unique identifier for a base.",
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "permissionLevel": {
+                        "enum": [
+                          "none",
+                          "read",
+                          "comment",
+                          "edit",
+                          "create",
+                          "interfaceOnly"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "permissionLevel"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "offset": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "bases"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "schema.bases:read"
+        ]
+      }
+    ],
+    "summary": "List bases",
+    "tags": [
+      "base"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken"
+    ]
+  },
+  "parameters": [],
+  "post": {
+    "description": "Creates a new base with the provided tables and returns the schema for the newly created base.\n\nRefer to field types for supported field types, the write format for field options, and other specifics for certain field types. Supported field types have a write format shown.\n\nAt least one table and field must be specified. The first field in the fields array will be used as the table's primary field and must be a supported primary field type. Fields must have case-insensitive unique names within the table.\n\nA default grid view will be created with all fields visible for each provided table.",
+    "operationId": "create-base",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success response": {
+              "description": "Success description",
+              "summary": "Success response",
+              "value": {
+                "name": "Apartment Hunting",
+                "tables": [
+                  {
+                    "description": "A to-do list of places to visit",
+                    "fields": [
+                      {
+                        "description": "Name of the apartment",
+                        "name": "Name",
+                        "type": "singleLineText"
+                      },
+                      {
+                        "name": "Address",
+                        "type": "singleLineText"
+                      },
+                      {
+                        "name": "Visited",
+                        "options": {
+                          "color": "greenBright",
+                          "icon": "check"
+                        },
+                        "type": "checkbox"
+                      }
+                    ],
+                    "name": "Apartments"
+                  }
+                ],
+                "workspaceId": "wspmhESAta6clCCwF"
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "name": {
+                "description": "The name for the new base.",
+                "type": "string"
+              },
+              "tables": {
+                "description": "A list of JSON objects representing\nthe tables that will be created along with the base.",
+                "items": {
+                  "$ref": "#/components/schemas/Table-Config"
+                },
+                "type": "array"
+              },
+              "workspaceId": {
+                "description": "The workspace where the base will be created.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "workspaceId",
+              "name",
+              "tables"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success description",
+                "summary": "Success response",
+                "value": {
+                  "id": "appLkNDICXNqxSDhG",
+                  "tables": [
+                    {
+                      "description": "A to-do list of places to visit",
+                      "fields": [
+                        {
+                          "description": "Name of the apartment",
+                          "id": "fld1VnoyuotSTyxW1",
+                          "name": "Name",
+                          "type": "singleLineText"
+                        },
+                        {
+                          "id": "fldoi0c3GaRQJ3xnI",
+                          "name": "Address",
+                          "type": "singleLineText"
+                        },
+                        {
+                          "id": "fldumZe00w09RYTW6",
+                          "name": "Visited",
+                          "options": {
+                            "color": "redBright",
+                            "icon": "star"
+                          },
+                          "type": "checkbox"
+                        }
+                      ],
+                      "id": "tbltp8DGLhqbUmjK1",
+                      "name": "Apartments",
+                      "primaryFieldId": "fld1VnoyuotSTyxW1",
+                      "views": [
+                        {
+                          "id": "viwQpsuEDqHFqegkp",
+                          "name": "Grid view",
+                          "type": "grid"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "id": {
+                  "description": "Base ID, a unique identifier for a base.",
+                  "type": "string"
+                },
+                "tables": {
+                  "items": {
+                    "$ref": "#/components/schemas/Table-model"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "tables"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "schema.bases:write"
+        ]
+      }
+    ],
+    "summary": "Create base",
+    "tags": [
+      "base"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken"
+    ],
+    "x-airtable-override-documentation-scopes-and-user-role": {
+      "userRoleMarkdown": "Workspace creator"
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "parameters": [],
+  "post": {
+    "description": "Creates a new workspace with the provided name within the specified enterprise account and returns the workspace id.\nThe requesting user must be an active effective admin of the enterprise account; the created workspace's owner will be the user who makes the request.",
+    "operationId": "create-workspace",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success response": {
+              "description": "Successfully created workspace",
+              "summary": "Success response",
+              "value": {
+                "enterpriseAccountId": "entUBq2RGdihxl3vU",
+                "name": "My New Workspace"
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "enterpriseAccountId": {
+                "description": "The enterprise account that the workspace will be created in.",
+                "type": "string"
+              },
+              "name": {
+                "description": "Name of the workspace to be created.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "enterpriseAccountId",
+              "name"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Successfully created workspace",
+                "summary": "Success response",
+                "value": {
+                  "id": "wspmhESAta6clCCwF"
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases:manage"
+        ]
+      }
+    ],
+    "summary": "Create workspace",
+    "tags": [
+      "workspace"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken"
+    ],
+    "x-airtable-override-documentation-scopes-and-user-role": {
+      "userRoleMarkdown": "Enterprise admin"
+    }
+  }
+}

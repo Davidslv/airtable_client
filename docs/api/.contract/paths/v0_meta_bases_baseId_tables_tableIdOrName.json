@@ -1,0 +1,222 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "tableIdOrName",
+      "required": true,
+      "schema": {
+        "pattern": "[^/]+$",
+        "type": "string"
+      }
+    }
+  ],
+  "patch": {
+    "description": "Updates the name, description, and/or date dependency settings of a table.",
+    "operationId": "update-table",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success response": {
+              "description": "Success Response",
+              "summary": "Success response",
+              "value": {
+                "description": "I was changed!",
+                "name": "Apartments (revised)"
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "dateDependencySettings": {
+                "$ref": "#/components/schemas/Date-Dependency-Settings",
+                "description": "The date dependency settings for the table (optional)."
+              },
+              "description": {
+                "description": "The new description for the table (optional). If present, must be a string no longer than 20,000 characters.",
+                "type": "string"
+              },
+              "name": {
+                "description": "The new name for the table (optional).",
+                "type": "string"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success Response",
+                "summary": "Success response",
+                "value": {
+                  "description": "I was changed!",
+                  "fields": [
+                    {
+                      "id": "fld1VnoyuotSTyxW1",
+                      "name": "Name",
+                      "type": "singleLineText"
+                    },
+                    {
+                      "id": "fldoi0c3GaRQJ3xnI",
+                      "name": "Address",
+                      "type": "singleLineText"
+                    },
+                    {
+                      "id": "fldumZe00w09RYTW6",
+                      "name": "Visited",
+                      "options": {
+                        "color": "redBright",
+                        "icon": "star"
+                      },
+                      "type": "checkbox"
+                    }
+                  ],
+                  "id": "tbltp8DGLhqbUmjK1",
+                  "name": "Apartments (revised)",
+                  "primaryFieldId": "fld1VnoyuotSTyxW1",
+                  "views": [
+                    {
+                      "id": "viwQpsuEDqHFqegkp",
+                      "name": "Grid view",
+                      "type": "grid"
+                    }
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "dateDependencySettings": {
+                  "$ref": "#/components/schemas/Date-Dependency-Settings",
+                  "description": "The date dependency settings for the table, if they exist."
+                },
+                "description": {
+                  "type": "string"
+                },
+                "fields": {
+                  "items": {
+                    "properties": {
+                      "description": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "options": {
+                        "x-airtable-name": "Field options",
+                        "x-airtable-redirect-to-relative-path": "field-model"
+                      },
+                      "type": {
+                        "$ref": "#/components/schemas/Field-Type"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "primaryFieldId": {
+                  "description": "The first column in the table and every view.",
+                  "type": "string"
+                },
+                "views": {
+                  "items": {
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "description": "View type, `block` is Gantt View",
+                        "enum": [
+                          "grid",
+                          "form",
+                          "calendar",
+                          "gallery",
+                          "kanban",
+                          "timeline",
+                          "block"
+                        ],
+                        "type": "string"
+                      },
+                      "visibleFieldIds": {
+                        "description": "Available on `grid` views only: list of visible (non-hidden) field IDs, when requested with `include` query paremeter",
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "type"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "primaryFieldId",
+                "fields",
+                "views"
+              ],
+              "type": "object",
+              "x-airtable-name": "Table model",
+              "x-airtable-tag": "table"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "schema.bases:write"
+        ]
+      }
+    ],
+    "summary": "Update table",
+    "tags": [
+      "table"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken"
+    ]
+  }
+}

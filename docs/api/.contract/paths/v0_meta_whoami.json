@@ -1,0 +1,69 @@
+{
+  "get": {
+    "description": "Retrieve the user's ID. For OAuth access tokens, the scopes associated with the token used are also returned. For tokens with the `user.email:read` scope, the user's email is also returned.",
+    "operationId": "get-user-id-scopes",
+    "parameters": [],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success Response": {
+                "description": "Success Response",
+                "summary": "Success Response",
+                "value": {
+                  "id": "usrL2PNC5o3H4lBEi"
+                }
+              },
+              "Success Response with email": {
+                "description": "Success Response for token with `user.email:read` scope",
+                "summary": "Success Response with email",
+                "value": {
+                  "email": "foo@bar.com",
+                  "id": "usrL2PNC5o3H4lBEi"
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "email": {
+                  "description": "The email address of the token's owner.\nOnly returned if the token has the `user.email:read` scope.",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "A user ID",
+                  "type": "string"
+                },
+                "scopes": {
+                  "description": "The scopes the token has.\nOnly returned if accessing via an OAuth access token.",
+                  "items": {
+                    "$ref": "#/components/schemas/Scope"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "summary": "Get user info",
+    "tags": [
+      "whoAmI"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "oauthAccessToken"
+    ],
+    "x-airtable-override-documentation-scopes-and-user-role": {
+      "scopesMarkdown": "No scopes are required for this endpoint",
+      "userRoleMarkdown": "Any user"
+    }
+  },
+  "parameters": []
+}

@@ -1,0 +1,100 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "enterpriseAccountId",
+      "required": true,
+      "schema": {
+        "pattern": "ent[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "userId",
+      "required": true,
+      "schema": {
+        "pattern": "usr[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "post": {
+    "description": "Logout the user.\n\nOnly available for ELA and FLA [internal](/api/org-management-glossary#internal-user) enterprise account users and [managed](/api/org-management-glossary#managed-user) \"claiming\" enterprise users.",
+    "operationId": "logout-user",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "schema": {
+            "properties": {},
+            "required": [],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {}
+        },
+        "description": "200 Response"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Action on self": {
+                "description": "Cannot log yourself out.",
+                "summary": "Action on self",
+                "value": {
+                  "error": {
+                    "message": "Cannot perform action on self",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              },
+              "Not in domain": {
+                "description": "Cannot logout external users.",
+                "summary": "Not in domain",
+                "value": {
+                  "error": {
+                    "message": "User does not belong to the enterprise email domain",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              },
+              "Not managed by enterprise": {
+                "description": "Can only logout managed users.",
+                "summary": "Not managed by enterprise",
+                "value": {
+                  "error": {
+                    "message": "User is not managed by the enterprise account",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "403 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.user:write"
+        ]
+      }
+    ],
+    "summary": "Logout user",
+    "tags": [
+      "user"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ]
+  }
+}

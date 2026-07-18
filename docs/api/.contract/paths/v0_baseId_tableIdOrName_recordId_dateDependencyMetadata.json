@@ -1,0 +1,31 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "tableIdOrName",
+      "required": true,
+      "schema": {
+        "pattern": "[^/]+$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "recordId",
+      "required": true,
+      "schema": {
+        "pattern": "rec[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ]
+}

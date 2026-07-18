@@ -1,0 +1,143 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "recordId",
+      "required": true,
+      "schema": {
+        "pattern": "rec[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "attachmentFieldIdOrName",
+      "required": true,
+      "schema": {
+        "pattern": "[^/]+$",
+        "type": "string"
+      }
+    }
+  ],
+  "post": {
+    "description": "Upload an attachment up to 5 MB to an attachment cell via the file bytes directly. \n\nTo upload attachments above this size that are accessible by a public URL, they can be added using https://airtable.com/developers/web/api/field-model#multipleattachment",
+    "operationId": "upload-attachment",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Upload a text file": {
+              "description": "Upload a text file to an attachment field",
+              "summary": "Upload a text file",
+              "value": {
+                "contentType": "text/plain",
+                "file": "SGVsbG8gd29ybGQ=",
+                "filename": "sample.txt"
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "contentType": {
+                "description": "Content type, e.g. \"image/jpeg\"",
+                "type": "string"
+              },
+              "file": {
+                "description": "The base64 encoded string of the file to be uploaded.",
+                "type": "string"
+              },
+              "filename": {
+                "description": "Filename, e.g. \"foo.jpg\"",
+                "type": "string"
+              }
+            },
+            "required": [
+              "file",
+              "filename",
+              "contentType"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Upload a text file": {
+                "description": "Upload a text file to an attachment field",
+                "summary": "Upload a text file",
+                "value": {
+                  "createdTime": "2022-02-01T21:25:05.663Z",
+                  "fields": {
+                    "fld00000000000000": [
+                      {
+                        "filename": "sample.txt",
+                        "id": "att00000000000000",
+                        "size": 11,
+                        "type": "text/plain",
+                        "url": "https://v5.airtableusercontent.com/v3/u/29/29/1716940800000/ffhiecnieIwxisnIBDSAln/foDeknw_G5CdkdPW1j-U0yUCX9YSaE1EJft3wvXb85pnTY1sKZdYeFvKpsM-fqOa6Bnu5MQVPA_ApINEUXL_E3SAZn6z01VN9Pn9SluhSy4NoakZGapcvl4tuN3jktO2Dt7Ck_gh4oMdsrcV8J-t_A/53m17XmDDHsNtIqzM1PQVnRKutK6damFgNNS5WCaTbI"
+                      }
+                    ]
+                  },
+                  "id": "rec00000000000000"
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "createdTime": {
+                  "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                  "type": "string"
+                },
+                "fields": {
+                  "additionalProperties": {
+                    "$ref": "#/components/schemas/Cell-value"
+                  },
+                  "description": "Cell values are keyed by field ID.\n\nSee [Cell Values](/api/field-model) for more information on cell value response types.",
+                  "type": "object"
+                },
+                "id": {
+                  "description": "Record ID",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "createdTime",
+                "fields"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "summary": "Upload attachment",
+    "tags": [
+      "record"
+    ],
+    "x-airtable-auth-methods": [
+      "userApiKey",
+      "oauthAccessToken",
+      "personalAccessToken"
+    ],
+    "x-airtable-is-content-domain": true,
+    "x-airtable-override-documentation-scopes-and-user-role": {
+      "scopesMarkdown": "[data.records:write](/api/scopes#data-records-write)",
+      "userRoleMarkdown": "Base editor"
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "delete": {
+    "description": "**WARNING:** Hard deleted share is NOT recoverable!!!",
+    "operationId": "delete-share",
+    "parameters": [],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {}
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases.shares:manage"
+        ]
+      }
+    ],
+    "summary": "Delete share",
+    "tags": [
+      "shares"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ]
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "shareId",
+      "required": true,
+      "schema": {
+        "pattern": "shr[0-9a-zA-Z]{5,14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "patch": {
+    "description": "Manages share state.",
+    "operationId": "manage-share",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Example Request": {
+              "description": "Example Request",
+              "summary": "Example Request",
+              "value": {
+                "state": "disabled"
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "state": {
+                "description": "When _enabling_ a share a user is subject to\n[sharing restrictions](https://support.airtable.com/docs/workspace-sharing-restrictions).\nThese restrictions are not applicable when disabling a share.",
+                "enum": [
+                  "enabled",
+                  "disabled"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "state"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {}
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases.shares:manage"
+        ]
+      }
+    ],
+    "summary": "Manage share",
+    "tags": [
+      "shares"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ],
+    "x-airtable-override-documentation-scopes-and-user-role": {
+      "userRoleMarkdown": "Base editor with caveats, see `state` below"
+    }
+  }
+}

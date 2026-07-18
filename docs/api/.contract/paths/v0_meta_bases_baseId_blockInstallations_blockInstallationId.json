@@ -1,0 +1,115 @@
+{
+  "delete": {
+    "description": "A deleted block installation is recoverable.",
+    "operationId": "delete-block-installation",
+    "parameters": [],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "null"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases:write"
+        ]
+      }
+    ],
+    "summary": "Delete block installation",
+    "tags": [
+      "block"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ]
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "blockInstallationId",
+      "required": true,
+      "schema": {
+        "pattern": "bli[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "patch": {
+    "description": "Manages block installation state.",
+    "operationId": "manage-block-installation",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Example Request": {
+              "description": "Example Request",
+              "summary": "Example Request",
+              "value": {
+                "state": "disabled"
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "enabled",
+                  "disabled"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "state"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {}
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases:write"
+        ]
+      }
+    ],
+    "summary": "Manage block installation",
+    "tags": [
+      "block"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ]
+  }
+}

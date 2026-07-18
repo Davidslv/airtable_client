@@ -1,0 +1,91 @@
+{
+  "info": {
+    "contact": {
+      "email": "help@airtable.com",
+      "name": "Airtable Api Team",
+      "url": "https://airtable.com/developers"
+    },
+    "description": "The Airtable REST API. Please see https://airtable.com/developers/ for more details.",
+    "termsOfService": "https://airtable.com/tos",
+    "title": "Airtable API",
+    "version": "0"
+  },
+  "openapi": "3.1.0",
+  "servers": [
+    {
+      "description": "The URL for the Airtable API.",
+      "url": "https://api.airtable.com"
+    }
+  ],
+  "tags": [
+    {
+      "name": "table"
+    },
+    {
+      "name": "record"
+    },
+    {
+      "name": "doNotRender"
+    },
+    {
+      "name": "column"
+    },
+    {
+      "name": "comment"
+    },
+    {
+      "name": "base"
+    },
+    {
+      "name": "user"
+    },
+    {
+      "name": "enterprise"
+    },
+    {
+      "name": "whoAmI"
+    },
+    {
+      "name": "workspace"
+    },
+    {
+      "name": "collaborators"
+    },
+    {
+      "name": "invites"
+    },
+    {
+      "name": "shares"
+    },
+    {
+      "name": "block"
+    },
+    {
+      "name": "view"
+    },
+    {
+      "name": "webhooks"
+    },
+    {
+      "name": "auditing"
+    },
+    {
+      "name": "changeEvents"
+    },
+    {
+      "name": "auditLogs"
+    },
+    {
+      "name": "userManagement"
+    },
+    {
+      "name": "workflow"
+    },
+    {
+      "name": "hyperDB"
+    },
+    {
+      "name": "scim"
+    }
+  ]
+}

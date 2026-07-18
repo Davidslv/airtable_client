@@ -1,0 +1,438 @@
+{
+  "get": {
+    "description": "Get the status and result of all eDiscovery exports.",
+    "operationId": "list-ediscovery-export",
+    "parameters": [
+      {
+        "examples": {
+          "Success Response": {
+            "description": "Success Response",
+            "summary": "Success Response",
+            "value": "done"
+          }
+        },
+        "in": "query",
+        "name": "state",
+        "schema": {
+          "description": "Filter for exports with the specified state.",
+          "enum": [
+            "pending",
+            "processing",
+            "error",
+            "done"
+          ],
+          "type": "string"
+        }
+      },
+      {
+        "in": "query",
+        "name": "pageSize",
+        "schema": {
+          "description": "The number of records per page. Maximum value of 100; defaults to 10.",
+          "type": "number"
+        }
+      },
+      {
+        "in": "query",
+        "name": "offset",
+        "schema": {
+          "description": "If there may be more to retrieve, an **offset** is returned.\nPass the **offset** to the next call to retrieve the next page. Do not pass **offset** when retrieving the first page.",
+          "type": "number"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success Response": {
+                "description": "Success Response",
+                "summary": "Success Response",
+                "value": {
+                  "exports": [
+                    {
+                      "createdTime": "2021-01-01T00:00:00.000Z",
+                      "data": {
+                        "csvZipDownloadUrl": "https://example.com/ediscovery_export.zip",
+                        "expirationTime": "2021-01-30T00:00:00.000Z",
+                        "jsonDownloadUrl": "https://example.com/ediscovery_export.json"
+                      },
+                      "id": "etkJkReGfIaW8DZq5",
+                      "request": {
+                        "baseId": "appLkNDICXNqxSDhG",
+                        "includeCsvFormat": true,
+                        "shouldSendEmailOnCompletion": true
+                      },
+                      "state": "done",
+                      "user": {
+                        "email": "foo@bar.com",
+                        "id": "usrL2PNC5o3H4lBEi",
+                        "name": "Barry Allen"
+                      }
+                    }
+                  ],
+                  "offset": 10
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "exports": {
+                  "description": "eDiscovery exports are returned newest to oldest.",
+                  "items": {
+                    "properties": {
+                      "createdTime": {
+                        "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                        "type": "string"
+                      },
+                      "data": {
+                        "description": "Available once the export completes.",
+                        "properties": {
+                          "csvZipDownloadUrl": {
+                            "description": "URL to download CSV export (as a zipped file), if `includeCsvFormat` was\nset for this export.",
+                            "type": "string"
+                          },
+                          "expirationTime": {
+                            "description": "The date and time at which the download URLs expire.",
+                            "type": "string"
+                          },
+                          "jsonDownloadUrl": {
+                            "description": "URL to download JSON export.",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "jsonDownloadUrl",
+                          "expirationTime"
+                        ],
+                        "type": "object"
+                      },
+                      "error": {
+                        "description": "If state is `error`, this will contain an error message.",
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "request": {
+                        "properties": {
+                          "baseId": {
+                            "description": "Base ID of the export.",
+                            "type": "string"
+                          },
+                          "includeCsvFormat": {
+                            "description": "Whether the export includes a CSV export (as a zipped file).",
+                            "type": "boolean"
+                          },
+                          "shouldSendEmailOnCompletion": {
+                            "description": "Whether an email notification should be sent when the export is complete.",
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "baseId",
+                          "includeCsvFormat",
+                          "shouldSendEmailOnCompletion"
+                        ],
+                        "type": "object"
+                      },
+                      "state": {
+                        "enum": [
+                          "pending",
+                          "processing",
+                          "error",
+                          "done"
+                        ],
+                        "type": "string"
+                      },
+                      "user": {
+                        "description": "The user that created the eDiscovery export.",
+                        "properties": {
+                          "email": {
+                            "type": "string"
+                          },
+                          "id": {
+                            "description": "A user ID",
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "email",
+                          "name"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "createdTime",
+                      "user",
+                      "request",
+                      "state"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "offset": {
+                  "description": "Offset pagination token to pass in to get the next page of results.",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "exports"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.exports:manage"
+        ]
+      }
+    ],
+    "summary": "List eDiscovery exports",
+    "tags": [
+      "changeEvents"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "oauthAccessToken"
+    ],
+    "x-airtable-override-documentation-billing-plan": [
+      "enterpriseScale"
+    ]
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "enterpriseAccountId",
+      "required": true,
+      "schema": {
+        "pattern": "ent[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "post": {
+    "description": "Create an eDiscovery export request.\nThe response includes an `id`, which is then used to [check the status of and download](/api/get-ediscovery-export) your export.",
+    "operationId": "create-ediscovery-export",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Error Response": {
+              "description": "Invalid base ID",
+              "summary": "Error Response",
+              "value": {
+                "baseId": "appLkNDICXNqxSDhG"
+              }
+            },
+            "Success Response": {
+              "description": "Success Response",
+              "summary": "Success Response",
+              "value": {
+                "baseId": "appLkNDICXNqxSDhG",
+                "includeCsvFormat": true,
+                "shouldSendEmailOnCompletion": true
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "baseId": {
+                "description": "Base ID to create eDiscovery export for.",
+                "type": "string"
+              },
+              "includeCsvFormat": {
+                "description": "If set, also export the base as CSVs (in a zipped file). Once the export is\nready for download, the URL to the zip file will be available in the `csvZipDownloadUrl` attribute.",
+                "type": "boolean"
+              },
+              "shouldSendEmailOnCompletion": {
+                "description": "If set, an email will be sent to the user who initiated the export once the\nexport is ready for download.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "baseId"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success Response": {
+                "description": "Success Response",
+                "summary": "Success Response",
+                "value": {
+                  "createdTime": "2021-01-01T00:00:00.000Z",
+                  "id": "etkJkReGfIaW8DZq5",
+                  "request": {
+                    "baseId": "appLkNDICXNqxSDhG",
+                    "includeCsvFormat": true,
+                    "shouldSendEmailOnCompletion": true
+                  },
+                  "state": "processing",
+                  "user": {
+                    "email": "foo@bar.com",
+                    "id": "usrL2PNC5o3H4lBEi",
+                    "name": "Barry Allen"
+                  }
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "createdTime": {
+                  "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                  "type": "string"
+                },
+                "data": {
+                  "description": "Available once the export completes.",
+                  "properties": {
+                    "csvZipDownloadUrl": {
+                      "description": "URL to download CSV export (as a zipped file), if `includeCsvFormat` was\nset for this export.",
+                      "type": "string"
+                    },
+                    "expirationTime": {
+                      "description": "The date and time at which the download URLs expire.",
+                      "type": "string"
+                    },
+                    "jsonDownloadUrl": {
+                      "description": "URL to download JSON export.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "jsonDownloadUrl",
+                    "expirationTime"
+                  ],
+                  "type": "object"
+                },
+                "error": {
+                  "description": "If state is `error`, this will contain an error message.",
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "request": {
+                  "properties": {
+                    "baseId": {
+                      "description": "Base ID of the export.",
+                      "type": "string"
+                    },
+                    "includeCsvFormat": {
+                      "description": "Whether the export includes a CSV export (as a zipped file).",
+                      "type": "boolean"
+                    },
+                    "shouldSendEmailOnCompletion": {
+                      "description": "Whether an email notification should be sent when the export is complete.",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "baseId",
+                    "includeCsvFormat",
+                    "shouldSendEmailOnCompletion"
+                  ],
+                  "type": "object"
+                },
+                "state": {
+                  "enum": [
+                    "pending",
+                    "processing",
+                    "error",
+                    "done"
+                  ],
+                  "type": "string"
+                },
+                "user": {
+                  "description": "The user that created the eDiscovery export.",
+                  "properties": {
+                    "email": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "description": "A user ID",
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "email",
+                    "name"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "id",
+                "createdTime",
+                "user",
+                "request",
+                "state"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Error Response": {
+                "description": "Invalid base ID",
+                "summary": "Error Response",
+                "value": {
+                  "error": {
+                    "type": "NOT_FOUND"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "404 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.exports:manage"
+        ]
+      }
+    ],
+    "summary": "Create eDiscovery export",
+    "tags": [
+      "changeEvents"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "oauthAccessToken"
+    ],
+    "x-airtable-override-documentation-billing-plan": [
+      "enterpriseScale"
+    ]
+  }
+}

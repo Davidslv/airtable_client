@@ -1,0 +1,243 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "enterpriseAccountId",
+      "required": true,
+      "schema": {
+        "pattern": "ent[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "dataTableId",
+      "required": true,
+      "schema": {
+        "pattern": "edt[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "post": {
+    "description": "Read records from a HyperDB table",
+    "operationId": "hyperdb-table-read-records",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Filtering on primary key": {
+              "description": "Simple filtering on primary key",
+              "summary": "Filtering on primary key",
+              "value": {
+                "primaryKeys": [
+                  "483",
+                  "484",
+                  "99294934924299"
+                ]
+              }
+            },
+            "Querying all records - first request": {
+              "description": "Example of how to query all records.",
+              "summary": "Querying all records - first request",
+              "value": {}
+            },
+            "Querying all records - second request using cursor": {
+              "description": "Example of how to query all records using a cursor returned in a previous request",
+              "summary": "Querying all records - second request using cursor",
+              "value": {
+                "cursor": "25k49x"
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "cursor": {
+                "type": "string"
+              },
+              "fields": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "maxRecords": {
+                "type": "number"
+              },
+              "primaryKeys": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Filtering on primary key": {
+                "description": "Simple filtering on primary key",
+                "summary": "Filtering on primary key",
+                "value": {
+                  "nextCursor": null,
+                  "records": [
+                    {
+                      "fields": {
+                        "id": "473",
+                        "joined_date": "2025-02-25T12:00:00.000Z",
+                        "name": "Frank"
+                      },
+                      "primaryKey": "483"
+                    },
+                    {
+                      "fields": {
+                        "id": "484",
+                        "joined_date": null,
+                        "name": "Alice"
+                      },
+                      "primaryKey": "484"
+                    }
+                  ]
+                }
+              },
+              "Querying all records - first request": {
+                "description": "Example of how to query all records.",
+                "summary": "Querying all records - first request",
+                "value": {
+                  "nextCursor": "25k49x",
+                  "records": [
+                    {
+                      "fields": {
+                        "id": "320",
+                        "joined_date": "2022-03-02T10:00:000.000Z",
+                        "name": "Pranesh"
+                      },
+                      "primaryKey": "320"
+                    },
+                    {
+                      "fields": {
+                        "id": "432",
+                        "joined_date": "2022-08-22T10:00:000.000Z",
+                        "name": "James"
+                      },
+                      "primaryKey": "432"
+                    },
+                    {
+                      "fields": {
+                        "id": "473",
+                        "joined_date": "2025-02-25T12:00:00.000Z",
+                        "name": "Frank"
+                      },
+                      "primaryKey": "483"
+                    }
+                  ]
+                }
+              },
+              "Querying all records - second request using cursor": {
+                "description": "Example of how to query all records using a cursor returned in a previous request",
+                "summary": "Querying all records - second request using cursor",
+                "value": {
+                  "nextCursor": null,
+                  "records": [
+                    {
+                      "fields": {
+                        "id": "484",
+                        "joined_date": null,
+                        "name": "Alice"
+                      },
+                      "primaryKey": "484"
+                    },
+                    {
+                      "fields": {
+                        "id": "464",
+                        "joined_date": "2023-01-20T10:00:000.000Z",
+                        "name": "Nolan"
+                      },
+                      "primaryKey": "464"
+                    }
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "nextCursor": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "records": {
+                  "items": {
+                    "properties": {
+                      "fields": {
+                        "additionalProperties": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "type": "object"
+                      },
+                      "primaryKey": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "primaryKey",
+                      "fields"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "records",
+                "nextCursor"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "hyperDB.records:read"
+        ]
+      }
+    ],
+    "summary": "Read records from a HyperDB table",
+    "tags": [
+      "hyperDB",
+      "enterprise"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken"
+    ],
+    "x-airtable-override-documentation-billing-plan": [
+      "enterpriseScale"
+    ]
+  }
+}

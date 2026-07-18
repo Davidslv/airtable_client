@@ -1,0 +1,73 @@
+{
+  "delete": {
+    "description": "Delete a base invite.\n\nThe invite must be [outstanding](/api/org-management-glossary#outstanding-invite).",
+    "operationId": "delete-base-invite",
+    "parameters": [],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {}
+        },
+        "description": "200 Response"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Invite not outstanding": {
+                "description": "The invite must be [outstanding](/api/org-management-glossary#outstanding-invite).",
+                "summary": "Invite not outstanding",
+                "value": {
+                  "error": {
+                    "message": "You are not permitted to perform this operation",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "403 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases:write"
+        ]
+      }
+    ],
+    "summary": "Delete base invite",
+    "tags": [
+      "invites"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ],
+    "x-airtable-override-documentation-scopes-and-user-role": {
+      "userRoleMarkdown": "Base collaborators subject to [sharing restrictions](https://support.airtable.com/docs/workspace-sharing-restrictions)"
+    }
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "inviteId",
+      "required": true,
+      "schema": {
+        "pattern": "inv[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ]
+}

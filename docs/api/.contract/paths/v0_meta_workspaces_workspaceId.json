@@ -1,0 +1,387 @@
+{
+  "delete": {
+    "description": "Deletes the specified workspace.\n\nDeleted workspaces can be restored by workspace owners from the Trash UI, up to the workspace's billing plan retention period.\n\n**WARNING:** If the API user is not currently a workspace owner (one example where this can happen is if the API user is an enterprise admin), the workspace will not show up in the user's Trash.\n\n**WARNING:** Any bases in the deleted workspace will no longer be accessible, be sure to double check whether there are any actively used bases before proceeding with workspace deletion. If you want to retain access to these bases, you should transfer the bases to another workspace before deleting the workspace.",
+    "operationId": "delete-workspace",
+    "parameters": [],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success description",
+                "summary": "Success response",
+                "value": {
+                  "deleted": true,
+                  "id": "wspmhESAta6clCCwF"
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "deleted": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "deleted",
+                "id"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Not admin": {
+                "description": "Only an admin can perform this action.",
+                "summary": "Not admin",
+                "value": {
+                  "error": {
+                    "message": "You are not permitted to perform this operation",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "403 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases:manage"
+        ]
+      }
+    ],
+    "summary": "Delete workspace",
+    "tags": [
+      "workspace"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "oauthAccessToken"
+    ]
+  },
+  "get": {
+    "description": "Returns basic information on the workspace. Does not include deleted collaborators and only include [outstanding](/api/org-management-glossary#outstanding-invite) invites.",
+    "operationId": "get-workspace-collaborators",
+    "parameters": [
+      {
+        "in": "query",
+        "name": "include",
+        "schema": {
+          "description": "If specified, collaborators or inviteLinks key\nwill be included in the response object. Otherwise they will be left out.",
+          "items": {
+            "enum": [
+              "collaborators",
+              "inviteLinks"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success Response",
+                "summary": "Success response",
+                "value": {
+                  "baseIds": [
+                    "appLkNDICXNqxSDhG",
+                    "appSW9R5uCNmRmfl6"
+                  ],
+                  "collaborators": {
+                    "baseCollaborators": [
+                      {
+                        "baseId": "appLkNDICXNqxSDhG",
+                        "createdTime": "2019-01-03T12:33:12.421Z",
+                        "email": "foo@bam.com",
+                        "grantedByUserId": "usrL2PNC5o3H4lBEi",
+                        "permissionLevel": "create",
+                        "userId": "usrsOEchC9xuwRgKk"
+                      }
+                    ],
+                    "workspaceCollaborators": [
+                      {
+                        "createdTime": "2019-01-03T12:33:12.421Z",
+                        "email": "foo@bar.com",
+                        "grantedByUserId": "usrL2PNC5o3H4lBEi",
+                        "permissionLevel": "owner",
+                        "userId": "usrL2PNC5o3H4lBEi"
+                      }
+                    ]
+                  },
+                  "createdTime": "2019-01-03T12:33:12.421Z",
+                  "groupCollaborators": {
+                    "baseCollaborators": [
+                      {
+                        "baseId": "appLkNDICXNqxSDhG",
+                        "createdTime": "2019-01-03T12:33:12.421Z",
+                        "grantedByUserId": "usrL2PNC5o3H4lBEi",
+                        "groupId": "ugpR8ZT9KtIgp8Bh3",
+                        "name": "group 2",
+                        "permissionLevel": "create"
+                      }
+                    ],
+                    "workspaceCollaborators": [
+                      {
+                        "createdTime": "2019-01-03T12:33:12.421Z",
+                        "grantedByUserId": "usrL2PNC5o3H4lBEi",
+                        "groupId": "ugp1mKGb3KXUyQfOZ",
+                        "name": "group 1",
+                        "permissionLevel": "edit"
+                      }
+                    ]
+                  },
+                  "id": "wspmhESAta6clCCwF",
+                  "individualCollaborators": {
+                    "baseCollaborators": [
+                      {
+                        "baseId": "appLkNDICXNqxSDhG",
+                        "createdTime": "2019-01-03T12:33:12.421Z",
+                        "email": "foo@bam.com",
+                        "grantedByUserId": "usrL2PNC5o3H4lBEi",
+                        "permissionLevel": "create",
+                        "userId": "usrsOEchC9xuwRgKk"
+                      }
+                    ],
+                    "workspaceCollaborators": [
+                      {
+                        "createdTime": "2019-01-03T12:33:12.421Z",
+                        "email": "foo@bar.com",
+                        "grantedByUserId": "usrL2PNC5o3H4lBEi",
+                        "permissionLevel": "owner",
+                        "userId": "usrL2PNC5o3H4lBEi"
+                      }
+                    ]
+                  },
+                  "inviteLinks": {
+                    "baseInviteLinks": [
+                      {
+                        "baseId": "appSW9R5uCNmRmfl6",
+                        "createdTime": "2019-01-03T12:33:12.421Z",
+                        "id": "invJiqaXmPqq6Ec87",
+                        "invitedEmail": null,
+                        "permissionLevel": "read",
+                        "referredByUserId": "usrsOEchC9xuwRgKk",
+                        "restrictedToEmailDomains": [],
+                        "type": "multiUse"
+                      }
+                    ],
+                    "workspaceInviteLinks": [
+                      {
+                        "createdTime": "2019-01-03T12:33:12.421Z",
+                        "id": "invJiqaXmPqq6Ec87",
+                        "invitedEmail": "bam@bam.com",
+                        "permissionLevel": "owner",
+                        "referredByUserId": "usrL2PNC5o3H4lBEi",
+                        "restrictedToEmailDomains": [
+                          "foobar.com"
+                        ],
+                        "type": "singleUse"
+                      }
+                    ]
+                  },
+                  "name": "my first workspace",
+                  "workspaceRestrictions": {
+                    "inviteCreationRestriction": "onlyOwners",
+                    "shareCreationRestriction": "unrestricted"
+                  }
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "baseIds": {
+                  "items": {
+                    "description": "Base ID, a unique identifier for a base.",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "collaborators": {
+                  "deprecated": true,
+                  "description": "Please use **individualCollaborators** and **groupCollaborators** instead.",
+                  "properties": {
+                    "baseCollaborators": {
+                      "items": {
+                        "$ref": "#/components/schemas/Base-individual-collaborator"
+                      },
+                      "type": "array"
+                    },
+                    "workspaceCollaborators": {
+                      "items": {
+                        "$ref": "#/components/schemas/Individual-Collaborator"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "workspaceCollaborators",
+                    "baseCollaborators"
+                  ],
+                  "type": "object"
+                },
+                "createdTime": {
+                  "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                  "type": "string"
+                },
+                "groupCollaborators": {
+                  "description": "Groups whose members are collaborating on this workspace.\n\n**Note:** Group cannot be ***owner*** of a workspace.",
+                  "properties": {
+                    "baseCollaborators": {
+                      "items": {
+                        "$ref": "#/components/schemas/Base-group-collaborator"
+                      },
+                      "type": "array"
+                    },
+                    "workspaceCollaborators": {
+                      "items": {
+                        "$ref": "#/components/schemas/Group-Collaborator"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "workspaceCollaborators",
+                    "baseCollaborators"
+                  ],
+                  "type": "object"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "individualCollaborators": {
+                  "description": "Individual users that are explicitly added as collaborators on the workspace.\nDoes not include users that only have access via membership in a group that has been added as a collaborator.",
+                  "properties": {
+                    "baseCollaborators": {
+                      "items": {
+                        "$ref": "#/components/schemas/Base-individual-collaborator"
+                      },
+                      "type": "array"
+                    },
+                    "workspaceCollaborators": {
+                      "items": {
+                        "$ref": "#/components/schemas/Individual-Collaborator"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "workspaceCollaborators",
+                    "baseCollaborators"
+                  ],
+                  "type": "object"
+                },
+                "inviteLinks": {
+                  "properties": {
+                    "baseInviteLinks": {
+                      "items": {
+                        "$ref": "#/components/schemas/Base-invite-link"
+                      },
+                      "type": "array"
+                    },
+                    "workspaceInviteLinks": {
+                      "items": {
+                        "$ref": "#/components/schemas/Invite-link"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "workspaceInviteLinks",
+                    "baseInviteLinks"
+                  ],
+                  "type": "object"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "workspaceRestrictions": {
+                  "description": "[Sharing restrictions settings](https://support.airtable.com/docs/workspace-sharing-restrictions) enforced on the workspace.",
+                  "properties": {
+                    "inviteCreationRestriction": {
+                      "enum": [
+                        "unrestricted",
+                        "onlyOwners"
+                      ],
+                      "type": "string"
+                    },
+                    "shareCreationRestriction": {
+                      "enum": [
+                        "unrestricted",
+                        "onlyOwners"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "inviteCreationRestriction",
+                    "shareCreationRestriction"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "createdTime",
+                "baseIds",
+                "workspaceRestrictions"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases:read"
+        ]
+      }
+    ],
+    "summary": "Get workspace collaborators",
+    "tags": [
+      "collaborators"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ],
+    "x-airtable-override-documentation-billing-plan": [],
+    "x-airtable-override-documentation-scopes-and-user-role": {
+      "userRoleMarkdown": "Workspace read-only"
+    }
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "workspaceId",
+      "required": true,
+      "schema": {
+        "pattern": "wsp[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ]
+}

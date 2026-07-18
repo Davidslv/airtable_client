@@ -1,0 +1,139 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "pageBundleId",
+      "required": true,
+      "schema": {
+        "pattern": "pbd[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "post": {
+    "description": "Use this to add a collaborator to an interface.",
+    "operationId": "add-interface-collaborator",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "schema": {
+            "properties": {
+              "collaborators": {
+                "description": "This endpoint accepts two types of collaborators: **individual user** and **group**. This route currently supports adding only one collaborator at a time.",
+                "items": {
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "group": {
+                          "not": {}
+                        },
+                        "permissionLevel": {
+                          "enum": [
+                            "read",
+                            "comment",
+                            "edit"
+                          ],
+                          "type": "string"
+                        },
+                        "user": {
+                          "properties": {
+                            "id": {
+                              "description": "A user ID",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id"
+                          ],
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "permissionLevel",
+                        "user"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "properties": {
+                        "group": {
+                          "properties": {
+                            "id": {
+                              "description": "A user group ID",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id"
+                          ],
+                          "type": "object"
+                        },
+                        "permissionLevel": {
+                          "enum": [
+                            "read",
+                            "comment",
+                            "edit"
+                          ],
+                          "type": "string"
+                        },
+                        "user": {
+                          "not": {}
+                        }
+                      },
+                      "required": [
+                        "group",
+                        "permissionLevel"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "collaborators"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {}
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases:write"
+        ]
+      }
+    ],
+    "summary": "Add interface collaborator",
+    "tags": [
+      "collaborators"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ],
+    "x-airtable-override-documentation-scopes-and-user-role": {
+      "userRoleMarkdown": "Base collaborators subject to [sharing restrictions](https://support.airtable.com/docs/workspace-sharing-restrictions)"
+    }
+  }
+}

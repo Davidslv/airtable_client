@@ -1,0 +1,1376 @@
+{
+  "delete": {
+    "description": "Deletes records given an array of record ids",
+    "operationId": "delete-multiple-records",
+    "parameters": [
+      {
+        "examples": {
+          "Success response": {
+            "description": "Success Response",
+            "summary": "Success response",
+            "value": [
+              "rec560UJdUtocSouk",
+              "rec3lbPRG4aVqkeOQ"
+            ]
+          }
+        },
+        "in": "query",
+        "name": "records",
+        "schema": {
+          "description": "The recordIds of each record to be deleted.",
+          "items": {
+            "description": "Record ID",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success Response",
+                "summary": "Success response",
+                "value": {
+                  "records": [
+                    {
+                      "deleted": true,
+                      "id": "rec560UJdUtocSouk"
+                    },
+                    {
+                      "deleted": true,
+                      "id": "rec3lbPRG4aVqkeOQ"
+                    }
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "records": {
+                  "items": {
+                    "properties": {
+                      "deleted": {
+                        "const": true,
+                        "type": "boolean"
+                      },
+                      "id": {
+                        "description": "Record ID",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "deleted"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "records"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "data.records:write"
+        ]
+      }
+    ],
+    "summary": "Delete multiple records",
+    "tags": [
+      "record"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ]
+  },
+  "get": {
+    "description": "List records in a table. Note that table names and table ids can be used interchangeably.\nWe recommend using table IDs so you don't need to modify your API request when your table name changes.\n\nThe server returns one page of records at a time. Each page will contain **pageSize** records, which is 100 by default.\nIf there are more records, the response will contain an **offset**. To fetch the next page of records, include **offset** in the next request's parameters.\nPagination will stop when you've reached the end of your table. If the **maxRecords** parameter is passed, pagination will stop once you've reached this maximum.\n\nReturned records do not include any fields with \"empty\" values, e.g. **\"\"**, **[]**, or **false**.\n\nYou can filter, sort, and format the results with query parameters. Note that these parameters need to be URL encoded.\nYou can use our [API URL encoder tool](https://codepen.io/airtable/pen/MeXqOg) to help with this.\nIf you are using a helper library like [Airtable.js](https://github.com/Airtable/airtable.js), these parameters will be automatically encoded.\n\n**Note** Airtable's API only accepts request with a URL shorter than 16,000 characters. Encoded formulas may cause your requests to exceed this limit.\nTo fix this issue you can instead make a POST request to `/v0/{baseId}/{tableIdOrName}/listRecords` while passing the parameters within the body of\nthe request instead of the query parameters.",
+    "operationId": "list-records",
+    "parameters": [
+      {
+        "in": "query",
+        "name": "timeZone",
+        "schema": {
+          "$ref": "#/components/schemas/Timezone",
+          "description": "The [time zone](https://support.airtable.com/docs/supported-timezones-for-set-timezone)\nthat should be used to format dates when using `string` as the `cellFormat`. This parameter is\nrequired when using `string` as the `cellFormat`."
+        }
+      },
+      {
+        "in": "query",
+        "name": "userLocale",
+        "schema": {
+          "description": "The [user locale](https://support.airtable.com/docs/supported-locale-modifiers-for-set-locale)\nthat should be used to format dates when using `string` as the `cellFormat`. This parameter is\nrequired when using `string` as the `cellFormat`.",
+          "type": "string"
+        }
+      },
+      {
+        "in": "query",
+        "name": "pageSize",
+        "schema": {
+          "description": "The number of records returned in each request. Must be less than or equal to 100. Default is 100.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-airtable-hide-null": true
+        }
+      },
+      {
+        "in": "query",
+        "name": "maxRecords",
+        "schema": {
+          "description": "The maximum total number of records that will be returned in your requests.\nIf this value is larger than **pageSize** (which is 100 by default), you may have to load multiple pages to reach this total.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-airtable-hide-null": true
+        }
+      },
+      {
+        "in": "query",
+        "name": "offset",
+        "schema": {
+          "description": "To fetch the next page of records, include offset from the previous request in the next request's parameters.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-airtable-hide-null": true
+        }
+      },
+      {
+        "in": "query",
+        "name": "view",
+        "schema": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The name or ID of a view in the table. If set, only the records in that view will be returned.\nThe records will be sorted according to the order of the view unless the **sort** parameter is included, which overrides that order.\nFields hidden in this view will be returned in the results. To only return a subset of fields, use the **fields** parameter.",
+          "x-airtable-hide-null": true
+        }
+      },
+      {
+        "in": "query",
+        "name": "sort",
+        "schema": {
+          "anyOf": [
+            {
+              "items": {
+                "properties": {
+                  "direction": {
+                    "enum": [
+                      "asc",
+                      "desc",
+                      null
+                    ],
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "x-airtable-hide-null": true
+                  },
+                  "field": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "field"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A list of sort objects that specifies how the records will be ordered.\nEach sort object must have a **field** key specifying the name of the field to sort on,\nand an optional **direction** key that is either **\"asc\"** or **\"desc\"**. The default direction is **\"asc\"**.\n\nThe **sort** parameter overrides the sorting of the view specified in the **view** parameter.\nIf neither the **sort** nor the **view** parameter is included, the order of records is arbitrary.",
+          "x-airtable-hide-null": true
+        }
+      },
+      {
+        "in": "query",
+        "name": "filterByFormula",
+        "schema": {
+          "description": "A [formula](https://support.airtable.com/docs/formula-field-reference) used to filter records.\nThe formula will be evaluated for each record, and if the result is not **0**, **false**, **\"\"**, **NaN**, **[]**,\nor **#Error!** the record will be included in the response. We recommend testing your formula in the Formula field UI\nbefore using it in your API request.\n\nIf combined with the **view** parameter, only records in that view which satisfy the formula will be returned.\n\nThe formula must be encoded first before passing it as a value.\nYou can use [this tool](https://codepen.io/airtable/full/MeXqOg) to not only encode the formula but also create the entire url you need.\n\nFormulas can use field names or field IDs inside the formula.\n\n**Note** Airtable's API only accepts request with a URL shorter than 16,000 characters.\nEncoded formulas may cause your requests to exceed this limit. To fix this issue you can instead make a\nPOST request to `/v0/{baseId}/{tableIdOrName}/listRecords` while passing the\nparameters within the body of the request instead of the query parameters.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-airtable-hide-null": true
+        }
+      },
+      {
+        "in": "query",
+        "name": "cellFormat",
+        "schema": {
+          "anyOf": [
+            {
+              "enum": [
+                "json",
+                "string"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The format that should be used for cell values. Supported values are:\n- **json**: cells will be formatted as JSON, depending on the field type.\n- **string**: cells will be formatted as user-facing strings, regardless of the field type.\nThe **timeZone** and **userLocale** parameters are required when using **string** as the **cellFormat**.\n\n**Note**: You should not rely on the format of these strings, as it is subject to change.\n\nThe default is **json**.",
+          "x-airtable-hide-null": true
+        }
+      },
+      {
+        "in": "query",
+        "name": "fields",
+        "schema": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Only data for fields whose names or IDs are in this list will be included in the result.\nIf you don't need every field, you can use this parameter to reduce the amount of data transferred.\n\n**Note** Airtable's API only accepts request with a URL shorter than 16,000 characters.\nEncoded formulas may cause your requests to exceed this limit. To fix this issue you can instead make a\nPOST request to `/v0/{baseId}/{tableIdOrName}/listRecords` while passing the\nparameters within the body of the request instead of the query parameters.",
+          "x-airtable-hide-null": true
+        }
+      },
+      {
+        "in": "query",
+        "name": "returnFieldsByFieldId",
+        "schema": {
+          "description": "An optional boolean value that lets you return field objects where the key is the field id.\n\nThis defaults to **false**, which returns field objects where the key is the field name.",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "x-airtable-hide-null": true
+        }
+      },
+      {
+        "in": "query",
+        "name": "includeDateDependencyMetadata",
+        "schema": {
+          "description": "An optional boolean value that returns linked record cell values as objects instead of record IDs.\n\nWhen `true`, all linked record fields return an array of objects with an `id` property.\nLinked record fields configured for date dependencies include an optional\n`dateDependencyMetadata` object with `dependencyType` and `buffer` fields (when date dependencies are configured\nin fixed mode).\nWhen `false` or unset, linked record fields return an array of record ID strings.\n\nThis defaults to `false`.",
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "x-airtable-hide-null": true
+        }
+      },
+      {
+        "in": "query",
+        "name": "recordMetadata",
+        "schema": {
+          "description": "An optional field that, if specified, includes **commentCount** on each record returned.",
+          "items": {
+            "const": "commentCount",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success Response",
+                "summary": "Success response",
+                "value": {
+                  "records": [
+                    {
+                      "createdTime": "2022-09-12T21:03:48.000Z",
+                      "fields": {
+                        "Address": "333 Post St",
+                        "Name": "Union Square",
+                        "Visited": true
+                      },
+                      "id": "rec560UJdUtocSouk"
+                    },
+                    {
+                      "createdTime": "2022-09-12T21:03:48.000Z",
+                      "fields": {
+                        "Address": "1 Ferry Building",
+                        "Name": "Ferry Building"
+                      },
+                      "id": "rec3lbPRG4aVqkeOQ"
+                    }
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "description": "List of records with fields and cell values",
+              "properties": {
+                "offset": {
+                  "description": "If there are more records, the response will contain an offset. Pass this offset into the\nnext request to fetch the next page of records.",
+                  "type": "string"
+                },
+                "records": {
+                  "items": {
+                    "description": "A single record with field and cell values",
+                    "properties": {
+                      "commentCount": {
+                        "description": "The number of comments (if there are any) on the record.\n\nThe `recordMetadata` query parameter must include `\"commentCount\"` in order to receive this.",
+                        "type": "number"
+                      },
+                      "createdTime": {
+                        "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                        "type": "string"
+                      },
+                      "fields": {
+                        "additionalProperties": {
+                          "$ref": "#/components/schemas/Cell-value"
+                        },
+                        "description": "Cell values are keyed by either field name or field ID (conditioned on `returnFieldsByFieldId`).\n\nSee [Cell Values](/api/field-model) for more information on cell value response types.",
+                        "type": "object"
+                      },
+                      "id": {
+                        "description": "Record ID",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "createdTime",
+                      "fields"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "records"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Iteration timeout": {
+                "description": "Iteration may timeout due to client inactivity or server restarts. It may then restart iteration from the beginning.",
+                "summary": "Iteration timeout",
+                "value": {
+                  "error": {
+                    "type": "LIST_RECORDS_ITERATOR_NOT_AVAILABLE"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "422 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "data.records:read"
+        ]
+      }
+    ],
+    "summary": "List records",
+    "tags": [
+      "record"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ]
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "tableIdOrName",
+      "required": true,
+      "schema": {
+        "pattern": "[^/]+$",
+        "type": "string"
+      }
+    }
+  ],
+  "patch": {
+    "description": "Updates records, or upserts them when `performUpsert` is set (see below).\n\nThe URL path accepts both table names and table IDs. We recommend using table IDs so you don't need to modify\nyour API request when your table name changes.\n\nA `PATCH` request will only update the fields included in the request. Fields not included in the request will be unchanged.\nA `PUT` request will perform a destructive update and clear all unincluded cell values.\n\n### Upserts\nSet the `performUpsert` property in your request to enable upsert behavior. When upserting is enabled, the `id` property\nof records becomes optional. Records that do not include `id` will use the fields chosen by [`fieldsToMergeOn`](/api/update-multiple-records#request-performupsert-fieldstomergeon)\nas an external ID to match with existing records.\n\n* If zero matches are found, a new record will be created.\n* If one match is found, that record will be updated.\n* If multiple matches are found, the request will fail.\n\nRecords that include `id` will ignore `fieldsToMergeOn` and behave as normal updates. If no record with the given `id` exists,\nthe request will fail and will not create a new record.\nThe API response for upsert requests will additionally include `updatedRecords` and `createdRecords` arrays, indicating which records\nin the `records` array already existed and were updated, or did not exist and were created, respectively.\n\nAirtable reserves the right to throttle upsert requests differently from the [standard rate limit throttling policy](https://airtable.com/developers/web/api/rate-limits).\n\n### Typecasting\nSet the `typecast` parameter to `true` to enable typecasting. When typecasting is enabled, Airtable will try to convert string values\nin a record's `fields` object to the appropriate cell value. This conversion is only performed on a best-effort basis.\nTypecasting is disabled by default to ensure your data's integrity, but it may be helpful when integrating with third-party services.",
+    "operationId": "update-multiple-records",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success response patch (update only)": {
+              "description": "Success Response Patch (update only)",
+              "summary": "Success response patch (update only)",
+              "value": {
+                "records": [
+                  {
+                    "fields": {
+                      "Address": "501 Twin Peaks Blvd",
+                      "Name": "Twin Peaks",
+                      "Visited": true
+                    },
+                    "id": "rec560UJdUtocSouk"
+                  },
+                  {
+                    "fields": {
+                      "Visited": true
+                    },
+                    "id": "rec3lbPRG4aVqkeOQ"
+                  }
+                ]
+              }
+            },
+            "Success response patch (upsert)": {
+              "description": "Success Response Patch (upsert)",
+              "summary": "Success response patch (upsert)",
+              "value": {
+                "performUpsert": {
+                  "fieldsToMergeOn": [
+                    "Name"
+                  ]
+                },
+                "records": [
+                  {
+                    "fields": {
+                      "Address": "501 Twin Peaks Blvd",
+                      "Name": "Twin Peaks",
+                      "Visited": true
+                    }
+                  },
+                  {
+                    "fields": {
+                      "Name": "New Park",
+                      "Visited": true
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "performUpsert": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "fieldsToMergeOn": {
+                        "description": "An array with at least one and at most three field names or IDs. IDs must uniquely identify\na single record. These cannot be computed fields (formulas, lookups, rollups), and must be\none of the following types: number, text, long text, single select, multiple select, date.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "fieldsToMergeOn"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Enables upsert behavior when set.\n\n**fieldsToMergeOn** will be used as an external ID to match records for updates. For records\nwhere no match is found, a new Airtable record will be created.",
+                "x-airtable-hide-null": true
+              },
+              "records": {
+                "items": {
+                  "properties": {
+                    "fields": {
+                      "additionalProperties": {
+                        "$ref": "#/components/schemas/Cell-value"
+                      },
+                      "type": "object"
+                    },
+                    "id": {
+                      "description": "The ID of the record to update. Required when **performUpsert** is undefined.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "fields"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "returnFieldsByFieldId": {
+                "description": "If set to `true`, records in the API response will key the **fields** object by field ID.\n\nDefaults to `false` when unset, which returns **fields** objects keyed by field name.",
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "x-airtable-hide-null": true
+              },
+              "typecast": {
+                "description": "If set to `true`, Airtable will try to convert string values into the appropriate\ncell value. This conversion is only performed on a best-effort basis. To ensure your data's\nintegrity, this should only be used when necessary.\n\nDefaults to `false` when unset.",
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "x-airtable-hide-null": true
+              }
+            },
+            "required": [
+              "records"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response patch (update only)": {
+                "description": "Success Response Patch (update only)",
+                "summary": "Success response patch (update only)",
+                "value": {
+                  "records": [
+                    {
+                      "createdTime": "2022-09-12T21:03:48.000Z",
+                      "fields": {
+                        "Address": "501 Twin Peaks Blvd",
+                        "Name": "Twin Peaks",
+                        "Visited": true
+                      },
+                      "id": "rec560UJdUtocSouk"
+                    },
+                    {
+                      "createdTime": "2022-09-12T21:03:48.000Z",
+                      "fields": {
+                        "Address": "1 Ferry Building",
+                        "Name": "Ferry Building",
+                        "Visited": true
+                      },
+                      "id": "rec3lbPRG4aVqkeOQ"
+                    }
+                  ]
+                }
+              },
+              "Success response patch (upsert)": {
+                "description": "Success Response Patch (upsert)",
+                "summary": "Success response patch (upsert)",
+                "value": {
+                  "createdRecords": [
+                    "recsHMqsp3GEm3lEi"
+                  ],
+                  "records": [
+                    {
+                      "createdTime": "2022-09-12T21:03:48.000Z",
+                      "fields": {
+                        "Address": "501 Twin Peaks Blvd",
+                        "Name": "Twin Peaks",
+                        "Visited": true
+                      },
+                      "id": "rec560UJdUtocSouk"
+                    },
+                    {
+                      "createdTime": "2022-11-15T01:02:04.400Z",
+                      "fields": {
+                        "Name": "New Park",
+                        "Visited": true
+                      },
+                      "id": "recsHMqsp3GEm3lEi"
+                    }
+                  ],
+                  "updatedRecords": [
+                    "rec560UJdUtocSouk"
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "details": {
+                      "properties": {
+                        "message": {
+                          "const": "partialSuccess",
+                          "type": "string"
+                        },
+                        "reasons": {
+                          "items": {
+                            "enum": [
+                              "attachmentsFailedUploading",
+                              "attachmentUploadRateIsTooHigh"
+                            ],
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "message",
+                        "reasons"
+                      ],
+                      "type": "object"
+                    },
+                    "records": {
+                      "items": {
+                        "properties": {
+                          "createdTime": {
+                            "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                            "type": "string"
+                          },
+                          "fields": {
+                            "additionalProperties": {
+                              "$ref": "#/components/schemas/Cell-value"
+                            },
+                            "description": "Cell values are keyed by either field name or field ID (conditioned on `returnFieldsByFieldId`).\n\nSee [Cell Values](/api/field-model) for more information on cell value response types.",
+                            "type": "object"
+                          },
+                          "id": {
+                            "description": "Record ID",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "createdTime",
+                          "fields"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "records"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "properties": {
+                    "createdRecords": {
+                      "description": "Record IDs of records created by the upsert request.",
+                      "items": {
+                        "description": "Record ID",
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "details": {
+                      "properties": {
+                        "message": {
+                          "const": "partialSuccess",
+                          "type": "string"
+                        },
+                        "reasons": {
+                          "items": {
+                            "enum": [
+                              "attachmentsFailedUploading",
+                              "attachmentUploadRateIsTooHigh"
+                            ],
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "message",
+                        "reasons"
+                      ],
+                      "type": "object"
+                    },
+                    "records": {
+                      "items": {
+                        "properties": {
+                          "createdTime": {
+                            "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                            "type": "string"
+                          },
+                          "fields": {
+                            "additionalProperties": {
+                              "$ref": "#/components/schemas/Cell-value"
+                            },
+                            "description": "Cell values are keyed by either field name or field ID (conditioned on `returnFieldsByFieldId`).\n\nSee [Cell Values](/api/field-model) for more information on cell value response types.",
+                            "type": "object"
+                          },
+                          "id": {
+                            "description": "Record ID",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "createdTime",
+                          "fields"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "updatedRecords": {
+                      "description": "Record IDs of existing records modified by the upsert request.",
+                      "items": {
+                        "description": "Record ID",
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "createdRecords",
+                    "records",
+                    "updatedRecords"
+                  ],
+                  "type": "object"
+                }
+              ]
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "data.records:write"
+        ]
+      }
+    ],
+    "summary": "Update multiple records",
+    "tags": [
+      "record"
+    ],
+    "x-airtable-alternate-request-types": [
+      "put"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ]
+  },
+  "post": {
+    "description": "Creates multiple records. Note that table names and table ids can be used interchangeably.\nWe recommend using table IDs so you don't need to modify your API request when your table name changes.\n\nYour request body should include an array of record objects. Each of these objects should have one key\nwhose value is an inner object containing your record's cell values, keyed by either field name or field id.\n\nReturns a unique array of the newly created record ids if the call succeeds.\n\nYou can also include a single record object at the top level.",
+    "operationId": "create-records",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success response multiple": {
+              "description": "Success Response Multiple",
+              "summary": "Success response multiple",
+              "value": {
+                "records": [
+                  {
+                    "fields": {
+                      "Address": "333 Post St",
+                      "Name": "Union Square",
+                      "Visited": true
+                    }
+                  },
+                  {
+                    "fields": {
+                      "Address": "1 Ferry Building",
+                      "Name": "Ferry Building"
+                    }
+                  }
+                ]
+              }
+            },
+            "Success response single": {
+              "description": "Success Response Single",
+              "summary": "Success response single",
+              "value": {
+                "fields": {
+                  "Address": "333 Post St",
+                  "Name": "Union Square",
+                  "Visited": true
+                }
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "fields": {
+                "anyOf": [
+                  {
+                    "additionalProperties": {
+                      "$ref": "#/components/schemas/Cell-value"
+                    },
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Create **a single** record",
+                "x-airtable-hide-null": true
+              },
+              "records": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "properties": {
+                        "fields": {
+                          "additionalProperties": {
+                            "$ref": "#/components/schemas/Cell-value"
+                          },
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "fields"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Create **multiple** records\n\nPass in multiple records to create multiple in one request",
+                "x-airtable-hide-null": true
+              },
+              "returnFieldsByFieldId": {
+                "description": "An optional boolean value that lets you return field objects keyed by the field id.\n\nThis defaults to `false`, which returns field objects where the key is the field name.",
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "x-airtable-hide-null": true
+              },
+              "typecast": {
+                "description": "The Airtable API will perform best-effort automatic data conversion from string values\nif the typecast parameter is passed in. Automatic conversion is disabled by default to\nensure data integrity, but it may be helpful for integrating with 3rd party data sources.",
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "x-airtable-hide-null": true
+              }
+            },
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response multiple": {
+                "description": "Success Response Multiple",
+                "summary": "Success response multiple",
+                "value": {
+                  "records": [
+                    {
+                      "createdTime": "2022-09-12T21:03:48.000Z",
+                      "fields": {
+                        "Address": "333 Post St",
+                        "Name": "Union Square",
+                        "Visited": true
+                      },
+                      "id": "rec560UJdUtocSouk"
+                    },
+                    {
+                      "createdTime": "2022-09-12T21:03:48.000Z",
+                      "fields": {
+                        "Address": "1 Ferry Building",
+                        "Name": "Ferry Building"
+                      },
+                      "id": "rec3lbPRG4aVqkeOQ"
+                    }
+                  ]
+                }
+              },
+              "Success response single": {
+                "description": "Success Response Single",
+                "summary": "Success response single",
+                "value": {
+                  "createdTime": "2022-09-12T21:03:48.000Z",
+                  "fields": {
+                    "Address": "333 Post St",
+                    "Name": "Union Square",
+                    "Visited": true
+                  },
+                  "id": "rec560UJdUtocSouk"
+                }
+              }
+            },
+            "schema": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "details": {
+                      "properties": {
+                        "message": {
+                          "const": "partialSuccess",
+                          "type": "string"
+                        },
+                        "reasons": {
+                          "items": {
+                            "enum": [
+                              "attachmentsFailedUploading",
+                              "attachmentUploadRateIsTooHigh"
+                            ],
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "message",
+                        "reasons"
+                      ],
+                      "type": "object"
+                    },
+                    "records": {
+                      "items": {
+                        "properties": {
+                          "createdTime": {
+                            "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                            "type": "string"
+                          },
+                          "fields": {
+                            "additionalProperties": {
+                              "$ref": "#/components/schemas/Cell-value"
+                            },
+                            "description": "Cell values are keyed by either field name or field ID (conditioned on `returnFieldsByFieldId`).\n\nSee [Cell Values](/api/field-model) for more information on cell value response types.",
+                            "type": "object"
+                          },
+                          "id": {
+                            "description": "Record ID",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "createdTime",
+                          "fields"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "records"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "properties": {
+                    "createdTime": {
+                      "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                      "type": "string"
+                    },
+                    "details": {
+                      "properties": {
+                        "message": {
+                          "const": "partialSuccess",
+                          "type": "string"
+                        },
+                        "reasons": {
+                          "items": {
+                            "enum": [
+                              "attachmentsFailedUploading",
+                              "attachmentUploadRateIsTooHigh"
+                            ],
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "message",
+                        "reasons"
+                      ],
+                      "type": "object"
+                    },
+                    "fields": {
+                      "additionalProperties": {
+                        "$ref": "#/components/schemas/Cell-value"
+                      },
+                      "description": "Cell values are keyed by either field name or field ID (conditioned on `returnFieldsByFieldId`).\n\nSee [Cell Values](/api/field-model) for more information on cell value response types.",
+                      "type": "object"
+                    },
+                    "id": {
+                      "description": "Record ID",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "createdTime",
+                    "fields",
+                    "id"
+                  ],
+                  "type": "object"
+                }
+              ]
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "data.records:write"
+        ]
+      }
+    ],
+    "summary": "Create records",
+    "tags": [
+      "record"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ]
+  },
+  "put": {
+    "description": "Update multiple records. This will perform a **destructive** update and clear all unspecified cell values.\nTable names and table ids can be used interchangeably. We recommend using table IDs so you don't need to modify your API request when your table name changes.\n\nYour request body should include an array of record objects. Each of these objects should have an **id** property representing the record ID\nand a **fields** property which contains all of your record's cell values by field name or field id for all of your record's cell values by field name.\n\nTo issue an upsert request, where records would be created if no matching records to update are found, your request body should include a **performUpsert**\nparameter with **fieldsToMergeOn**. **fieldsToMergeOn** is an array with at least one and at most three field names or ids, where combined together,\nrepresent a unique record. Fields to merge on cannot be computed and must be of the following field types: number, text, long text, single select,\nmultiple select, and date. In this case, the id property within record objects is optional. In addition to **records**, **updatedRecords** and **createdRecords**\nwill be included as part of the response, containing record ids to specify which records were created or updated. Airtable reserves the right to throttle\nupsert requests differently from the standard rate limit throttling policy.\n\nAutomatic data conversion for update actions can be enabled via **typecast** parameter. The Airtable API will perform best-effort automatic data conversion\nfrom string values if the **typecast** parameter is passed in. Automatic conversion is disabled by default to ensure data integrity,\nbut it may be helpful for integrating with 3rd party data sources.",
+    "operationId": "update-multiple-records-put",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success response put (update only)": {
+              "description": "Success Response Put (update only)",
+              "summary": "Success response put (update only)",
+              "value": {
+                "records": [
+                  {
+                    "fields": {
+                      "Address": "501 Twin Peaks Blvd",
+                      "Name": "Twin Peaks",
+                      "Visited": true
+                    },
+                    "id": "rec560UJdUtocSouk"
+                  },
+                  {
+                    "fields": {
+                      "Address": "1 Ferry Building",
+                      "Name": "Ferry Building",
+                      "Visited": true
+                    },
+                    "id": "rec3lbPRG4aVqkeOQ"
+                  }
+                ]
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "performUpsert": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "fieldsToMergeOn": {
+                        "description": "An array with at least one and at most three field names or IDs. IDs must uniquely identify\na single record. These cannot be computed fields (formulas, lookups, rollups), and must be\none of the following types: number, text, long text, single select, multiple select, date.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "fieldsToMergeOn"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Enables upsert behavior when set.\n\n**fieldsToMergeOn** will be used as an external ID to match records for updates. For records\nwhere no match is found, a new Airtable record will be created.",
+                "x-airtable-hide-null": true
+              },
+              "records": {
+                "items": {
+                  "properties": {
+                    "fields": {
+                      "additionalProperties": {
+                        "$ref": "#/components/schemas/Cell-value"
+                      },
+                      "type": "object"
+                    },
+                    "id": {
+                      "description": "The ID of the record to update. Required when **performUpsert** is undefined.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "fields"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "returnFieldsByFieldId": {
+                "description": "If set to `true`, records in the API response will key the **fields** object by field ID.\n\nDefaults to `false` when unset, which returns **fields** objects keyed by field name.",
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "x-airtable-hide-null": true
+              },
+              "typecast": {
+                "description": "If set to `true`, Airtable will try to convert string values into the appropriate\ncell value. This conversion is only performed on a best-effort basis. To ensure your data's\nintegrity, this should only be used when necessary.\n\nDefaults to `false` when unset.",
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "x-airtable-hide-null": true
+              }
+            },
+            "required": [
+              "records"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response put (update only)": {
+                "description": "Success Response Put (update only)",
+                "summary": "Success response put (update only)",
+                "value": {
+                  "records": [
+                    {
+                      "createdTime": "2022-09-12T21:03:48.000Z",
+                      "fields": {
+                        "Address": "501 Twin Peaks Blvd",
+                        "Name": "Twin Peaks",
+                        "Visited": true
+                      },
+                      "id": "rec560UJdUtocSouk"
+                    },
+                    {
+                      "createdTime": "2022-09-12T21:03:48.000Z",
+                      "fields": {
+                        "Address": "1 Ferry Building",
+                        "Name": "Ferry Building",
+                        "Visited": true
+                      },
+                      "id": "rec3lbPRG4aVqkeOQ"
+                    }
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "details": {
+                      "properties": {
+                        "message": {
+                          "const": "partialSuccess",
+                          "type": "string"
+                        },
+                        "reasons": {
+                          "items": {
+                            "enum": [
+                              "attachmentsFailedUploading",
+                              "attachmentUploadRateIsTooHigh"
+                            ],
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "message",
+                        "reasons"
+                      ],
+                      "type": "object"
+                    },
+                    "records": {
+                      "items": {
+                        "properties": {
+                          "createdTime": {
+                            "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                            "type": "string"
+                          },
+                          "fields": {
+                            "additionalProperties": {
+                              "$ref": "#/components/schemas/Cell-value"
+                            },
+                            "description": "Cell values are keyed by either field name or field ID (conditioned on `returnFieldsByFieldId`).\n\nSee [Cell Values](/api/field-model) for more information on cell value response types.",
+                            "type": "object"
+                          },
+                          "id": {
+                            "description": "Record ID",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "createdTime",
+                          "fields"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "records"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "properties": {
+                    "createdRecords": {
+                      "description": "Record IDs of records created by the upsert request.",
+                      "items": {
+                        "description": "Record ID",
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "details": {
+                      "properties": {
+                        "message": {
+                          "const": "partialSuccess",
+                          "type": "string"
+                        },
+                        "reasons": {
+                          "items": {
+                            "enum": [
+                              "attachmentsFailedUploading",
+                              "attachmentUploadRateIsTooHigh"
+                            ],
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "message",
+                        "reasons"
+                      ],
+                      "type": "object"
+                    },
+                    "records": {
+                      "items": {
+                        "properties": {
+                          "createdTime": {
+                            "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                            "type": "string"
+                          },
+                          "fields": {
+                            "additionalProperties": {
+                              "$ref": "#/components/schemas/Cell-value"
+                            },
+                            "description": "Cell values are keyed by either field name or field ID (conditioned on `returnFieldsByFieldId`).\n\nSee [Cell Values](/api/field-model) for more information on cell value response types.",
+                            "type": "object"
+                          },
+                          "id": {
+                            "description": "Record ID",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "createdTime",
+                          "fields"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "updatedRecords": {
+                      "description": "Record IDs of existing records modified by the upsert request.",
+                      "items": {
+                        "description": "Record ID",
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "createdRecords",
+                    "records",
+                    "updatedRecords"
+                  ],
+                  "type": "object"
+                }
+              ]
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "data.records:write"
+        ]
+      }
+    ],
+    "summary": "Update multiple records (put)",
+    "tags": [
+      "doNotRender"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ]
+  }
+}

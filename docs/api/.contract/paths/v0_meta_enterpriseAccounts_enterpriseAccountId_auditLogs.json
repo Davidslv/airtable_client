@@ -1,0 +1,174 @@
+{
+  "get": {
+    "description": "**NOTE:** Use of this API is discouraged for new use cases. Prefer to use the [audit log events API](/api/audit-logs-overview) instead.\n\nRetrieve all audit log requests.",
+    "operationId": "list-audit-log-requests",
+    "parameters": [
+      {
+        "in": "query",
+        "name": "pageSize",
+        "schema": {
+          "description": "The number of records per page. Maximum value of 100; defaults to 10.",
+          "type": "number"
+        }
+      },
+      {
+        "in": "query",
+        "name": "offset",
+        "schema": {
+          "description": "If there may be more to retrieve, an **offset** is returned.\nPass the **offset** to the next call to retrieve the next page. Do not pass **offset** when retrieving the first page.",
+          "type": "number"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success Response",
+                "summary": "Success response",
+                "value": {
+                  "auditLogs": [
+                    {
+                      "createdByUserId": "usrL2PNC5o3H4lBEi",
+                      "createdTime": "2021-01-01T00:00:00.000Z",
+                      "filter": "appLkNDICXNqxSDhG",
+                      "id": "ealLvFqm3oJNxg30m",
+                      "state": "pending",
+                      "timePeriod": "2021-01"
+                    }
+                  ],
+                  "offset": 10
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "auditLogs": {
+                  "items": {
+                    "$ref": "#/components/schemas/Audit-log"
+                  },
+                  "type": "array"
+                },
+                "offset": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "auditLogs"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.auditLogs:read"
+        ]
+      }
+    ],
+    "summary": "List audit log requests",
+    "tags": [
+      "auditing"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ]
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "enterpriseAccountId",
+      "required": true,
+      "schema": {
+        "pattern": "ent[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "post": {
+    "description": "**NOTE:** Use of this API is discouraged for new use cases. Prefer to use the [audit log events API](/api/audit-logs-overview) instead.\n\nCreate an audit log request. This starts the processing necessary to retrive the logs.\n\nThe response includes an `id`, which is then used to [check the status of and download](/api/get-audit-log-request) your logs.",
+    "operationId": "create-audit-log-request",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success Response": {
+              "description": "Success Response",
+              "summary": "Success Response",
+              "value": {
+                "filter": "appLkNDICXNqxSDhG",
+                "timePeriod": "2021-01"
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "filter": {
+                "description": "An optional filter may be supplied. The filter value may be any of:\n\n- User ID\n- Workspace ID\n- Base ID\n- Table ID\n- IPv4 address (**1.2.3.4**)",
+                "type": "string"
+              },
+              "timePeriod": {
+                "description": "The time period (specific month or day) for which you want to retrieve audit logs for.\nMust be in either **YYYY-MM** or **YYYY-MM-DD** format and within the last 180 days.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "timePeriod"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success Response": {
+                "description": "Success Response",
+                "summary": "Success Response",
+                "value": {
+                  "createdByUserId": "usrL2PNC5o3H4lBEi",
+                  "createdTime": "2021-01-01T00:00:00.000Z",
+                  "filter": "appLkNDICXNqxSDhG",
+                  "id": "ealLvFqm3oJNxg30m",
+                  "state": "pending",
+                  "timePeriod": "2021-01"
+                }
+              }
+            },
+            "schema": {
+              "$ref": "#/components/schemas/Audit-log"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.auditLogs:read"
+        ]
+      }
+    ],
+    "summary": "Create audit log request",
+    "tags": [
+      "auditing"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ]
+  }
+}

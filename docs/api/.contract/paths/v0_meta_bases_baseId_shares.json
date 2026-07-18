@@ -1,0 +1,184 @@
+{
+  "get": {
+    "description": "Lists basic information of base shares.",
+    "operationId": "list-shares",
+    "parameters": [],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success Response",
+                "summary": "Success response",
+                "value": {
+                  "shares": [
+                    {
+                      "createdByUserId": "usrL2PNC5o3H4lBEi",
+                      "createdTime": "2019-01-01T00:00:00.000Z",
+                      "effectiveEmailDomainAllowList": [
+                        "foobar.com"
+                      ],
+                      "isPasswordProtected": true,
+                      "restrictedToEmailDomains": [
+                        "foobar.com"
+                      ],
+                      "restrictedToEnterpriseMembers": false,
+                      "shareId": "shr9SpczJvQpfAzSp",
+                      "shareTokenPrefix": "shr9Spcz",
+                      "state": "enabled",
+                      "type": "base"
+                    },
+                    {
+                      "canBeSynced": true,
+                      "createdByUserId": "usrL2PNC5o3H4lBEi",
+                      "createdTime": "2019-01-01T00:00:00.000Z",
+                      "isPasswordProtected": false,
+                      "restrictedToEmailDomains": [],
+                      "restrictedToEnterpriseMembers": false,
+                      "shareId": "shrMg5vs9SpczJvQp",
+                      "shareTokenPrefix": "shrMg5vs",
+                      "state": "disabled",
+                      "type": "view",
+                      "viewId": "viwQpsuEDqHFqegkp"
+                    },
+                    {
+                      "blockInstallationId": "bliXyN0Q6zfajnDOG",
+                      "createdByUserId": "usrL2PNC5o3H4lBEi",
+                      "createdTime": "2019-01-01T00:00:00.000Z",
+                      "isPasswordProtected": false,
+                      "restrictedToEmailDomains": [],
+                      "restrictedToEnterpriseMembers": false,
+                      "shareId": "shrjjKdhMg5vs9Spc",
+                      "shareTokenPrefix": "shrjjKdh",
+                      "state": "disabled",
+                      "type": "blockInstallation"
+                    }
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "shares": {
+                  "items": {
+                    "properties": {
+                      "blockInstallationId": {
+                        "type": "string"
+                      },
+                      "canBeSynced": {
+                        "description": "Denotes if the shared view can be synced. View and enterprise specific sync restrictions may also apply.",
+                        "type": "boolean"
+                      },
+                      "createdByUserId": {
+                        "description": "A user ID",
+                        "type": "string"
+                      },
+                      "createdTime": {
+                        "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                        "type": "string"
+                      },
+                      "effectiveEmailDomainAllowList": {
+                        "description": "The effective email domain allow list factoring all restrictions,\nincluding the share's email domain restrictions and all restrictions above the share\n(e.g. enterprise sharing restrictions). If this field is omitted,\nthere are no email domain restrictions on the share. Otherwise, a viewer must have\nan account associated with an email domain included in the allow list. If this list is empty,\nno viewer can see the share\n(e.g. no member of restrictedToEmailDomains is allowed by enterprise-wise sharing restrictions).",
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "isPasswordProtected": {
+                        "type": "boolean"
+                      },
+                      "restrictedToEmailDomains": {
+                        "description": "If non-empty, the email domain restrictions assigned to the share.\nIf empty, no domain restrictions are assigned to the share, but higher level ones may still affect it.\nWe recommend using effectiveEmailDomainAllowList to understand share accessibility.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "restrictedToEnterpriseMembers": {
+                        "description": "If true, this share is only accessible by members of the enterprise account. This works in\nconjunction with `effectiveEmailDomainAllowList`.",
+                        "type": "boolean"
+                      },
+                      "shareId": {
+                        "description": "The full ShareId (unique identifier for the share).",
+                        "type": "string"
+                      },
+                      "shareTokenPrefix": {
+                        "deprecated": true,
+                        "description": "Only the first 8 characters of the shareId.\n\nPlease use `shareId` instead.",
+                        "type": "string"
+                      },
+                      "state": {
+                        "enum": [
+                          "enabled",
+                          "disabled"
+                        ],
+                        "type": "string"
+                      },
+                      "type": {
+                        "enum": [
+                          "base",
+                          "view",
+                          "blockInstallation"
+                        ],
+                        "type": "string"
+                      },
+                      "viewId": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "shareTokenPrefix",
+                      "shareId",
+                      "state",
+                      "type",
+                      "createdByUserId",
+                      "isPasswordProtected",
+                      "restrictedToEmailDomains",
+                      "restrictedToEnterpriseMembers",
+                      "createdTime"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "shares"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases.shares:manage"
+        ]
+      }
+    ],
+    "summary": "List shares",
+    "tags": [
+      "shares"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ]
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ]
+}

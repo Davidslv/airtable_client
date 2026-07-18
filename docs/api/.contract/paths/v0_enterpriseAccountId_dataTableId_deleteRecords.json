@@ -1,0 +1,200 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "enterpriseAccountId",
+      "required": true,
+      "schema": {
+        "pattern": "ent[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "dataTableId",
+      "required": true,
+      "schema": {
+        "pattern": "edt[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "post": {
+    "description": "Delete records from a HyperDB table with primary keys matching specified primary keys",
+    "operationId": "hyperdb-delete-records-by-primary-keys",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Example response": {
+              "description": "Simple example",
+              "summary": "Example response",
+              "value": {
+                "primaryKeysForDelete": [
+                  "484"
+                ]
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "primaryKeysForDelete": {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              }
+            },
+            "required": [
+              "primaryKeysForDelete"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {},
+            "schema": {
+              "properties": {
+                "_promisedCompressedResponseDataSymbol": {},
+                "compressedResponseDataResultPromise": {
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "value": {
+                          "properties": {
+                            "compressedResponse": {
+                              "additionalProperties": {
+                                "type": "number"
+                              },
+                              "properties": {
+                                "BYTES_PER_ELEMENT": {
+                                  "type": "number"
+                                },
+                                "buffer": {
+                                  "properties": {
+                                    "byteLength": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "byteLength"
+                                  ],
+                                  "type": "object"
+                                },
+                                "byteLength": {
+                                  "type": "number"
+                                },
+                                "byteOffset": {
+                                  "type": "number"
+                                },
+                                "length": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "BYTES_PER_ELEMENT",
+                                "buffer",
+                                "byteLength",
+                                "byteOffset",
+                                "length"
+                              ],
+                              "type": "object"
+                            },
+                            "compressionDurationMs": {
+                              "type": "number"
+                            },
+                            "contentType": {
+                              "type": "string"
+                            },
+                            "serializationDurationMs": {
+                              "type": "number"
+                            },
+                            "uncompressedBufferLengthBytes": {
+                              "type": "number"
+                            },
+                            "uncompressedStringLength": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "compressedResponse",
+                            "uncompressedStringLength",
+                            "uncompressedBufferLengthBytes",
+                            "serializationDurationMs",
+                            "compressionDurationMs",
+                            "contentType"
+                          ],
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "properties": {
+                        "err": {
+                          "properties": {
+                            "message": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "stack": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "message"
+                          ],
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "err"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "compressedResponseDataResultPromise",
+                "_promisedCompressedResponseDataSymbol"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "hyperDB.records:write"
+        ]
+      }
+    ],
+    "summary": "Delete records from a HyperDB table by primary keys",
+    "tags": [
+      "hyperDB",
+      "enterprise"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken"
+    ],
+    "x-airtable-override-documentation-billing-plan": [
+      "enterpriseScale"
+    ]
+  }
+}

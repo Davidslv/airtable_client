@@ -1,0 +1,157 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "enterpriseAccountId",
+      "required": true,
+      "schema": {
+        "pattern": "ent[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "post": {
+    "description": "Revoke personal access tokens for users administered by this enterprise account. Only supported for root (organization-level) enterprise accounts; a request for a descendant (org unit) enterprise account returns an error. The response includes both revokedTokens and errors so callers can handle partial success.",
+    "operationId": "revoke-enterprise-personal-access-tokens",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success response": {
+              "description": "Success response",
+              "summary": "Success response",
+              "value": {
+                "tokenIds": [
+                  "pat8fN3RkQx9ZLm2T",
+                  "patQ4v7Hn2sBc6YpR",
+                  "patZp6Lw9Dq3VxTn5"
+                ]
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "tokenIds": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "tokenIds"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success response",
+                "summary": "Success response",
+                "value": {
+                  "errors": [
+                    {
+                      "message": "Token does not exist or does not belong to a user administered by this enterprise.",
+                      "tokenId": "patQ4v7Hn2sBc6YpR",
+                      "type": "TOKEN_NOT_FOUND"
+                    },
+                    {
+                      "message": "Token has already been revoked.",
+                      "tokenId": "patZp6Lw9Dq3VxTn5",
+                      "type": "ALREADY_REVOKED"
+                    }
+                  ],
+                  "revokedTokens": [
+                    {
+                      "id": "pat8fN3RkQx9ZLm2T",
+                      "userId": "usrL2PNC5o3H4lBEi"
+                    }
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "errors": {
+                  "items": {
+                    "properties": {
+                      "message": {
+                        "type": "string"
+                      },
+                      "tokenId": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "enum": [
+                          "TOKEN_NOT_FOUND",
+                          "ALREADY_REVOKED"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "tokenId",
+                      "type",
+                      "message"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "revokedTokens": {
+                  "items": {
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "userId": {
+                        "description": "A user ID",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "userId"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "revokedTokens",
+                "errors"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.user:write"
+        ]
+      }
+    ],
+    "summary": "Revoke personal access tokens",
+    "tags": [
+      "enterprise"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "oauthAccessToken"
+    ],
+    "x-airtable-feature-flagged": [
+      "enterprisePatListingPublicApi"
+    ]
+  }
+}

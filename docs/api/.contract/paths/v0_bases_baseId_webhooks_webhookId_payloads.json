@@ -1,0 +1,116 @@
+{
+  "get": {
+    "description": "Enumerate the update messages for a client to consume.\nClients should call this after they receive a ping.\n\nThe webhook payload format can be found [here](/api/model/webhooks-payload) and uses [V2 cell value format](/api/field-model).\n\nCalling this endpoint will also extend the life of the webhook if it is active with an expiration time. The new expiration time will be 7 days after the list payloads call.",
+    "operationId": "list-webhook-payloads",
+    "parameters": [
+      {
+        "in": "query",
+        "name": "cursor",
+        "schema": {
+          "description": "The first time this action is called, the cursor argument may be omitted from the\nrequest and will default to 1. After that, cursors should be saved between\ninvocations of this action. When a client receives a ping, it should use the\nlast cursor that this action returned when polling for new payloads, no matter\nhow old that cursor value is. The cursor argument indicates the transaction\nnumber of the payload to start listing from.",
+          "type": "number"
+        }
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "schema": {
+          "description": "If given the limit parameter specifies the maximum number of payloads to return\nin the response. A maximum of 50 payloads can be returned in a single request.\nA single payload can contain multiple updates.",
+          "type": "number"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success": {
+                "description": "Success response",
+                "summary": "Success",
+                "value": {
+                  "cursor": 5,
+                  "mightHaveMore": false,
+                  "payloads": [
+                    {
+                      "actionMetadata": {
+                        "source": "client",
+                        "sourceMetadata": {
+                          "user": {
+                            "email": "foo@bar.com",
+                            "id": "usr00000000000000",
+                            "permissionLevel": "create"
+                          }
+                        }
+                      },
+                      "baseTransactionNumber": 4,
+                      "payloadFormat": "v0",
+                      "timestamp": "2022-02-01T21:25:05.663Z"
+                    }
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "cursor": {
+                  "description": "The cursor field in the response indicates the transaction number\nof the payload that would immediately follow the last payload returned in this request.\nPayloads are returned in transaction order, so the last payload's transaction number\nis (cursor-1), the second-to-last payload's transaction number is (cursor-2), and so\non. Each payload is associated with an incrementing cursor number. If there are no returned\npayloads, then the cursor in the response will be the same as the cursor specified in the request. The number\nof the next payload to be generated can be retrieved from cursorForNextPayload in\n[list webhooks](/api/list-webhooks). Payloads are deleted from\nAirtable's servers after 1 week whether or not the client has seen them. The cursor value for\nthe next payload is never reset, even if payloads are deleted.",
+                  "type": "number"
+                },
+                "mightHaveMore": {
+                  "description": "Indicates whether or not there are additional payloads.\nIf mightHaveMore is true, the client should send another request immediately and pass in the cursor from this\nresponse, as there could be more payloads. If mightHaveMore is false, there are definitely no more payloads.",
+                  "type": "boolean"
+                },
+                "payloads": {
+                  "items": {
+                    "$ref": "#/components/schemas/Webhooks-payload"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "payloads",
+                "cursor",
+                "mightHaveMore"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "summary": "List webhook payloads",
+    "tags": [
+      "webhooks"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken"
+    ],
+    "x-airtable-override-documentation-scopes-and-user-role": {
+      "scopesMarkdown": "Scopes depend on the subscribed [dataTypes](/api/model/webhooks-specification#filters-datatypes), more details [here](/api/webhooks-overview#authorization)",
+      "userRoleMarkdown": "Base read-only"
+    }
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "webhookId",
+      "required": true,
+      "schema": {
+        "pattern": "ach[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "enterpriseAccountId",
+      "required": true,
+      "schema": {
+        "pattern": "ent[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "dataTableId",
+      "required": true,
+      "schema": {
+        "pattern": "edt[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "put": {
+    "description": "Update or insert records from a HyperDB table with primary keys matching specified primary keys",
+    "operationId": "hyperdb-upsert-records-by-primary-keys",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Example response": {
+              "description": "Simple example",
+              "summary": "Example response",
+              "value": {
+                "records": [
+                  {
+                    "fields": {
+                      "id": "483",
+                      "name": "Frank"
+                    },
+                    "primaryKey": "483"
+                  },
+                  {
+                    "fields": {
+                      "id": "484",
+                      "name": "Alice"
+                    },
+                    "primaryKey": "484"
+                  }
+                ]
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "records": {
+                "items": {
+                  "properties": {
+                    "fields": {
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "type": "object"
+                    },
+                    "primaryKey": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "primaryKey",
+                    "fields"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "records"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {},
+            "schema": {
+              "properties": {
+                "_promisedCompressedResponseDataSymbol": {},
+                "compressedResponseDataResultPromise": {
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "value": {
+                          "properties": {
+                            "compressedResponse": {
+                              "additionalProperties": {
+                                "type": "number"
+                              },
+                              "properties": {
+                                "BYTES_PER_ELEMENT": {
+                                  "type": "number"
+                                },
+                                "buffer": {
+                                  "properties": {
+                                    "byteLength": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "byteLength"
+                                  ],
+                                  "type": "object"
+                                },
+                                "byteLength": {
+                                  "type": "number"
+                                },
+                                "byteOffset": {
+                                  "type": "number"
+                                },
+                                "length": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "BYTES_PER_ELEMENT",
+                                "buffer",
+                                "byteLength",
+                                "byteOffset",
+                                "length"
+                              ],
+                              "type": "object"
+                            },
+                            "compressionDurationMs": {
+                              "type": "number"
+                            },
+                            "contentType": {
+                              "type": "string"
+                            },
+                            "serializationDurationMs": {
+                              "type": "number"
+                            },
+                            "uncompressedBufferLengthBytes": {
+                              "type": "number"
+                            },
+                            "uncompressedStringLength": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "compressedResponse",
+                            "uncompressedStringLength",
+                            "uncompressedBufferLengthBytes",
+                            "serializationDurationMs",
+                            "compressionDurationMs",
+                            "contentType"
+                          ],
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "properties": {
+                        "err": {
+                          "properties": {
+                            "message": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "stack": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "message"
+                          ],
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "err"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "compressedResponseDataResultPromise",
+                "_promisedCompressedResponseDataSymbol"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "hyperDB.records:write"
+        ]
+      }
+    ],
+    "summary": "Update or insert records from a HyperDB table by primary keys",
+    "tags": [
+      "hyperDB",
+      "enterprise"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken"
+    ],
+    "x-airtable-override-documentation-billing-plan": [
+      "enterpriseScale"
+    ]
+  }
+}

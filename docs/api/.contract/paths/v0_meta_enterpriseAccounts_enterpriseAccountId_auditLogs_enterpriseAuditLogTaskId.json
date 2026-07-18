@@ -1,0 +1,110 @@
+{
+  "get": {
+    "description": "**NOTE:** Use of this API is discouraged for new use cases. Prefer to use the [audit log events API](/api/audit-logs-overview) instead.\n\nRetrieve a specific audit log request.",
+    "operationId": "get-audit-log-request",
+    "parameters": [],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response, done": {
+                "description": "Success Response, Processing",
+                "summary": "Success response, done",
+                "value": {
+                  "createdByUserId": "usrL2PNC5o3H4lBEi",
+                  "createdTime": "2021-01-01T00:00:00.000Z",
+                  "data": {
+                    "expirationTime": "2021-01-01T00:00:00.000Z",
+                    "logFileUrls": [
+                      "https://airtable-sensitive-customer-data-development.s3.amazonaws.com/..."
+                    ]
+                  },
+                  "id": "ealLvFqm3oJNxg30m",
+                  "state": "done",
+                  "timePeriod": "2021-01"
+                }
+              },
+              "Success response, error": {
+                "description": "Success Response, Processing",
+                "summary": "Success response, error",
+                "value": {
+                  "createdByUserId": "usrL2PNC5o3H4lBEi",
+                  "createdTime": "2021-01-01T00:00:00.000Z",
+                  "errorMessage": "error message",
+                  "id": "ealLvFqm3oJNxg30m",
+                  "state": "error",
+                  "timePeriod": "2021-01"
+                }
+              },
+              "Success response, pending": {
+                "description": "Success Response, Processing",
+                "summary": "Success response, pending",
+                "value": {
+                  "createdByUserId": "usrL2PNC5o3H4lBEi",
+                  "createdTime": "2021-01-01T00:00:00.000Z",
+                  "filter": "appLkNDICXNqxSDhG",
+                  "id": "ealLvFqm3oJNxg30m",
+                  "state": "pending",
+                  "timePeriod": "2021-01"
+                }
+              },
+              "Success response, processing": {
+                "description": "Success Response, Processing",
+                "summary": "Success response, processing",
+                "value": {
+                  "createdByUserId": "usrL2PNC5o3H4lBEi",
+                  "createdTime": "2021-01-01T00:00:00.000Z",
+                  "filter": "appLkNDICXNqxSDhG",
+                  "id": "ealLvFqm3oJNxg30m",
+                  "state": "processing",
+                  "timePeriod": "2021-01"
+                }
+              }
+            },
+            "schema": {
+              "$ref": "#/components/schemas/Audit-log"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.auditLogs:read"
+        ]
+      }
+    ],
+    "summary": "Get audit log request",
+    "tags": [
+      "auditing"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ]
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "enterpriseAccountId",
+      "required": true,
+      "schema": {
+        "pattern": "ent[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "enterpriseAuditLogTaskId",
+      "required": true,
+      "schema": {
+        "pattern": "eal[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ]
+}

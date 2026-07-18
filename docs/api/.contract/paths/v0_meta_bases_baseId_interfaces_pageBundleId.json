@@ -1,0 +1,167 @@
+{
+  "get": {
+    "description": "Returns general information about the interface. Does not include deleted collaborators and only includes [outstanding](/api/org-management-glossary#outstanding-invite) invites.\n\n`pageBundleId` is the ID of the interface and can be found in the [`interfaces`](/api/get-base-collaborators#response-interfaces) object returned by the [get base collaborators](/api/get-base-collaborators) endpoint.",
+    "operationId": "get-interface",
+    "parameters": [
+      {
+        "in": "query",
+        "name": "include",
+        "schema": {
+          "items": {
+            "enum": [
+              "collaborators",
+              "inviteLinks"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "properties": {
+                "baseId": {
+                  "description": "Base ID, a unique identifier for a base.",
+                  "type": "string"
+                },
+                "createdTime": {
+                  "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                  "type": "string"
+                },
+                "groupCollaborators": {
+                  "properties": {
+                    "baseCollaborators": {
+                      "items": {
+                        "$ref": "#/components/schemas/Group-Collaborator"
+                      },
+                      "type": "array"
+                    },
+                    "interfaceCollaborators": {
+                      "items": {
+                        "$ref": "#/components/schemas/Group-Collaborator"
+                      },
+                      "type": "array"
+                    },
+                    "workspaceCollaborators": {
+                      "items": {
+                        "$ref": "#/components/schemas/Group-Collaborator"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "workspaceCollaborators",
+                    "baseCollaborators",
+                    "interfaceCollaborators"
+                  ],
+                  "type": "object"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "individualCollaborators": {
+                  "properties": {
+                    "baseCollaborators": {
+                      "items": {
+                        "$ref": "#/components/schemas/Individual-Collaborator"
+                      },
+                      "type": "array"
+                    },
+                    "interfaceCollaborators": {
+                      "items": {
+                        "$ref": "#/components/schemas/Individual-Collaborator"
+                      },
+                      "type": "array"
+                    },
+                    "workspaceCollaborators": {
+                      "items": {
+                        "$ref": "#/components/schemas/Individual-Collaborator"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "workspaceCollaborators",
+                    "baseCollaborators",
+                    "interfaceCollaborators"
+                  ],
+                  "type": "object"
+                },
+                "inviteLinks": {
+                  "items": {
+                    "$ref": "#/components/schemas/Invite-link"
+                  },
+                  "type": "array"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "permissionLevel": {
+                  "enum": [
+                    "none",
+                    "read",
+                    "comment",
+                    "edit",
+                    "create",
+                    "owner"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "baseId",
+                "permissionLevel",
+                "createdTime"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases:read"
+        ]
+      }
+    ],
+    "summary": "Get interface",
+    "tags": [
+      "collaborators"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ],
+    "x-airtable-override-documentation-billing-plan": []
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "pageBundleId",
+      "required": true,
+      "schema": {
+        "pattern": "pbd[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ]
+}

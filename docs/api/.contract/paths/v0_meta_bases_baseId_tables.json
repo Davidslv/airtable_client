@@ -1,0 +1,281 @@
+{
+  "get": {
+    "description": "Returns the schema of the tables in the specified base.",
+    "operationId": "get-base-schema",
+    "parameters": [
+      {
+        "in": "query",
+        "name": "include",
+        "schema": {
+          "description": "If specified, additional fields to include in the `views` object response; currently, this list only allows a single literal value `visibleFieldIds` (for views of type `grid` only)",
+          "items": {
+            "const": "visibleFieldIds",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Example tables",
+                "summary": "Success response",
+                "value": {
+                  "tables": [
+                    {
+                      "description": "Apartments to track.",
+                      "fields": [
+                        {
+                          "description": "Name of the apartment",
+                          "id": "fld1VnoyuotSTyxW1",
+                          "name": "Name",
+                          "type": "singleLineText"
+                        },
+                        {
+                          "id": "fldoaIqdn5szURHpw",
+                          "name": "Pictures",
+                          "options": {
+                            "isReversed": false
+                          },
+                          "type": "multipleAttachments"
+                        },
+                        {
+                          "id": "fldumZe00w09RYTW6",
+                          "name": "District",
+                          "options": {
+                            "inverseLinkFieldId": "fldWnCJlo2z6ttT8Y",
+                            "isReversed": false,
+                            "linkedTableId": "tblK6MZHez0ZvBChZ",
+                            "prefersSingleRecordLink": true
+                          },
+                          "type": "multipleRecordLinks"
+                        }
+                      ],
+                      "id": "tbltp8DGLhqbUmjK1",
+                      "name": "Apartments",
+                      "primaryFieldId": "fld1VnoyuotSTyxW1",
+                      "views": [
+                        {
+                          "id": "viwQpsuEDqHFqegkp",
+                          "name": "Grid view",
+                          "type": "grid"
+                        }
+                      ]
+                    },
+                    {
+                      "fields": [
+                        {
+                          "id": "fldEVzvQOoULO38yl",
+                          "name": "Name",
+                          "type": "singleLineText"
+                        },
+                        {
+                          "description": "Apartments that belong to this district",
+                          "id": "fldWnCJlo2z6ttT8Y",
+                          "name": "Apartments",
+                          "options": {
+                            "inverseLinkFieldId": "fldumZe00w09RYTW6",
+                            "isReversed": false,
+                            "linkedTableId": "tbltp8DGLhqbUmjK1",
+                            "prefersSingleRecordLink": false
+                          },
+                          "type": "multipleRecordLinks"
+                        }
+                      ],
+                      "id": "tblK6MZHez0ZvBChZ",
+                      "name": "Districts",
+                      "primaryFieldId": "fldEVzvQOoULO38yl",
+                      "views": [
+                        {
+                          "id": "viwi3KXvrKug2mIBS",
+                          "name": "Grid view",
+                          "type": "grid"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "tables": {
+                  "items": {
+                    "$ref": "#/components/schemas/Table-model"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "tables"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "schema.bases:read"
+        ]
+      }
+    ],
+    "summary": "Get base schema",
+    "tags": [
+      "base"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken"
+    ]
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "post": {
+    "description": "Creates a new table and returns the schema for the newly created table.\n\nRefer to [field types](/api/model/field-type) for supported field types, the write format for field options, and other specifics for certain field types. Supported field types have a write format shown.\n\nAt least one field must be specified. The first field in the fields array will be used as the table's primary field and must be a supported primary field type. Fields must have case-insensitive unique names within the table.\n\nA default grid view will be created with all fields visible.",
+    "operationId": "create-table",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success response": {
+              "description": "Success Description",
+              "summary": "Success response",
+              "value": {
+                "description": "A to-do list of places to visit",
+                "fields": [
+                  {
+                    "description": "Name of the apartment",
+                    "name": "Name",
+                    "type": "singleLineText"
+                  },
+                  {
+                    "name": "Address",
+                    "type": "singleLineText"
+                  },
+                  {
+                    "name": "Visited",
+                    "options": {
+                      "color": "greenBright",
+                      "icon": "check"
+                    },
+                    "type": "checkbox"
+                  }
+                ],
+                "name": "Apartments"
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "description": {
+                "description": "The description for the table (optional). If present, must be a non-empty string\nno longer than 20,000 characters.",
+                "type": "string"
+              },
+              "fields": {
+                "description": "A list of JSON objects representing the fields in the table. Refer to [field types](/api/model/field-type)\nfor supported field types, the write format for field options, and other specifics\nfor certain field types.",
+                "items": {
+                  "$ref": "#/components/schemas/Field-Config"
+                },
+                "type": "array"
+              },
+              "name": {
+                "description": "The name for the table.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "fields"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success Description",
+                "summary": "Success response",
+                "value": {
+                  "description": "A to-do list of places to visit",
+                  "fields": [
+                    {
+                      "description": "Name of the apartment",
+                      "id": "fld1VnoyuotSTyxW1",
+                      "name": "Name",
+                      "type": "singleLineText"
+                    },
+                    {
+                      "id": "fldoi0c3GaRQJ3xnI",
+                      "name": "Address",
+                      "type": "singleLineText"
+                    },
+                    {
+                      "id": "fldumZe00w09RYTW6",
+                      "name": "Visited",
+                      "options": {
+                        "color": "redBright",
+                        "icon": "star"
+                      },
+                      "type": "checkbox"
+                    }
+                  ],
+                  "id": "tbltp8DGLhqbUmjK1",
+                  "name": "Apartments",
+                  "primaryFieldId": "fld1VnoyuotSTyxW1",
+                  "views": [
+                    {
+                      "id": "viwQpsuEDqHFqegkp",
+                      "name": "Grid view",
+                      "type": "grid"
+                    }
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "$ref": "#/components/schemas/Table-model"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "schema.bases:write"
+        ]
+      }
+    ],
+    "summary": "Create table",
+    "tags": [
+      "table"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken"
+    ]
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "get": {
+    "description": "Returns basic information relevant to the user group.",
+    "operationId": "get-user-group",
+    "parameters": [
+      {
+        "in": "query",
+        "name": "include",
+        "schema": {
+          "description": "If specified, collaborations key will be included in the response object.\nOtherwise it will be left out. You must be a group member or enterprise admin to view this information.",
+          "items": {
+            "const": "collaborations",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success Response": {
+                "description": "Success Response",
+                "summary": "Success Response",
+                "value": {
+                  "collaborations": {
+                    "baseCollaborations": [
+                      {
+                        "baseId": "appLkNDICXNqxSDhG",
+                        "createdTime": "2021-06-02T07:37:50.000Z",
+                        "grantedByUserId": "usrogvSbotRtzdtZW",
+                        "permissionLevel": "create"
+                      }
+                    ],
+                    "interfaceCollaborations": [
+                      {
+                        "baseId": "appLkNDICXNqxSDhG",
+                        "createdTime": "2019-01-03T12:33:12.421Z",
+                        "grantedByUserId": "usrqccqnMB2eHylqB",
+                        "interfaceId": "pbdyGA3PsOziEHPDE",
+                        "permissionLevel": "edit"
+                      }
+                    ],
+                    "workspaceCollaborations": [
+                      {
+                        "createdTime": "2021-06-02T07:37:48.000Z",
+                        "grantedByUserId": "usrqccqnMB2eHylqB",
+                        "permissionLevel": "edit",
+                        "workspaceId": "wspmhESAta6clCCwF"
+                      }
+                    ]
+                  },
+                  "createdTime": "2021-06-02T07:37:19.000Z",
+                  "enterpriseAccountId": "entUBq2RGdihxl3vU",
+                  "id": "ugp1mKGb3KXUyQfOZ",
+                  "mappedUserLicenseType": "editor",
+                  "members": [
+                    {
+                      "createdTime": "2021-06-02T07:37:19.000Z",
+                      "email": "foo@bar.com",
+                      "firstName": "Jane",
+                      "lastName": "Doe",
+                      "role": "member",
+                      "userId": "usrL2PNC5o3H4lBEi"
+                    },
+                    {
+                      "createdTime": "2021-06-02T07:37:19.000Z",
+                      "email": "foo@bam.com",
+                      "firstName": "Alex",
+                      "lastName": "Hay",
+                      "role": "manager",
+                      "userId": "usrsOEchC9xuwRgKk"
+                    },
+                    {
+                      "createdTime": "2021-06-02T07:37:19.000Z",
+                      "email": "bam@bam.com",
+                      "firstName": "John",
+                      "lastName": "Dane",
+                      "role": "member",
+                      "userId": "usrGcrteE5fUMqq0R"
+                    }
+                  ],
+                  "name": "Group name",
+                  "updatedTime": "2022-09-02T10:10:35:000Z"
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "collaborations": {
+                  "$ref": "#/components/schemas/Collaborations",
+                  "description": "The group's direct collaborations on workspaces, bases and interfaces."
+                },
+                "createdTime": {
+                  "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                  "type": "string"
+                },
+                "enterpriseAccountId": {
+                  "description": "The id of the enterprise account that the group is associated with.",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "A user group ID",
+                  "type": "string"
+                },
+                "mappedUserLicenseType": {
+                  "description": "The license type mapped to this group, if any.",
+                  "enum": [
+                    "editor",
+                    "contributor",
+                    "builder",
+                    "viewer",
+                    "viewerRestricted",
+                    "portalEditor",
+                    "none"
+                  ],
+                  "type": "string"
+                },
+                "members": {
+                  "description": "Group members' information.",
+                  "items": {
+                    "properties": {
+                      "createdTime": {
+                        "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      },
+                      "firstName": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "lastName": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "role": {
+                        "enum": [
+                          "manager",
+                          "member"
+                        ],
+                        "type": "string"
+                      },
+                      "userId": {
+                        "description": "A user ID",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "userId",
+                      "firstName",
+                      "lastName",
+                      "email",
+                      "role",
+                      "createdTime"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "updatedTime": {
+                  "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "createdTime",
+                "enterpriseAccountId",
+                "id",
+                "members",
+                "name",
+                "updatedTime"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.groups:read"
+        ]
+      }
+    ],
+    "summary": "Get user group",
+    "tags": [
+      "userManagement"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ]
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "groupId",
+      "required": true,
+      "schema": {
+        "pattern": "ugp[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ]
+}

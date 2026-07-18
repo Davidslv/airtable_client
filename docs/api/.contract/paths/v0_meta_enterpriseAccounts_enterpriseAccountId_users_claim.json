@@ -1,0 +1,250 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "enterpriseAccountId",
+      "required": true,
+      "schema": {
+        "pattern": "ent[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "post": {
+    "description": "Batch manage organizations enterprise account users.\nThis endpoint allows you to change a user's membership status from being unmanaged to being an organization member, and vice versa. To use this endpoint, provide either the user's `id` or `email` in the request body. If both are supplied, the `email` will be ignored.\n\nThis endpoint can only be used if your enterprise is not domain capturing.\n\nIn the example request provided, the first two users are successfully processed while all of the remaining users are not processed and are returned in the `errors` array with the reason why they were not able to be processed.\n\nNote that the domain of the user you are trying to claim must be verified in your organization's Admin Panel. If the domain is not verified, the user will not be claimed and will be returned in the `errors` array.\n\nFor more information on managing users and the different types of users in organizations, please see [our support article](https://support.airtable.com/docs/using-organizations).",
+    "operationId": "manage-user-membership",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success response": {
+              "description": "Success Response",
+              "summary": "Success response",
+              "value": {
+                "users": [
+                  {
+                    "id": "usrL2PNC5o3H4lBEi",
+                    "state": "managed"
+                  },
+                  {
+                    "email": "foo@bar.com",
+                    "state": "unmanaged"
+                  },
+                  {
+                    "email": "bam@bam.com",
+                    "state": "managed"
+                  },
+                  {
+                    "id": "usrsOEchC9xuwRgKk",
+                    "state": "unmanaged"
+                  },
+                  {
+                    "id": "usrL2PNC5o3H4lBEi",
+                    "state": "managed"
+                  },
+                  {
+                    "email": "user@unverifiedDomain.com",
+                    "state": "managed"
+                  },
+                  {
+                    "email": "user@externalDomain.com",
+                    "state": "managed"
+                  },
+                  {
+                    "id": "usrGcrteE5fUMqq0R",
+                    "state": "managed"
+                  },
+                  {
+                    "id": "usrqccqnMB2eHylqB",
+                    "state": "managed"
+                  },
+                  {
+                    "id": "usrogvSbotRtzdtZW",
+                    "state": "unmanaged"
+                  },
+                  {
+                    "email": "foo@bam.com",
+                    "state": "unmanaged"
+                  },
+                  {
+                    "id": "usrcQYqV90vkqUDXv",
+                    "state": "unmanaged"
+                  }
+                ]
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "users": {
+                "items": {
+                  "properties": {
+                    "email": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "description": "A user ID",
+                      "type": "string"
+                    },
+                    "state": {
+                      "description": "[managed](/api/org-management-glossary#managed-user) | [unmanaged](/api/org-management-glossary#unmanaged-user)",
+                      "enum": [
+                        "managed",
+                        "unmanaged"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "state"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "users"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success Response",
+                "summary": "Success response",
+                "value": {
+                  "errors": [
+                    {
+                      "email": "bam@bam.com",
+                      "message": "User not found",
+                      "type": "NOT_FOUND"
+                    },
+                    {
+                      "id": "usrsOEchC9xuwRgKk",
+                      "message": "User not found",
+                      "type": "MODEL_ID_NOT_FOUND"
+                    },
+                    {
+                      "id": "usrL2PNC5o3H4lBEi",
+                      "message": "Duplicate user",
+                      "type": "DUPLICATE"
+                    },
+                    {
+                      "email": "user@unverifiedDomain.com",
+                      "message": "Domain is unverified, please verify your domain or request to manage user instead",
+                      "type": "DOMAIN_IS_UNVERIFIED"
+                    },
+                    {
+                      "email": "user@externalDomain.com",
+                      "message": "User email domain is not part of this enterprise",
+                      "type": "NOT_FOUND"
+                    },
+                    {
+                      "id": "usrGcrteE5fUMqq0R",
+                      "message": "User is already claimed by enterprise account entUBq2RGdihxl3vU",
+                      "type": "ALREADY_CLAIMED"
+                    },
+                    {
+                      "id": "usrqccqnMB2eHylqB",
+                      "message": "User is already claimed by this enterprise account",
+                      "type": "ALREADY_CLAIMED"
+                    },
+                    {
+                      "id": "usrogvSbotRtzdtZW",
+                      "message": "User is not claimed by this enterprise account",
+                      "type": "NOT_CLAIMED"
+                    },
+                    {
+                      "id": "foo@bam.com",
+                      "message": "Service accounts cannot be unmanaged",
+                      "type": "SERVICE_ACCOUNT"
+                    },
+                    {
+                      "id": "usrcQYqV90vkqUDXv",
+                      "message": "Deactivated users cannot be unmanaged",
+                      "type": "DEACTIVATED_USER"
+                    }
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "errors": {
+                  "items": {
+                    "properties": {
+                      "email": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "message"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "errors"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "ID or email not specified": {
+                "description": "Either id or email must be supplied in the request body, or there were no valid users in your request.",
+                "summary": "ID or email not specified",
+                "value": {
+                  "error": {
+                    "message": "Invalid request: either ID or email must be specified. Check your request data.",
+                    "type": "INVALID_REQUEST_UNKNOWN"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "422 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.user:write"
+        ]
+      }
+    ],
+    "summary": "Manage user membership",
+    "tags": [
+      "user"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "oauthAccessToken"
+    ]
+  }
+}

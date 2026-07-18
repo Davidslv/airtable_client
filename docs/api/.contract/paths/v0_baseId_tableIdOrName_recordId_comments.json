@@ -1,0 +1,664 @@
+{
+  "get": {
+    "description": "Returns a list of comments for the record from newest to oldest.\n\nNote: Comments in reply to another comment (where `parentCommentId` is set) may not have their parent comment in the same page of results and vice versa.",
+    "operationId": "list-comments",
+    "parameters": [
+      {
+        "in": "query",
+        "name": "pageSize",
+        "schema": {
+          "description": "If specified, this will determine the number of comments to return. Must be less than or equal to 100. Default is 100.",
+          "type": "number"
+        }
+      },
+      {
+        "in": "query",
+        "name": "offset",
+        "schema": {
+          "description": "A pointer to a specific comment. If specified, the returned comments will begin at the specified **offset**.\nAn **offset** to the next set of comments will be provided by the API if the number of returned comments exceed the **pageSize**.",
+          "type": "string"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success Response": {
+                "description": "Success Response",
+                "summary": "Success Response",
+                "value": {
+                  "comments": [
+                    {
+                      "author": {
+                        "email": "foo@bar.com",
+                        "id": "usrL2PNC5o3H4lBEi",
+                        "name": "Foo Bar"
+                      },
+                      "createdTime": "2021-03-01T09:00:00.000Z",
+                      "id": "comB5z37Mg9zaEPw6",
+                      "lastUpdatedTime": null,
+                      "text": "Hello, world!"
+                    },
+                    {
+                      "author": {
+                        "email": "foo@bam.com",
+                        "id": "usrsOEchC9xuwRgKk",
+                        "name": "Foo Bam"
+                      },
+                      "createdTime": "2021-03-01T10:00:00.000Z",
+                      "id": "comeNPu0X9K4Rxzid",
+                      "lastUpdatedTime": null,
+                      "mentioned": {
+                        "usrL2PNC5o3H4lBEi": {
+                          "displayName": "Foo Bar",
+                          "email": "foo@bar.com",
+                          "id": "usrL2PNC5o3H4lBEi",
+                          "type": "user"
+                        }
+                      },
+                      "parentCommentId": "comB5z37Mg9zaEPw6",
+                      "text": "Hello world! Hello @[usrL2PNC5o3H4lBEi]"
+                    }
+                  ],
+                  "offset": null
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "comments": {
+                  "items": {
+                    "properties": {
+                      "attachments": {
+                        "description": "A list of attachments on this comment. Each attachment includes a URL that expires\n2 hours after being returned from the API.",
+                        "items": {
+                          "properties": {
+                            "filename": {
+                              "description": "Filename, e.g. \"foo.jpg\"",
+                              "type": "string"
+                            },
+                            "height": {
+                              "description": "Height, in pixels (these may be available if the attachment is an image)",
+                              "type": "number"
+                            },
+                            "id": {
+                              "description": "Unique attachment id",
+                              "type": "string"
+                            },
+                            "size": {
+                              "description": "File size, in bytes",
+                              "type": "number"
+                            },
+                            "thumbnails": {
+                              "description": "These small, large, and full thumbnails may be available if attachment is an image or document",
+                              "properties": {
+                                "full": {
+                                  "properties": {
+                                    "height": {
+                                      "type": "number"
+                                    },
+                                    "url": {
+                                      "description": "These may be available if the attachment is an image or document. See notes under `url` about the lifetime of these URLs.",
+                                      "type": "string"
+                                    },
+                                    "width": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "url"
+                                  ],
+                                  "type": "object"
+                                },
+                                "large": {
+                                  "properties": {
+                                    "height": {
+                                      "type": "number"
+                                    },
+                                    "url": {
+                                      "description": "These may be available if the attachment is an image or document. See notes under `url` about the lifetime of these URLs.",
+                                      "type": "string"
+                                    },
+                                    "width": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "url"
+                                  ],
+                                  "type": "object"
+                                },
+                                "small": {
+                                  "properties": {
+                                    "height": {
+                                      "type": "number"
+                                    },
+                                    "url": {
+                                      "description": "These may be available if the attachment is an image or document. See notes under `url` about the lifetime of these URLs.",
+                                      "type": "string"
+                                    },
+                                    "width": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "url"
+                                  ],
+                                  "type": "object"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "type": {
+                              "description": "Content type, e.g. \"image/jpeg\"",
+                              "type": "string"
+                            },
+                            "url": {
+                              "description": "url, e.g. \"https://v5.airtableusercontent.com/foo\".\n\nURLs returned will expire 2 hours after being returned from our API.\nIf you want to persist the attachments, we recommend downloading them instead of saving the URL.\nSee [our support article](https://support.airtable.com/docs/airtable-attachment-url-behavior)\nfor more information.",
+                              "type": "string"
+                            },
+                            "width": {
+                              "description": "Width, in pixels (these may be available if the attachment is an image)",
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "url",
+                            "filename"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "author": {
+                        "properties": {
+                          "email": {
+                            "type": "string"
+                          },
+                          "id": {
+                            "description": "A user ID",
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "email"
+                        ],
+                        "type": "object"
+                      },
+                      "createdTime": {
+                        "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                        "type": "string"
+                      },
+                      "id": {
+                        "description": "A comment ID",
+                        "type": "string"
+                      },
+                      "lastUpdatedTime": {
+                        "anyOf": [
+                          {
+                            "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "A date timestamp in the ISO format, eg: `\"2018-01-01T00:00:00.000Z\"`, or null if\nthis comment has not been updated since creation."
+                      },
+                      "mentioned": {
+                        "additionalProperties": {
+                          "$ref": "#/components/schemas/User-mentioned"
+                        },
+                        "type": "object"
+                      },
+                      "parentCommentId": {
+                        "description": "The comment ID of the parent comment, if this comment is a threaded reply.",
+                        "type": "string"
+                      },
+                      "reactions": {
+                        "description": "A list of reactions on this comment. Each entry contains information about the emoji itself,\nalong with metadata about the user who reacted.",
+                        "items": {
+                          "properties": {
+                            "emoji": {
+                              "properties": {
+                                "unicodeCharacter": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "unicodeCharacter"
+                              ],
+                              "type": "object"
+                            },
+                            "reactingUser": {
+                              "properties": {
+                                "email": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "userId": {
+                                  "description": "A user ID",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "userId",
+                                "email"
+                              ],
+                              "type": "object"
+                            }
+                          },
+                          "required": [
+                            "emoji",
+                            "reactingUser"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "text": {
+                        "description": "The comment text itself. Note that this can contain the user mentioned in the text.\nSee [user mentioned](/api/model/user-mentioned) for more.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "author",
+                      "text",
+                      "createdTime",
+                      "lastUpdatedTime"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "offset": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "comments",
+                "offset"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "data.recordComments:read"
+        ]
+      }
+    ],
+    "summary": "List comments",
+    "tags": [
+      "comment"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken"
+    ]
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "tableIdOrName",
+      "required": true,
+      "schema": {
+        "pattern": "[^/]+$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "recordId",
+      "required": true,
+      "schema": {
+        "pattern": "rec[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "post": {
+    "description": "Creates a comment on a record. [User mentioned](/api/model/user-mentioned) is supported.",
+    "operationId": "create-comment",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success response": {
+              "description": "Success Response",
+              "summary": "Success response",
+              "value": {
+                "text": "Hello, world!"
+              }
+            },
+            "Success response mention": {
+              "description": "Success Response Mention",
+              "summary": "Success response mention",
+              "value": {
+                "parentCommentId": "comB5z37Mg9zaEPw6",
+                "text": "Hello from a threaded reply, @[usrL2PNC5o3H4lBEi]"
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "parentCommentId": {
+                "description": "A comment ID",
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success Response",
+                "summary": "Success response",
+                "value": {
+                  "author": {
+                    "email": "foo@bar.com",
+                    "id": "usrL2PNC5o3H4lBEi",
+                    "name": "Foo Bar"
+                  },
+                  "createdTime": "2021-03-01T09:00:00.000Z",
+                  "id": "comB5z37Mg9zaEPw6",
+                  "lastUpdatedTime": null,
+                  "text": "Hello, world!"
+                }
+              },
+              "Success response mention": {
+                "description": "Success Response Mention",
+                "summary": "Success response mention",
+                "value": {
+                  "author": {
+                    "email": "foo@bam.com",
+                    "id": "usrsOEchC9xuwRgKk",
+                    "name": "Foo Baz"
+                  },
+                  "createdTime": "2021-03-01T10:00:00.000Z",
+                  "id": "comeNPu0X9K4Rxzid",
+                  "lastUpdatedTime": null,
+                  "mentioned": {
+                    "usrL2PNC5o3H4lBEi": {
+                      "displayName": "Foo Bar",
+                      "email": "foo@bar.com",
+                      "id": "usrL2PNC5o3H4lBEi",
+                      "type": "user"
+                    }
+                  },
+                  "parentCommentId": "comB5z37Mg9zaEPw6",
+                  "text": "Hello from a threaded reply, @[usrL2PNC5o3H4lBEi]"
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "attachments": {
+                  "description": "A list of attachments on this comment. Each attachment includes a URL that expires\n2 hours after being returned from the API.",
+                  "items": {
+                    "properties": {
+                      "filename": {
+                        "description": "Filename, e.g. \"foo.jpg\"",
+                        "type": "string"
+                      },
+                      "height": {
+                        "description": "Height, in pixels (these may be available if the attachment is an image)",
+                        "type": "number"
+                      },
+                      "id": {
+                        "description": "Unique attachment id",
+                        "type": "string"
+                      },
+                      "size": {
+                        "description": "File size, in bytes",
+                        "type": "number"
+                      },
+                      "thumbnails": {
+                        "description": "These small, large, and full thumbnails may be available if attachment is an image or document",
+                        "properties": {
+                          "full": {
+                            "properties": {
+                              "height": {
+                                "type": "number"
+                              },
+                              "url": {
+                                "description": "These may be available if the attachment is an image or document. See notes under `url` about the lifetime of these URLs.",
+                                "type": "string"
+                              },
+                              "width": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "url"
+                            ],
+                            "type": "object"
+                          },
+                          "large": {
+                            "properties": {
+                              "height": {
+                                "type": "number"
+                              },
+                              "url": {
+                                "description": "These may be available if the attachment is an image or document. See notes under `url` about the lifetime of these URLs.",
+                                "type": "string"
+                              },
+                              "width": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "url"
+                            ],
+                            "type": "object"
+                          },
+                          "small": {
+                            "properties": {
+                              "height": {
+                                "type": "number"
+                              },
+                              "url": {
+                                "description": "These may be available if the attachment is an image or document. See notes under `url` about the lifetime of these URLs.",
+                                "type": "string"
+                              },
+                              "width": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "url"
+                            ],
+                            "type": "object"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": {
+                        "description": "Content type, e.g. \"image/jpeg\"",
+                        "type": "string"
+                      },
+                      "url": {
+                        "description": "url, e.g. \"https://v5.airtableusercontent.com/foo\".\n\nURLs returned will expire 2 hours after being returned from our API.\nIf you want to persist the attachments, we recommend downloading them instead of saving the URL.\nSee [our support article](https://support.airtable.com/docs/airtable-attachment-url-behavior)\nfor more information.",
+                        "type": "string"
+                      },
+                      "width": {
+                        "description": "Width, in pixels (these may be available if the attachment is an image)",
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "url",
+                      "filename"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "author": {
+                  "properties": {
+                    "email": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "description": "A user ID",
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "email"
+                  ],
+                  "type": "object"
+                },
+                "createdTime": {
+                  "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "A comment ID",
+                  "type": "string"
+                },
+                "lastUpdatedTime": {
+                  "anyOf": [
+                    {
+                      "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "A date timestamp in the ISO format, eg: `\"2018-01-01T00:00:00.000Z\"`, or null if\nthis comment has not been updated since creation."
+                },
+                "mentioned": {
+                  "additionalProperties": {
+                    "$ref": "#/components/schemas/User-mentioned"
+                  },
+                  "type": "object"
+                },
+                "parentCommentId": {
+                  "description": "The comment ID of the parent comment, if this comment is a threaded reply.",
+                  "type": "string"
+                },
+                "reactions": {
+                  "description": "A list of reactions on this comment. Each entry contains information about the emoji itself,\nalong with metadata about the user who reacted.",
+                  "items": {
+                    "properties": {
+                      "emoji": {
+                        "properties": {
+                          "unicodeCharacter": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "unicodeCharacter"
+                        ],
+                        "type": "object"
+                      },
+                      "reactingUser": {
+                        "properties": {
+                          "email": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "userId": {
+                            "description": "A user ID",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "userId",
+                          "email"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "emoji",
+                      "reactingUser"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "text": {
+                  "description": "The comment text itself. Note that this can contain the user mentioned in the text.\nSee [user mentioned](/api/model/user-mentioned) for more.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "author",
+                "text",
+                "createdTime",
+                "lastUpdatedTime"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "data.recordComments:write"
+        ]
+      }
+    ],
+    "summary": "Create comment",
+    "tags": [
+      "comment"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken"
+    ]
+  }
+}

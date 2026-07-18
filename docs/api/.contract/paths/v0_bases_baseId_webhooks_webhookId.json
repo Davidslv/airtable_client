@@ -1,0 +1,54 @@
+{
+  "delete": {
+    "description": "Deletes a webhook.\n\n**Creator level permissions are required in order to delete a webhook.**",
+    "operationId": "delete-a-webhook",
+    "parameters": [],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "webhook:manage"
+        ]
+      }
+    ],
+    "summary": "Delete a webhook",
+    "tags": [
+      "webhooks"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken"
+    ]
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "webhookId",
+      "required": true,
+      "schema": {
+        "pattern": "ach[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ]
+}

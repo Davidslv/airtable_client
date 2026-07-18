@@ -1,0 +1,944 @@
+{
+  "delete": {
+    "description": "Delete multiple users by email.",
+    "operationId": "delete-users-by-email",
+    "parameters": [
+      {
+        "examples": {
+          "Success Response": {
+            "description": "Success Response",
+            "summary": "Success Response",
+            "value": [
+              "foo@bar.com",
+              "bar@bam.com"
+            ]
+          }
+        },
+        "in": "query",
+        "name": "email",
+        "schema": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "x-airtable-query-parameter-name": "email"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success Response": {
+                "description": "Success Response",
+                "summary": "Success Response",
+                "value": {
+                  "deletedUsers": [
+                    {
+                      "email": "foo@bar.com",
+                      "id": "usrL2PNC5o3H4lBEi"
+                    }
+                  ],
+                  "errors": [
+                    {
+                      "email": "bar@bam.com",
+                      "message": "Invalid permissions",
+                      "type": "INVALID_PERMISSIONS"
+                    }
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "deletedUsers": {
+                  "items": {
+                    "properties": {
+                      "email": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "description": "A user ID",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "email"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "errors": {
+                  "items": {
+                    "properties": {
+                      "email": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "email",
+                      "type"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "deletedUsers",
+                "errors"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Action on self failure": {
+                "description": "Don't deactivate yourself or you might lose access. If action must be performed, add another admin.",
+                "summary": "Action on self failure",
+                "value": {
+                  "error": {
+                    "message": "Cannot perform action on self",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              },
+              "Cannot delete sole owner": {
+                "description": "If a workspace has more than one collaborator, it must have at least one owner. So the sole owner cannot be deleted.",
+                "summary": "Cannot delete sole owner",
+                "value": {
+                  "error": {
+                    "message": "Cannot delete sole owner of a workspace with other collaborators",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              },
+              "External user account": {
+                "description": "Cannot modify external user state since they are not considered part of the enterprise account.",
+                "summary": "External user account",
+                "value": {
+                  "error": {
+                    "message": "User does not belong to the enterprise email domain",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              },
+              "FLA account error": {
+                "description": "The provisioned and deactivated states apply only to ELA and \"claiming\" enterprise accounts. FLA users are always provisioned.",
+                "summary": "FLA account error",
+                "value": {
+                  "error": {
+                    "message": "State modification is not enabled for FLA enterprise accounts",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              },
+              "Non-managed user account": {
+                "description": "Can only manage information of managed users.",
+                "summary": "Non-managed user account",
+                "value": {
+                  "error": {
+                    "message": "User is not managed by the enterprise account",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "403 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.user:write"
+        ]
+      }
+    ],
+    "summary": "Delete users by email",
+    "tags": [
+      "user"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ]
+  },
+  "get": {
+    "description": "Returns basic information relevant to both [internal](/api/org-management-glossary#internal-user) and [external](/api/org-management-glossary#external-user) user.",
+    "operationId": "get-users-by-id-or-email",
+    "parameters": [
+      {
+        "examples": {
+          "Example response": {
+            "description": "Simple example",
+            "summary": "Example response",
+            "value": [
+              "foo@bar.com"
+            ]
+          }
+        },
+        "in": "query",
+        "name": "email",
+        "schema": {
+          "description": "Email addresses to search by. If the request does not have any userIds, you must include at least one email address.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "x-airtable-query-parameter-name": "email"
+        }
+      },
+      {
+        "examples": {
+          "Example response": {
+            "description": "Simple example",
+            "summary": "Example response",
+            "value": [
+              "usrsOEchC9xuwRgKk"
+            ]
+          }
+        },
+        "in": "query",
+        "name": "id",
+        "schema": {
+          "description": "User Ids to search by. If the request does not have any email addresses, you must include at least one userId.",
+          "items": {
+            "description": "A user ID",
+            "type": "string"
+          },
+          "type": "array",
+          "x-airtable-query-parameter-name": "id"
+        }
+      },
+      {
+        "examples": {
+          "Example response": {
+            "description": "Simple example",
+            "summary": "Example response",
+            "value": [
+              "collaborations"
+            ]
+          }
+        },
+        "in": "query",
+        "name": "include",
+        "schema": {
+          "description": "Allows optionally including collaborations in response.",
+          "items": {
+            "enum": [
+              "collaborations",
+              "aggregated",
+              "descendants"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Example response": {
+                "description": "Simple example",
+                "summary": "Example response",
+                "value": {
+                  "users": [
+                    {
+                      "collaborations": {
+                        "baseCollaborations": [
+                          {
+                            "baseId": "appLkNDICXNqxSDhG",
+                            "createdTime": "2019-01-03T12:33:12.421Z",
+                            "grantedByUserId": "usrqccqnMB2eHylqB",
+                            "permissionLevel": "edit"
+                          }
+                        ],
+                        "interfaceCollaborations": [],
+                        "workspaceCollaborations": []
+                      },
+                      "createdTime": "2019-01-03T12:33:12.421Z",
+                      "email": "baz@bar.com",
+                      "groups": [
+                        {
+                          "id": "ugpR8ZT9KtIgp8Bh3"
+                        }
+                      ],
+                      "id": "usrsOEchC9xuwRgKk",
+                      "invitedToAirtableByUserId": "usrGcrteE5fUMqq0R",
+                      "isAdmin": false,
+                      "isManaged": true,
+                      "isServiceAccount": false,
+                      "isSsoRequired": true,
+                      "isTwoFactorAuthEnabled": false,
+                      "lastActivityTime": "2019-01-03T12:33:12.421Z",
+                      "name": "baz bar",
+                      "state": "provisioned"
+                    },
+                    {
+                      "collaborations": {
+                        "baseCollaborations": [
+                          {
+                            "baseId": "appLkNDICXNqxSDhG",
+                            "createdTime": "2019-01-03T12:33:12.421Z",
+                            "grantedByUserId": "usrqccqnMB2eHylqB",
+                            "permissionLevel": "edit"
+                          }
+                        ],
+                        "interfaceCollaborations": [
+                          {
+                            "baseId": "appLkNDICXNqxSDhG",
+                            "createdTime": "2019-01-03T12:33:12.421Z",
+                            "grantedByUserId": "usrogvSbotRtzdtZW",
+                            "interfaceId": "pbdyGA3PsOziEHPDE",
+                            "permissionLevel": "edit"
+                          }
+                        ],
+                        "workspaceCollaborations": [
+                          {
+                            "createdTime": "2019-01-03T12:33:12.421Z",
+                            "grantedByUserId": "usrGcrteE5fUMqq0R",
+                            "permissionLevel": "owner",
+                            "workspaceId": "wspmhESAta6clCCwF"
+                          }
+                        ]
+                      },
+                      "createdTime": "2019-01-03T12:33:12.421Z",
+                      "email": "foo@bar.com",
+                      "groups": [
+                        {
+                          "id": "ugp1mKGb3KXUyQfOZ"
+                        },
+                        {
+                          "id": "ugpR8ZT9KtIgp8Bh3"
+                        }
+                      ],
+                      "id": "usrL2PNC5o3H4lBEi",
+                      "invitedToAirtableByUserId": "usrsOEchC9xuwRgKk",
+                      "isAdmin": true,
+                      "isManaged": true,
+                      "isServiceAccount": false,
+                      "isSsoRequired": true,
+                      "isTwoFactorAuthEnabled": false,
+                      "lastActivityTime": "2019-01-03T12:33:12.421Z",
+                      "name": "foo baz",
+                      "state": "provisioned"
+                    }
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "users": {
+                  "items": {
+                    "properties": {
+                      "aggregated": {
+                        "description": "The user's aggregated values across this enterprise account and its descendants.\nOnly returned when the user is on a claimed domain and the enterprise account has the Enterprise Hub feature enabled.",
+                        "properties": {
+                          "collaborations": {
+                            "$ref": "#/components/schemas/Collaborations",
+                            "description": "The user's direct collaborations on workspaces, bases and interfaces associated with this enterprise account and its descendants.\nExcludes collaborations from groups."
+                          },
+                          "groups": {
+                            "description": "This field specifies the groups associated with this enterprise account and its descendants that the user belongs to.",
+                            "items": {
+                              "properties": {
+                                "id": {
+                                  "description": "A user group ID",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "isAdmin": {
+                            "description": "Whether the user has directly assigned admin rights over this enterprise account or its descendants.",
+                            "type": "boolean"
+                          },
+                          "lastActivityTime": {
+                            "anyOf": [
+                              {
+                                "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Most recent time the user interacted with this enterprise account and its descendants' data. null if never."
+                          },
+                          "licenseType": {
+                            "description": "The currently assigned license of a user. This is the highest license type assigned to the user across the enterprise account and its descendants. Only available for enterprise accounts with the new billing model.",
+                            "enum": [
+                              "editor",
+                              "contributor",
+                              "builder",
+                              "viewer",
+                              "viewerRestricted",
+                              "portalEditor",
+                              "none"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "lastActivityTime"
+                        ],
+                        "type": "object"
+                      },
+                      "collaborations": {
+                        "$ref": "#/components/schemas/Collaborations",
+                        "description": "The user's direct collaborations on workspaces, bases and interfaces associated with this enterprise account.\nExcludes collaborations from groups."
+                      },
+                      "createdTime": {
+                        "description": "When user was created.  This field is only returned when user is internal.",
+                        "type": "string"
+                      },
+                      "descendants": {
+                        "additionalProperties": {
+                          "properties": {
+                            "collaborations": {
+                              "$ref": "#/components/schemas/Collaborations"
+                            },
+                            "groups": {
+                              "items": {
+                                "properties": {
+                                  "id": {
+                                    "description": "A user group ID",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id"
+                                ],
+                                "type": "object"
+                              },
+                              "type": "array"
+                            },
+                            "isAdmin": {
+                              "type": "boolean"
+                            },
+                            "isManaged": {
+                              "type": "boolean"
+                            },
+                            "lastActivityTime": {
+                              "anyOf": [
+                                {
+                                  "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "licenseType": {
+                              "description": "The currently assigned license of a user. Only available for enterprise accounts with the new billing model.",
+                              "enum": [
+                                "editor",
+                                "contributor",
+                                "builder",
+                                "viewer",
+                                "viewerRestricted",
+                                "portalEditor",
+                                "none"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "lastActivityTime"
+                          ],
+                          "type": "object"
+                        },
+                        "description": "The user's values per descendant enterprise account.\nOnly returned when the user is on a claimed domain and the enterprise account has the Enterprise Hub feature enabled.",
+                        "type": "object"
+                      },
+                      "email": {
+                        "type": "string"
+                      },
+                      "enterpriseUserType": {
+                        "description": "The type of user. Only returned if the enterprise has group mappings active and only if user is internal.",
+                        "enum": [
+                          "accessReadOnlyShareLinks",
+                          "full"
+                        ],
+                        "type": "string"
+                      },
+                      "groups": {
+                        "description": "This field specifies the groups associated with this enterprise account that the user belongs to.\nThis field is only returned when the user is internal.",
+                        "items": {
+                          "properties": {
+                            "id": {
+                              "description": "A user group ID",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "id": {
+                        "description": "A user ID",
+                        "type": "string"
+                      },
+                      "invitedToAirtableByUserId": {
+                        "anyOf": [
+                          {
+                            "description": "A user ID",
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "This field is only returned when either the inviter or the user is internal.\nIf there is no inviter, this field is null.\nIf user is internal but inviter is external, this field is \"usrEXTERNREDACTED\"."
+                      },
+                      "isAdmin": {
+                        "description": "Whether the user has directly assigned admin rights over this enterprise account. Only returned when\nthe user is on a claimed domain.\nNote: if a user is a super admin but is not directly assigned admin rights over this enterprise account, this field is `false`.",
+                        "type": "boolean"
+                      },
+                      "isManaged": {
+                        "description": "Whether the user is managed by this enterprise account. Only returned when the user is on a claimed domain.",
+                        "type": "boolean"
+                      },
+                      "isServiceAccount": {
+                        "description": "Whether the user is a [service account](https://support.airtable.com/docs/en/service-accounts-overview).",
+                        "type": "boolean"
+                      },
+                      "isSsoRequired": {
+                        "description": "Whether the user is required to authenticate through their administrating enterprise's identity provider to login.\nFalse if user is not on an enterprise.",
+                        "type": "boolean"
+                      },
+                      "isSuperAdmin": {
+                        "description": "Whether the user has super admin rights over this enterprise account. Only returned when the user is on a claimed\ndomain and the enterprise account has the Enterprise Hub feature enabled.",
+                        "type": "boolean"
+                      },
+                      "isTwoFactorAuthEnabled": {
+                        "description": "Whether the user configured a second authentication method when logging in to Airtable through username/password auth.",
+                        "type": "boolean"
+                      },
+                      "lastActivityTime": {
+                        "anyOf": [
+                          {
+                            "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Most recent time the user interacted with this enterprise account's data. null if never."
+                      },
+                      "licenseType": {
+                        "description": "The currently assigned license of a user. Only available for enterprise accounts with the new billing model.",
+                        "enum": [
+                          "editor",
+                          "contributor",
+                          "builder",
+                          "viewer",
+                          "viewerRestricted",
+                          "portalEditor",
+                          "none"
+                        ],
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "state": {
+                        "description": "[provisioned](/api/org-management-glossary#provisioned-user) | [deactivated](/api/org-management-glossary#deactivated-user)",
+                        "enum": [
+                          "provisioned",
+                          "deactivated"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "state",
+                      "email",
+                      "name",
+                      "lastActivityTime",
+                      "isTwoFactorAuthEnabled",
+                      "isSsoRequired",
+                      "isServiceAccount"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "users"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.user:read"
+        ]
+      }
+    ],
+    "summary": "Get users by id or email",
+    "tags": [
+      "user"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ]
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "enterpriseAccountId",
+      "required": true,
+      "schema": {
+        "pattern": "ent[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "patch": {
+    "description": "Batch manage enterprise account users.\nOne of `id` or `email` must supplied in the body. If both are supplied, `id` will be used as the identifier in changing user email to the `email` specified in the request.\n\n*WARNING:* We recommend performing actions on up to 10 users at a time to avoid timeouts. Though we currently do not enforce a limit on the number of users you can manage at once, we are monitoring the performance of this endpoint and may enforce a limit in the future.",
+    "operationId": "manage-user-batched",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success response": {
+              "description": "Success Response",
+              "summary": "Success response",
+              "value": {
+                "users": [
+                  {
+                    "email": "foo@bar.com",
+                    "id": "usrL2PNC5o3H4lBEi",
+                    "state": "provisioned"
+                  },
+                  {
+                    "id": "usrsOEchC9xuwRgKk",
+                    "state": "deactivated"
+                  },
+                  {
+                    "email": "foo@bam.com",
+                    "id": "usrL2PNC5o3H4lBEi"
+                  },
+                  {
+                    "email": "bam@bam.com",
+                    "state": "provisioned"
+                  }
+                ]
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "users": {
+                "items": {
+                  "properties": {
+                    "email": {
+                      "description": "Enterprise account must own both the original and destination email domains.\n\n*WARNING:* If SSO is required for your enterprise account, you must follow these steps precisely to\navoid locking the end user out of their account or creating duplicate accounts.\n\n - Use this API to update the user's email to a new value (this effectively logs the user out)\n - Use your SSO provider's (e.g. Okta's) admin panel to update the user's email to the new value\n - Tell the user to log into Airtable with the new email",
+                      "type": "string"
+                    },
+                    "firstName": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "description": "A user ID",
+                      "type": "string"
+                    },
+                    "lastName": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "description": "[provisioned](/api/org-management-glossary#provisioned-user) | [deactivated](/api/org-management-glossary#deactivated-user)\nCan only change the state of [managed](/api/org-management-glossary#managed-user) users.",
+                      "enum": [
+                        "provisioned",
+                        "deactivated"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "users"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success Response",
+                "summary": "Success response",
+                "value": {
+                  "errors": [
+                    {
+                      "id": "usrqccqnMB2eHylqB",
+                      "message": "User not found",
+                      "type": "MODEL_ID_NOT_FOUND"
+                    },
+                    {
+                      "email": "foo@bam.com",
+                      "message": "Email not found",
+                      "type": "NOT_FOUND"
+                    }
+                  ],
+                  "updatedUsers": [
+                    {
+                      "email": "foo@bar.com",
+                      "id": "usrGcrteE5fUMqq0R",
+                      "state": "provisioned"
+                    },
+                    {
+                      "id": "usrsOEchC9xuwRgKk",
+                      "state": "deactivated"
+                    }
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "errors": {
+                  "items": {
+                    "properties": {
+                      "email": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "description": "A user ID",
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "message"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "updatedUsers": {
+                  "items": {
+                    "properties": {
+                      "email": {
+                        "description": "Only returned if it is provided in the request body.",
+                        "type": "string"
+                      },
+                      "firstName": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "description": "A user ID",
+                        "type": "string"
+                      },
+                      "lastName": {
+                        "type": "string"
+                      },
+                      "state": {
+                        "description": "Only returned if it is provided in the request body.",
+                        "enum": [
+                          "provisioned",
+                          "deactivated"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "errors",
+                "updatedUsers"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Action on self failure": {
+                "description": "Don't deactivate yourself or you might lose access. If action must be performed, add another admin.",
+                "summary": "Action on self failure",
+                "value": {
+                  "error": {
+                    "message": "Cannot perform action on self",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              },
+              "External user account": {
+                "description": "Cannot modify external user state since they are not considered part of the enterprise account.",
+                "summary": "External user account",
+                "value": {
+                  "error": {
+                    "message": "User does not belong to the enterprise email domain",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              },
+              "FLA account error": {
+                "description": "The provisioned and deactivated states apply only to ELA and \"claiming\" enterprise accounts. FLA users are always provisioned.",
+                "summary": "FLA account error",
+                "value": {
+                  "error": {
+                    "message": "State modification is not enabled for FLA enterprise accounts",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              },
+              "Non-managed user account": {
+                "description": "Can only manage information of managed users.",
+                "summary": "Non-managed user account",
+                "value": {
+                  "error": {
+                    "message": "User is not managed by the enterprise account",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "403 Response"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Email in use failure": {
+                "description": "Email cannot be taken already.",
+                "summary": "Email in use failure",
+                "value": {
+                  "error": {
+                    "message": "Email already in use",
+                    "type": "EMAIL_ALREADY_IN_USE"
+                  }
+                }
+              },
+              "ID or email not specified": {
+                "description": "Either id or email must be supplied in the request body.",
+                "summary": "ID or email not specified",
+                "value": {
+                  "error": {
+                    "message": "Invalid request: either ID or email must be specified. Check your request data.",
+                    "type": "INVALID_REQUEST_UNKNOWN"
+                  }
+                }
+              },
+              "Must own target domain": {
+                "description": "Enterprise account must own target email domain.",
+                "summary": "Must own target domain",
+                "value": {
+                  "error": {
+                    "message": "Target email domain not owned by this enterprise account",
+                    "type": "TARGET_EMAIL_DOMAIN_NOT_OWNED_BY_ENTERPRISE"
+                  }
+                }
+              },
+              "Service accounts must be on verified domains": {
+                "description": "A service account email must be on a verified email domain",
+                "summary": "Service accounts must be on verified domains",
+                "value": {
+                  "error": {
+                    "message": "Service Account must be on verified enterprise email domain",
+                    "type": "SERVICE_ACCOUNT_MUST_BE_ON_VERIFIED_DOMAIN"
+                  }
+                }
+              },
+              "Two factor error": {
+                "description": "Email cannot be changed while the user has two factor authentication enabled.",
+                "summary": "Two factor error",
+                "value": {
+                  "error": {
+                    "message": "Cannot change email when two factor authentication is enabled",
+                    "type": "CANNOT_CHANGE_EMAIL_WHILE_TWO_FACTOR_ENABLED"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "422 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.user:write"
+        ]
+      }
+    ],
+    "summary": "Manage user batched",
+    "tags": [
+      "user"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ]
+  }
+}

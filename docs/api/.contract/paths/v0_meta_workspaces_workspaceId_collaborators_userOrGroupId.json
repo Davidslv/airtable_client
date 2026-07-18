@@ -1,0 +1,171 @@
+{
+  "delete": {
+    "description": "Delete a workspace collaborator.",
+    "operationId": "delete-workspace-collaborator",
+    "parameters": [],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {}
+        },
+        "description": "200 Response"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Remove sole owner": {
+                "description": "A workspace must have at least 1 owner who's responsible for the workspace's bill. Alternatively, [add another workspace owner](workspace-addWorkspaceCollaborators) before deleting the current owner.",
+                "summary": "Remove sole owner",
+                "value": {
+                  "error": {
+                    "message": "Sole owner of a workspace cannot be removed",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "403 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases:write"
+        ]
+      }
+    ],
+    "summary": "Delete workspace collaborator",
+    "tags": [
+      "collaborators"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ],
+    "x-airtable-override-documentation-scopes-and-user-role": {
+      "userRoleMarkdown": "Workspace collaborators subject to [sharing restrictions](https://support.airtable.com/docs/workspace-sharing-restrictions)"
+    }
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "workspaceId",
+      "required": true,
+      "schema": {
+        "pattern": "wsp[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "userOrGroupId",
+      "required": true,
+      "schema": {
+        "pattern": "usr[0-9a-zA-Z]{14}|ugp[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "patch": {
+    "description": "Updates the permission level of a collaborator on a workspace.",
+    "operationId": "update-workspace-collaborator",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success request": {
+              "description": "Example success request",
+              "summary": "Success request",
+              "value": {
+                "permissionLevel": "read"
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "permissionLevel": {
+                "$ref": "#/components/schemas/Workspace-Permission-Levels"
+              }
+            },
+            "required": [
+              "permissionLevel"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {}
+          }
+        },
+        "description": "200 Response"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Groups cannot be owners": {
+                "description": "Cannot assign a group as a workspace owner.",
+                "summary": "Groups cannot be owners",
+                "value": {
+                  "error": {
+                    "message": "Groups cannot be the owners of a workspace",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              },
+              "Not workspace collaborator": {
+                "description": "This route can only be used for users who are already collaborators on the workspace. To add a new collaborator, use the [add workspace collaborator](workspace-addWorkspaceCollaborators) route.",
+                "summary": "Not workspace collaborator",
+                "value": {
+                  "error": {
+                    "message": "Invalid permissions",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              },
+              "Sole owner": {
+                "description": "A workspace must have at least 1 owner who's responsible for the workspace's bill.",
+                "summary": "Sole owner",
+                "value": {
+                  "error": {
+                    "message": "You can not change the permissions of the sole owner of the workspace.",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "403 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases:write"
+        ]
+      }
+    ],
+    "summary": "Update workspace collaborator",
+    "tags": [
+      "collaborators"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ],
+    "x-airtable-override-documentation-scopes-and-user-role": {
+      "userRoleMarkdown": "Workspace collaborators subject to [sharing restrictions](https://support.airtable.com/docs/workspace-sharing-restrictions)"
+    }
+  }
+}

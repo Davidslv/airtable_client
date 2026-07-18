@@ -1,0 +1,132 @@
+{
+  "delete": {
+    "description": "Delete a base collaborator.",
+    "operationId": "delete-base-collaborator",
+    "parameters": [],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {}
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases:write"
+        ]
+      }
+    ],
+    "summary": "Delete base collaborator",
+    "tags": [
+      "collaborators"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ],
+    "x-airtable-override-documentation-scopes-and-user-role": {
+      "userRoleMarkdown": "Base collaborators subject to [sharing restrictions](https://support.airtable.com/docs/workspace-sharing-restrictions)"
+    }
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "userOrGroupId",
+      "required": true,
+      "schema": {
+        "pattern": "usr[0-9a-zA-Z]{14}|ugp[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "patch": {
+    "description": "Updates the permission level of a collaborator on a base.",
+    "operationId": "update-collaborator-base-permission",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Example Request": {
+              "description": "Example Request",
+              "summary": "Example Request",
+              "value": {
+                "permissionLevel": "read"
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "permissionLevel": {
+                "$ref": "#/components/schemas/Application-Permission-Levels"
+              }
+            },
+            "required": [
+              "permissionLevel"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {}
+          }
+        },
+        "description": "200 Response"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Not base collaborator": {
+                "description": "This route can only be used for users who are already collaborators on the base. To add a new collaborator, use the [add base collaborator](base-addBaseCollaborators) route.",
+                "summary": "Not base collaborator",
+                "value": {
+                  "error": {
+                    "message": "Invalid permissions",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "403 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases:write"
+        ]
+      }
+    ],
+    "summary": "Update collaborator base permission",
+    "tags": [
+      "collaborators"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ],
+    "x-airtable-override-documentation-scopes-and-user-role": {
+      "userRoleMarkdown": "Base collaborators subject to [sharing restrictions](https://support.airtable.com/docs/workspace-sharing-restrictions)"
+    }
+  }
+}

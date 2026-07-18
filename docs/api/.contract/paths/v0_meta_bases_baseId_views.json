@@ -1,0 +1,129 @@
+{
+  "get": {
+    "description": "Lists basic information of base views.",
+    "operationId": "list-views",
+    "parameters": [
+      {
+        "in": "query",
+        "name": "include",
+        "schema": {
+          "description": "If specified, additional fields to include in the `views` object response; currently, this list only allows a single literal value `visibleFieldIds` (for views of type `grid` only)",
+          "items": {
+            "const": "visibleFieldIds",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success Response": {
+                "description": "Success Description",
+                "summary": "Success Response",
+                "value": {
+                  "views": [
+                    {
+                      "id": "viwQpsuEDqHFqegkp",
+                      "name": "My Grid View",
+                      "personalForUserId": "usrL2PNC5o3H4lBEi",
+                      "type": "grid"
+                    },
+                    {
+                      "id": "viwi3KXvrKug2mIBS",
+                      "name": "Project Plan (Gantt Chart)",
+                      "type": "block"
+                    }
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "views": {
+                  "items": {
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "personalForUserId": {
+                        "description": "Present if the view is personal for a user.",
+                        "type": "string"
+                      },
+                      "type": {
+                        "description": "Gantt views have a type of 'block'",
+                        "enum": [
+                          "grid",
+                          "form",
+                          "calendar",
+                          "gallery",
+                          "kanban",
+                          "timeline",
+                          "block"
+                        ],
+                        "type": "string"
+                      },
+                      "visibleFieldIds": {
+                        "description": "Available on `grid` views only: list of visible (non-hidden) field IDs, when requested with `include` query paremeter",
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "type"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "views"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases:read"
+        ]
+      }
+    ],
+    "summary": "List views",
+    "tags": [
+      "view"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ],
+    "x-airtable-override-documentation-billing-plan": []
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ]
+}

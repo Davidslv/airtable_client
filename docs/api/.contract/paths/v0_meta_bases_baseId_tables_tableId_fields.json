@@ -1,0 +1,1837 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "tableId",
+      "required": true,
+      "schema": {
+        "pattern": "tbl[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "post": {
+    "description": "Creates a new column and returns the schema for the newly created column.\n\nRefer to field types for supported [field types](/api/model/field-type), the write format for field options, and other specifics for certain field types. Supported field types have a write format shown.",
+    "operationId": "create-field",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success response": {
+              "description": "Success Response",
+              "summary": "Success response",
+              "value": {
+                "description": "Whether I have visited this apartment yet.",
+                "name": "Visited",
+                "options": {
+                  "color": "greenBright",
+                  "icon": "check"
+                },
+                "type": "checkbox"
+              }
+            }
+          },
+          "schema": {
+            "anyOf": [
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "autoNumber",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "barcode",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "button",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "properties": {
+                      "color": {
+                        "description": "The color of the checkbox.",
+                        "enum": [
+                          "greenBright",
+                          "tealBright",
+                          "cyanBright",
+                          "blueBright",
+                          "purpleBright",
+                          "pinkBright",
+                          "redBright",
+                          "orangeBright",
+                          "yellowBright",
+                          "grayBright"
+                        ],
+                        "type": "string"
+                      },
+                      "icon": {
+                        "description": "The icon name of the checkbox.",
+                        "enum": [
+                          "check",
+                          "xCheckbox",
+                          "star",
+                          "heart",
+                          "thumbsUp",
+                          "flag",
+                          "dot"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "color",
+                      "icon"
+                    ],
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "checkbox",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "options",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "createdBy",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "properties": {
+                      "result": {
+                        "anyOf": [
+                          {
+                            "properties": {
+                              "options": {
+                                "properties": {
+                                  "dateFormat": {
+                                    "properties": {
+                                      "format": {
+                                        "description": "`format` is always provided when reading.\n(`l` for local, `LL` for friendly, `M/D/YYYY` for us, `D/M/YYYY` for european, `YYYY-MM-DD` for iso)",
+                                        "enum": [
+                                          "l",
+                                          "LL",
+                                          "M/D/YYYY",
+                                          "D/M/YYYY",
+                                          "YYYY-MM-DD"
+                                        ],
+                                        "type": "string"
+                                      },
+                                      "name": {
+                                        "enum": [
+                                          "local",
+                                          "friendly",
+                                          "us",
+                                          "european",
+                                          "iso"
+                                        ],
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "format"
+                                    ],
+                                    "type": "object"
+                                  }
+                                },
+                                "required": [
+                                  "dateFormat"
+                                ],
+                                "type": "object"
+                              },
+                              "type": {
+                                "const": "date",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "options"
+                            ],
+                            "type": "object",
+                            "x-airtable-name": "Date field config",
+                            "x-airtable-redirect-to-relative-path": "field-model#dateonly"
+                          },
+                          {
+                            "properties": {
+                              "options": {
+                                "properties": {
+                                  "dateFormat": {
+                                    "properties": {
+                                      "format": {
+                                        "description": "`format` is always provided when reading.\n(`l` for local, `LL` for friendly, `M/D/YYYY` for us, `D/M/YYYY` for european, `YYYY-MM-DD` for iso)",
+                                        "enum": [
+                                          "l",
+                                          "LL",
+                                          "M/D/YYYY",
+                                          "D/M/YYYY",
+                                          "YYYY-MM-DD"
+                                        ],
+                                        "type": "string"
+                                      },
+                                      "name": {
+                                        "enum": [
+                                          "local",
+                                          "friendly",
+                                          "us",
+                                          "european",
+                                          "iso"
+                                        ],
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "format"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  "timeFormat": {
+                                    "properties": {
+                                      "format": {
+                                        "enum": [
+                                          "h:mma",
+                                          "HH:mm"
+                                        ],
+                                        "type": "string"
+                                      },
+                                      "name": {
+                                        "enum": [
+                                          "12hour",
+                                          "24hour"
+                                        ],
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "format"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  "timeZone": {
+                                    "$ref": "#/components/schemas/Timezone"
+                                  }
+                                },
+                                "required": [
+                                  "dateFormat",
+                                  "timeFormat",
+                                  "timeZone"
+                                ],
+                                "type": "object"
+                              },
+                              "type": {
+                                "const": "dateTime",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "options"
+                            ],
+                            "type": "object",
+                            "x-airtable-name": "Date-time field config",
+                            "x-airtable-redirect-to-relative-path": "field-model#dateandtime"
+                          }
+                        ],
+                        "description": "This will always be a `date` or `dateTime` field config."
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "createdTime",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "options",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "properties": {
+                      "isValid": {
+                        "description": "`false` when recordLinkFieldId is null, e.g. the referenced column was deleted.",
+                        "type": "boolean"
+                      },
+                      "recordLinkFieldId": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "isValid"
+                    ],
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "count",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "options",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "properties": {
+                      "formula": {
+                        "description": "The formula including fields referenced by their IDs. For example, LEFT(4, {Birthday})\nin the Airtable.com formula editor will be returned as LEFT(4, {fldXXXXXXXXXXXXXX}) via API.",
+                        "type": "string"
+                      },
+                      "isValid": {
+                        "description": "`false` if the formula contains an error.",
+                        "type": "boolean"
+                      },
+                      "referencedFieldIds": {
+                        "anyOf": [
+                          {
+                            "items": {
+                              "type": "string"
+                            },
+                            "type": "array"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "All fields in the record that are used in the formula."
+                      },
+                      "result": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/components/schemas/Field-type-and-options"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "The resulting field type and options returned by the formula. See other field\ntype configs on this page for the possible values. Can be null if invalid."
+                      }
+                    },
+                    "required": [
+                      "isValid",
+                      "formula",
+                      "referencedFieldIds",
+                      "result"
+                    ],
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "formula",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "options",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "properties": {
+                      "isValid": {
+                        "description": "False if this formula/field configuation has an error",
+                        "type": "boolean"
+                      },
+                      "referencedFieldIds": {
+                        "anyOf": [
+                          {
+                            "items": {
+                              "type": "string"
+                            },
+                            "type": "array"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "The fields to check the last modified time of"
+                      },
+                      "result": {
+                        "anyOf": [
+                          {
+                            "properties": {
+                              "options": {
+                                "properties": {
+                                  "dateFormat": {
+                                    "properties": {
+                                      "format": {
+                                        "description": "`format` is always provided when reading.\n(`l` for local, `LL` for friendly, `M/D/YYYY` for us, `D/M/YYYY` for european, `YYYY-MM-DD` for iso)",
+                                        "enum": [
+                                          "l",
+                                          "LL",
+                                          "M/D/YYYY",
+                                          "D/M/YYYY",
+                                          "YYYY-MM-DD"
+                                        ],
+                                        "type": "string"
+                                      },
+                                      "name": {
+                                        "enum": [
+                                          "local",
+                                          "friendly",
+                                          "us",
+                                          "european",
+                                          "iso"
+                                        ],
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "format"
+                                    ],
+                                    "type": "object"
+                                  }
+                                },
+                                "required": [
+                                  "dateFormat"
+                                ],
+                                "type": "object"
+                              },
+                              "type": {
+                                "const": "date",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "options"
+                            ],
+                            "type": "object",
+                            "x-airtable-name": "Date field config",
+                            "x-airtable-redirect-to-relative-path": "field-model#dateonly"
+                          },
+                          {
+                            "properties": {
+                              "options": {
+                                "properties": {
+                                  "dateFormat": {
+                                    "properties": {
+                                      "format": {
+                                        "description": "`format` is always provided when reading.\n(`l` for local, `LL` for friendly, `M/D/YYYY` for us, `D/M/YYYY` for european, `YYYY-MM-DD` for iso)",
+                                        "enum": [
+                                          "l",
+                                          "LL",
+                                          "M/D/YYYY",
+                                          "D/M/YYYY",
+                                          "YYYY-MM-DD"
+                                        ],
+                                        "type": "string"
+                                      },
+                                      "name": {
+                                        "enum": [
+                                          "local",
+                                          "friendly",
+                                          "us",
+                                          "european",
+                                          "iso"
+                                        ],
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "format"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  "timeFormat": {
+                                    "properties": {
+                                      "format": {
+                                        "enum": [
+                                          "h:mma",
+                                          "HH:mm"
+                                        ],
+                                        "type": "string"
+                                      },
+                                      "name": {
+                                        "enum": [
+                                          "12hour",
+                                          "24hour"
+                                        ],
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "format"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  "timeZone": {
+                                    "$ref": "#/components/schemas/Timezone"
+                                  }
+                                },
+                                "required": [
+                                  "dateFormat",
+                                  "timeFormat",
+                                  "timeZone"
+                                ],
+                                "type": "object"
+                              },
+                              "type": {
+                                "const": "dateTime",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "options"
+                            ],
+                            "type": "object",
+                            "x-airtable-name": "Date-time field config",
+                            "x-airtable-redirect-to-relative-path": "field-model#dateandtime"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "This will always be a `date` or `dateTime` field config."
+                      }
+                    },
+                    "required": [
+                      "isValid",
+                      "referencedFieldIds",
+                      "result"
+                    ],
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "lastModifiedTime",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "options",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "lastModifiedBy",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "properties": {
+                      "fieldIdInLinkedTable": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "The field in the linked table that this field is looking up."
+                      },
+                      "isValid": {
+                        "description": "Is the field currently valid (e.g. false if the linked record field has\nbeen deleted)",
+                        "type": "boolean"
+                      },
+                      "recordLinkFieldId": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "The linked record field in the current table."
+                      },
+                      "result": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/components/schemas/Field-type-and-options"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "The field type and options inside of the linked table. See other field\ntype configs on this page for the possible values. Can be null if invalid."
+                      }
+                    },
+                    "required": [
+                      "isValid",
+                      "recordLinkFieldId",
+                      "fieldIdInLinkedTable",
+                      "result"
+                    ],
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "lookup",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "options",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "properties": {
+                      "precision": {
+                        "description": "Indicates the number of digits shown to the right of the decimal point for this field. (0-8 inclusive)",
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "precision"
+                    ],
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "number",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "options",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "properties": {
+                      "precision": {
+                        "description": "Indicates the number of digits shown to the right of the decimal point for this field. (0-8 inclusive)",
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "precision"
+                    ],
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "percent",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "options",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "properties": {
+                      "precision": {
+                        "description": "Indicates the number of digits shown to the right of the decimal point for this field. (0-7 inclusive)",
+                        "type": "number"
+                      },
+                      "symbol": {
+                        "description": "Currency symbol to use.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "precision",
+                      "symbol"
+                    ],
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "currency",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "options",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "properties": {
+                      "durationFormat": {
+                        "enum": [
+                          "h:mm",
+                          "h:mm:ss",
+                          "h:mm:ss.S",
+                          "h:mm:ss.SS",
+                          "h:mm:ss.SSS"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "durationFormat"
+                    ],
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "duration",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "options",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "multilineText",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "phoneNumber",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "properties": {
+                      "color": {
+                        "description": "The color of selected icons.",
+                        "enum": [
+                          "yellowBright",
+                          "orangeBright",
+                          "redBright",
+                          "pinkBright",
+                          "purpleBright",
+                          "blueBright",
+                          "cyanBright",
+                          "tealBright",
+                          "greenBright",
+                          "grayBright"
+                        ],
+                        "type": "string"
+                      },
+                      "icon": {
+                        "description": "The icon name used to display the rating.",
+                        "enum": [
+                          "star",
+                          "heart",
+                          "thumbsUp",
+                          "flag",
+                          "dot"
+                        ],
+                        "type": "string"
+                      },
+                      "max": {
+                        "description": "The maximum value for the rating, from 1 to 10 inclusive.",
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "color",
+                      "icon",
+                      "max"
+                    ],
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "rating",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "options",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "richText",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "properties": {
+                      "fieldIdInLinkedTable": {
+                        "description": "The id of the field in the linked table",
+                        "type": "string"
+                      },
+                      "isValid": {
+                        "type": "boolean"
+                      },
+                      "recordLinkFieldId": {
+                        "description": "The linked field id",
+                        "type": "string"
+                      },
+                      "referencedFieldIds": {
+                        "description": "The ids of any fields referenced in the rollup formula",
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "result": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/components/schemas/Field-type-and-options"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "The resulting field type and options for the rollup. See other field\ntype configs on this page for the possible values. Can be null if invalid."
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "rollup",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "options",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "singleLineText",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "email",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "url",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "properties": {
+                      "choices": {
+                        "items": {
+                          "properties": {
+                            "color": {
+                              "description": "Optional when the select field is configured to not use colors.\n\nAllowed values: \"blueLight2\", \"cyanLight2\", \"tealLight2\", \"greenLight2\", \"yellowLight2\", \"orangeLight2\", \"redLight2\", \"pinkLight2\", \"purpleLight2\", \"grayLight2\", \"blueLight1\", \"cyanLight1\", \"tealLight1\", \"greenLight1\", \"yellowLight1\", \"orangeLight1\", \"redLight1\", \"pinkLight1\", \"purpleLight1\", \"grayLight1\", \"blueBright\", \"cyanBright\", \"tealBright\", \"greenBright\", \"yellowBright\", \"orangeBright\", \"redBright\", \"pinkBright\", \"purpleBright\", \"grayBright\", \"blueDark1\", \"cyanDark1\", \"tealDark1\", \"greenDark1\", \"yellowDark1\", \"orangeDark1\", \"redDark1\", \"pinkDark1\", \"purpleDark1\", \"grayDark1\"",
+                              "type": "string"
+                            },
+                            "id": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "choices"
+                    ],
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "externalSyncSource",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "options",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "properties": {
+                      "prompt": {
+                        "description": "The prompt that is used to generate the results in the AI field, additional object\ntypes may be added in the future. Currently, this is an array of strings or objects that identify any fields interpolated into the prompt.\n\nThe prompt will not currently be provided if this field config is within another\nfields configuration (like a lookup field)",
+                        "items": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "properties": {
+                                "field": {
+                                  "properties": {
+                                    "fieldId": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "fieldId"
+                                  ],
+                                  "type": "object"
+                                }
+                              },
+                              "required": [
+                                "field"
+                              ],
+                              "type": "object"
+                            }
+                          ]
+                        },
+                        "type": "array"
+                      },
+                      "referencedFieldIds": {
+                        "description": "The other fields in the record that are used in the ai field\n\nThe referencedFieldIds will not currently be provided if this field config is within another\nfields configuration (like a lookup field)",
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "aiText",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "options",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "properties": {
+                      "linkedTableId": {
+                        "description": "The ID of the table this field links to",
+                        "type": "string"
+                      },
+                      "viewIdForRecordSelection": {
+                        "description": "The ID of the view in the linked table\nto use when showing a list of records to select from",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "linkedTableId"
+                    ],
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "multipleRecordLinks",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "options",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "properties": {
+                      "choices": {
+                        "items": {
+                          "properties": {
+                            "color": {
+                              "description": "Optional when creating an option.",
+                              "type": "string"
+                            },
+                            "id": {
+                              "description": "This is not specified when creating new options, useful when specifing existing\noptions (for example: reordering options, keeping old options and adding new ones, etc)",
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "choices"
+                    ],
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "singleSelect",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "options",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "properties": {
+                      "choices": {
+                        "items": {
+                          "properties": {
+                            "color": {
+                              "description": "Optional when creating an option.",
+                              "type": "string"
+                            },
+                            "id": {
+                              "description": "This is not specified when creating new options, useful when specifing existing\noptions (for example: reordering options, keeping old options and adding new ones, etc)",
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "choices"
+                    ],
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "multipleSelects",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "options",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "singleCollaborator",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "multipleCollaborators",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "properties": {
+                      "dateFormat": {
+                        "properties": {
+                          "format": {
+                            "description": "Format is optional when writing, but it must match\nthe corresponding name if provided.\n\n(`l` for local, `LL` for friendly, `M/D/YYYY` for us, `D/M/YYYY` for european, `YYYY-MM-DD` for iso)",
+                            "enum": [
+                              "l",
+                              "LL",
+                              "M/D/YYYY",
+                              "D/M/YYYY",
+                              "YYYY-MM-DD"
+                            ],
+                            "type": "string"
+                          },
+                          "name": {
+                            "enum": [
+                              "local",
+                              "friendly",
+                              "us",
+                              "european",
+                              "iso"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "dateFormat"
+                    ],
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "date",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "options",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "properties": {
+                      "dateFormat": {
+                        "properties": {
+                          "format": {
+                            "description": "Format is optional when writing, but it must match\nthe corresponding name if provided.\n\n(`l` for local, `LL` for friendly, `M/D/YYYY` for us, `D/M/YYYY` for european, `YYYY-MM-DD` for iso)",
+                            "enum": [
+                              "l",
+                              "LL",
+                              "M/D/YYYY",
+                              "D/M/YYYY",
+                              "YYYY-MM-DD"
+                            ],
+                            "type": "string"
+                          },
+                          "name": {
+                            "enum": [
+                              "local",
+                              "friendly",
+                              "us",
+                              "european",
+                              "iso"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "type": "object"
+                      },
+                      "timeFormat": {
+                        "properties": {
+                          "format": {
+                            "enum": [
+                              "h:mma",
+                              "HH:mm"
+                            ],
+                            "type": "string"
+                          },
+                          "name": {
+                            "enum": [
+                              "12hour",
+                              "24hour"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "type": "object"
+                      },
+                      "timeZone": {
+                        "$ref": "#/components/schemas/Timezone"
+                      }
+                    },
+                    "required": [
+                      "dateFormat",
+                      "timeFormat",
+                      "timeZone"
+                    ],
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "dateTime",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "options",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "multipleAttachments",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "properties": {
+                      "formula": {
+                        "description": "The [formula](https://support.airtable.com/docs/formula-field-reference)\nexpression. Field references can use field IDs (e.g., `{fldXXXXXXXXXXXXXX}`)\nor field names (e.g., `{My Field}`).",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "formula"
+                    ],
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "formula",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "options",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "properties": {
+                      "recordLinkFieldId": {
+                        "description": "The ID of the linked record field whose linked records are counted.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "recordLinkFieldId"
+                    ],
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "count",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "options",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "properties": {
+                      "fieldIdInLinkedTable": {
+                        "description": "The field in the linked table to look up.",
+                        "type": "string"
+                      },
+                      "recordLinkFieldId": {
+                        "description": "The linked record field in the current table whose linked records are looked up.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "recordLinkFieldId",
+                      "fieldIdInLinkedTable"
+                    ],
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "multipleLookupValues",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "options",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "properties": {
+                      "fieldIdInLinkedTable": {
+                        "description": "The field, in the table that `recordLinkFieldId` points to, whose values are aggregated.",
+                        "type": "string"
+                      },
+                      "formula": {
+                        "description": "The aggregation formula, using the `values` variable to reference the\narray of values pulled from the linked table (e.g. `SUM(values)`, `AVERAGE(values)`, `ARRAYJOIN(values, ', ')`).",
+                        "type": "string"
+                      },
+                      "recordLinkFieldId": {
+                        "description": "The linked record field in the current table that selects the linked records to aggregate over.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "recordLinkFieldId",
+                      "fieldIdInLinkedTable",
+                      "formula"
+                    ],
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "rollup",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "options",
+                  "type"
+                ],
+                "type": "object"
+              }
+            ],
+            "description": "This identical to Field type and options, with\nan additional `name` and `description` property on all types",
+            "x-airtable-name": "Field model with name",
+            "x-airtable-redirect-to-relative-path": "field-model"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success Response",
+                "summary": "Success response",
+                "value": {
+                  "description": "Whether I have visited this apartment yet.",
+                  "id": "fldumZe00w09RYTW6",
+                  "name": "Visited",
+                  "options": {
+                    "color": "redBright",
+                    "icon": "star"
+                  },
+                  "type": "checkbox"
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "description": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "options": {
+                  "x-airtable-name": "Field options",
+                  "x-airtable-redirect-to-relative-path": "field-model"
+                },
+                "type": {
+                  "$ref": "#/components/schemas/Field-Type"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "schema.bases:write"
+        ]
+      }
+    ],
+    "summary": "Create field",
+    "tags": [
+      "column"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken"
+    ]
+  }
+}

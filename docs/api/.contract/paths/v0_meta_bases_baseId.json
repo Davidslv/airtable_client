@@ -1,0 +1,527 @@
+{
+  "delete": {
+    "description": "Deletes the specified base. Deleted bases can be restored by workspace owners from the Trash UI, up to the workspace's billing plan retention period.",
+    "operationId": "delete-base",
+    "parameters": [],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success description",
+                "summary": "Success response",
+                "value": {
+                  "deleted": true,
+                  "id": "appLkNDICXNqxSDhG"
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "deleted": {
+                  "const": true,
+                  "type": "boolean"
+                },
+                "id": {
+                  "description": "Base ID, a unique identifier for a base.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "deleted",
+                "id"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Not admin": {
+                "description": "Only an admin can perform this action.",
+                "summary": "Not admin",
+                "value": {
+                  "error": {
+                    "message": "You are not permitted to perform this operation",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "403 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases:manage"
+        ]
+      }
+    ],
+    "summary": "Delete base",
+    "tags": [
+      "workspace"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "oauthAccessToken"
+    ]
+  },
+  "get": {
+    "description": "Returns basic information on the base. Does not include deleted collaborators and only include [outstanding](/api/org-management-glossary#outstanding-invite) invites.",
+    "operationId": "get-base-collaborators",
+    "parameters": [
+      {
+        "examples": {
+          "Success response": {
+            "description": "Success Response",
+            "summary": "Success response",
+            "value": [
+              "collaborators"
+            ]
+          }
+        },
+        "in": "query",
+        "name": "include",
+        "schema": {
+          "description": "If specified, collaborators, interfaces, inviteLinks key, and/or packages will be included in the response object. Otherwise, they will be left out.",
+          "items": {
+            "enum": [
+              "collaborators",
+              "inviteLinks",
+              "interfaces",
+              "packages"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success Response",
+                "summary": "Success response",
+                "value": {
+                  "collaborators": {
+                    "baseCollaborators": [
+                      {
+                        "createdTime": "2019-01-03T12:33:12.421Z",
+                        "email": "foo@bam.com",
+                        "grantedByUserId": "usrL2PNC5o3H4lBEi",
+                        "permissionLevel": "create",
+                        "userId": "usrsOEchC9xuwRgKk"
+                      }
+                    ],
+                    "workspaceCollaborators": [
+                      {
+                        "createdTime": "2019-01-03T12:33:12.421Z",
+                        "email": "foo@bar.com",
+                        "grantedByUserId": "usrL2PNC5o3H4lBEi",
+                        "permissionLevel": "owner",
+                        "userId": "usrL2PNC5o3H4lBEi"
+                      }
+                    ]
+                  },
+                  "createdTime": "2019-01-03T12:33:12.421Z",
+                  "groupCollaborators": {
+                    "baseCollaborators": [
+                      {
+                        "createdTime": "2019-01-03T12:33:12.421Z",
+                        "grantedByUserId": "usrL2PNC5o3H4lBEi",
+                        "groupId": "ugpR8ZT9KtIgp8Bh3",
+                        "name": "group 2",
+                        "permissionLevel": "create"
+                      }
+                    ],
+                    "workspaceCollaborators": [
+                      {
+                        "createdTime": "2019-01-03T12:33:12.421Z",
+                        "grantedByUserId": "usrL2PNC5o3H4lBEi",
+                        "groupId": "ugp1mKGb3KXUyQfOZ",
+                        "name": "group 1",
+                        "permissionLevel": "edit"
+                      }
+                    ]
+                  },
+                  "id": "appLkNDICXNqxSDhG",
+                  "individualCollaborators": {
+                    "baseCollaborators": [
+                      {
+                        "createdTime": "2019-01-03T12:33:12.421Z",
+                        "email": "foo@bam.com",
+                        "grantedByUserId": "usrL2PNC5o3H4lBEi",
+                        "permissionLevel": "create",
+                        "userId": "usrsOEchC9xuwRgKk"
+                      }
+                    ],
+                    "workspaceCollaborators": [
+                      {
+                        "createdTime": "2019-01-03T12:33:12.421Z",
+                        "email": "foo@bar.com",
+                        "grantedByUserId": "usrL2PNC5o3H4lBEi",
+                        "permissionLevel": "owner",
+                        "userId": "usrL2PNC5o3H4lBEi"
+                      }
+                    ]
+                  },
+                  "interfaces": {
+                    "pbdyGA3PsOziEHPDE": {
+                      "createdTime": "2019-01-03T12:33:12.421Z",
+                      "firstPublishTime": "2019-01-03T12:36:12.421Z",
+                      "groupCollaborators": [
+                        {
+                          "createdTime": "2019-01-03T12:33:12.421Z",
+                          "grantedByUserId": "usrL2PNC5o3H4lBEi",
+                          "groupId": "ugpR8ZT9KtIgp8Bh3",
+                          "name": "group 2",
+                          "permissionLevel": "create"
+                        }
+                      ],
+                      "id": "pbdyGA3PsOziEHPDE",
+                      "individualCollaborators": [
+                        {
+                          "createdTime": "2019-01-04T12:33:12.421Z",
+                          "email": "bam@bam.com",
+                          "grantedByUserId": "usrL2PNC5o3H4lBEi",
+                          "permissionLevel": "edit",
+                          "userId": "usrGcrteE5fUMqq0R"
+                        }
+                      ],
+                      "inviteLinks": [
+                        {
+                          "createdTime": "2019-01-03T12:33:12.421Z",
+                          "id": "invJiqaXmPqq6Ec87",
+                          "invitedEmail": null,
+                          "permissionLevel": "read",
+                          "referredByUserId": "usrL2PNC5o3H4lBEi",
+                          "restrictedToEmailDomains": [],
+                          "type": "multiUse"
+                        }
+                      ],
+                      "name": "My first interface"
+                    }
+                  },
+                  "inviteLinks": {
+                    "baseInviteLinks": [
+                      {
+                        "createdTime": "2019-01-03T12:33:12.421Z",
+                        "id": "invJiqaXmPqq6Ec87",
+                        "invitedEmail": null,
+                        "permissionLevel": "read",
+                        "referredByUserId": "usrsOEchC9xuwRgKk",
+                        "restrictedToEmailDomains": [
+                          "bam.com"
+                        ],
+                        "type": "multiUse"
+                      }
+                    ],
+                    "workspaceInviteLinks": [
+                      {
+                        "createdTime": "2019-01-03T12:33:12.421Z",
+                        "id": "invJiqaXmPqq6Ec87",
+                        "invitedEmail": "bam@bam.com",
+                        "permissionLevel": "edit",
+                        "referredByUserId": "usrL2PNC5o3H4lBEi",
+                        "restrictedToEmailDomains": [],
+                        "type": "singleUse"
+                      }
+                    ]
+                  },
+                  "name": "my first base",
+                  "permissionLevel": "none",
+                  "workspaceId": "wspmhESAta6clCCwF"
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "collaborators": {
+                  "deprecated": true,
+                  "description": "Please use **individualCollaborators** and **groupCollaborators** instead.",
+                  "properties": {
+                    "baseCollaborators": {
+                      "items": {
+                        "$ref": "#/components/schemas/Individual-Collaborator"
+                      },
+                      "type": "array"
+                    },
+                    "workspaceCollaborators": {
+                      "items": {
+                        "$ref": "#/components/schemas/Individual-Collaborator"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "workspaceCollaborators",
+                    "baseCollaborators"
+                  ],
+                  "type": "object"
+                },
+                "createdTime": {
+                  "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                  "type": "string"
+                },
+                "groupCollaborators": {
+                  "description": "Groups whose members are collaborating on this base.",
+                  "properties": {
+                    "baseCollaborators": {
+                      "items": {
+                        "$ref": "#/components/schemas/Group-Collaborator"
+                      },
+                      "type": "array"
+                    },
+                    "workspaceCollaborators": {
+                      "items": {
+                        "$ref": "#/components/schemas/Group-Collaborator"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "workspaceCollaborators",
+                    "baseCollaborators"
+                  ],
+                  "type": "object"
+                },
+                "id": {
+                  "description": "Base ID, a unique identifier for a base.",
+                  "type": "string"
+                },
+                "individualCollaborators": {
+                  "description": "Individual users that are explicitly added as collaborators on the base.\nDoes not include users that only have access via membership in a group that has been added as a collaborator.",
+                  "properties": {
+                    "baseCollaborators": {
+                      "items": {
+                        "$ref": "#/components/schemas/Individual-Collaborator"
+                      },
+                      "type": "array"
+                    },
+                    "workspaceCollaborators": {
+                      "items": {
+                        "$ref": "#/components/schemas/Individual-Collaborator"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "workspaceCollaborators",
+                    "baseCollaborators"
+                  ],
+                  "type": "object"
+                },
+                "interfaces": {
+                  "additionalProperties": {
+                    "properties": {
+                      "createdTime": {
+                        "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                        "type": "string"
+                      },
+                      "firstPublishTime": {
+                        "anyOf": [
+                          {
+                            "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "groupCollaborators": {
+                        "items": {
+                          "$ref": "#/components/schemas/Group-Collaborator"
+                        },
+                        "type": "array"
+                      },
+                      "id": {
+                        "description": "Interface ID (also known as `pageBundleId`)",
+                        "type": "string"
+                      },
+                      "individualCollaborators": {
+                        "items": {
+                          "$ref": "#/components/schemas/Individual-Collaborator"
+                        },
+                        "type": "array"
+                      },
+                      "inviteLinks": {
+                        "items": {
+                          "$ref": "#/components/schemas/Invite-link"
+                        },
+                        "type": "array"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "createdTime",
+                      "firstPublishTime"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "object"
+                },
+                "inviteLinks": {
+                  "properties": {
+                    "baseInviteLinks": {
+                      "items": {
+                        "$ref": "#/components/schemas/Invite-link"
+                      },
+                      "type": "array"
+                    },
+                    "workspaceInviteLinks": {
+                      "items": {
+                        "$ref": "#/components/schemas/Invite-link"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "baseInviteLinks"
+                  ],
+                  "type": "object"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "packageInstallations": {
+                  "description": "Package installations present in this base. Include this field with `include=packages`.",
+                  "items": {
+                    "properties": {
+                      "id": {
+                        "description": "Unique identifier for the package installation.",
+                        "type": "string"
+                      },
+                      "installationType": {
+                        "description": "The type of installation. See [App Library and Components](https://support.airtable.com/docs/using-app-library-and-components-in-airtable) docs.",
+                        "enum": [
+                          "application",
+                          "component"
+                        ],
+                        "type": "string"
+                      },
+                      "packageId": {
+                        "description": "The package ID associated with this installation.",
+                        "type": "string"
+                      },
+                      "packageReleaseId": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "The release ID tied to this installation. Null if the installation does not have a linked release."
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "packageId",
+                      "packageReleaseId",
+                      "installationType"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "permissionLevel": {
+                  "description": "Collaborator permission level of the endpoint authenticator in the base.\n\"none\" for enterprise admin who is not a collaborator in the base but has permission to this endpoint.",
+                  "enum": [
+                    "none",
+                    "read",
+                    "comment",
+                    "edit",
+                    "create",
+                    "owner"
+                  ],
+                  "type": "string"
+                },
+                "sensitivityLabel": {
+                  "description": "The sensitivity label assigned to this base, if any.",
+                  "properties": {
+                    "description": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "description"
+                  ],
+                  "type": "object"
+                },
+                "workspaceId": {
+                  "description": "ID of the workspace that contains this base.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "permissionLevel",
+                "createdTime",
+                "workspaceId"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "schema.bases:read",
+          "workspacesAndBases:read"
+        ]
+      }
+    ],
+    "summary": "Get base collaborators",
+    "tags": [
+      "base"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ],
+    "x-airtable-override-documentation-scopes-and-user-role": {
+      "userRoleMarkdown": "Base read-only"
+    }
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ]
+}

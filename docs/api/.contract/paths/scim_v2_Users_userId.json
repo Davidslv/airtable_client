@@ -1,0 +1,438 @@
+{
+  "delete": {
+    "description": "Delete a single SCIM user.\n\n    The endpoint cannot be used to delete the admin that owns the authentication token used to make the request.\n\n    The endpoint cannot be used to delete the sole owner of a workspace that has multiple collaborators.\n\nSee [SCIM specification](https://datatracker.ietf.org/doc/html/rfc7644#section-3.6) for more.",
+    "operationId": "delete-scim-user",
+    "parameters": [],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Unknown user ID": {
+                "description": "With an unknown User ID",
+                "summary": "Unknown user ID",
+                "value": {
+                  "detail": "user not found",
+                  "schemas": [
+                    "urn:ietf:params:scim:api:messages:2.0:Error"
+                  ],
+                  "status": 404
+                }
+              }
+            }
+          }
+        },
+        "description": "404 Response"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Against own id": {
+                "description": "Delete called against own ID",
+                "summary": "Against own id",
+                "value": {
+                  "detail": "Cannot perform deletion operation on own account",
+                  "schemas": [
+                    "urn:ietf:params:scim:api:messages:2.0:Error"
+                  ],
+                  "status": 422
+                }
+              },
+              "Against sole owner of workspace with multiple collaborators": {
+                "description": "Delete called against sole owner of workspace with multiple collaborators",
+                "summary": "Against sole owner of workspace with multiple collaborators",
+                "value": {
+                  "detail": "Cannot delete the sole owner of a workspace containing multiple collaborators",
+                  "schemas": [
+                    "urn:ietf:params:scim:api:messages:2.0:Error"
+                  ],
+                  "status": 422
+                }
+              }
+            }
+          }
+        },
+        "description": "422 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.scim.usersAndGroups:manage"
+        ]
+      }
+    ],
+    "summary": "Delete user",
+    "tags": [
+      "scim"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken",
+      "userApiKey"
+    ],
+    "x-airtable-is-non-api-domain": true,
+    "x-airtable-override-documentation-billing-plan": [
+      "business",
+      "enterprise",
+      "enterpriseScale"
+    ]
+  },
+  "get": {
+    "description": "Get a single user as a [SCIM User](https://datatracker.ietf.org/doc/html/rfc7643#section-4.1) object.",
+    "operationId": "get-scim-user",
+    "parameters": [],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success": {
+                "description": "Success response",
+                "summary": "Success",
+                "value": {
+                  "active": true,
+                  "id": "usrogvSbotRtzdtZW",
+                  "meta": {
+                    "created": "2021-06-02T07:37:19.000Z",
+                    "location": "/scim/v2/Users/usr00000000000000",
+                    "resourceType": "User"
+                  },
+                  "name": {
+                    "familyName": "Jane",
+                    "givenName": "Doe"
+                  },
+                  "schemas": [
+                    "urn:ietf:params:scim:schemas:core:2.0:User"
+                  ],
+                  "userName": "foo@bar.com"
+                }
+              }
+            },
+            "schema": {
+              "$ref": "#/components/schemas/SCIM-user-schema"
+            }
+          }
+        },
+        "description": "200 Response"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Unknown user Id": {
+                "description": "With an unknown user ID",
+                "summary": "Unknown user Id",
+                "value": {
+                  "detail": "not a valid userId",
+                  "schemas": [
+                    "urn:ietf:params:scim:api:messages:2.0:Error"
+                  ],
+                  "status": 404
+                }
+              }
+            }
+          }
+        },
+        "description": "404 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.scim.usersAndGroups:manage"
+        ]
+      }
+    ],
+    "summary": "Get user",
+    "tags": [
+      "scim"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken",
+      "userApiKey"
+    ],
+    "x-airtable-is-non-api-domain": true,
+    "x-airtable-override-documentation-billing-plan": [
+      "business",
+      "enterprise",
+      "enterpriseScale"
+    ]
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "userId",
+      "required": true,
+      "schema": {
+        "pattern": "[0-9a-zA-Z]{17}$",
+        "type": "string"
+      }
+    }
+  ],
+  "patch": {
+    "description": "Perform a list of SCIM patch operations in sequence on an existing user.\n\nSee [SCIM specification](https://datatracker.ietf.org/doc/html/rfc7644#section-3.5.2) for more.",
+    "operationId": "patch-scim-user",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Patch user example": {
+              "description": "Newly patched user",
+              "summary": "Patch user example",
+              "value": {
+                "Operations": [
+                  {
+                    "op": "replace",
+                    "path": "title",
+                    "value": "Manager"
+                  }
+                ],
+                "schemas": [
+                  "urn:ietf:params:scim:api:messages:2.0:PatchOp"
+                ]
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "Operations": {
+                "description": "A list of SCIM patch operations to perform.\n\nSee the [SCIM PATCH protocol](https://datatracker.ietf.org/doc/html/rfc7644#section-3.5.2) for details.",
+                "items": {
+                  "properties": {
+                    "op": {
+                      "enum": [
+                        "add",
+                        "replace",
+                        "remove"
+                      ],
+                      "type": "string"
+                    },
+                    "path": {
+                      "description": "Path for a [SCIM user](/api/scim-overview#scim-user-objects) field.",
+                      "type": "string"
+                    },
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {}
+                      ],
+                      "description": "Replacment value. Not used when performing the `'remove'` operation."
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "path"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "schemas": {
+                "description": "A list of schemas, including at least SCIM's PatchOp schema.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "schemas",
+              "Operations"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Patch user example": {
+                "description": "Newly patched user",
+                "summary": "Patch user example",
+                "value": {
+                  "active": true,
+                  "displayName": "Jane Doe",
+                  "emails": [
+                    {
+                      "primary": true,
+                      "type": "work",
+                      "value": "jane.doe@example.com"
+                    }
+                  ],
+                  "externalId": "00u19pelnizu7vExD0h8",
+                  "groups": [],
+                  "id": "usrogvSbotRtzdtZW",
+                  "locale": "en-US",
+                  "meta": {
+                    "created": "2022-06-29T18:16:07.990Z",
+                    "lastModified": "2022-07-06T17:36:19.513Z",
+                    "location": "/scim/v2/Users/usr00000000000000",
+                    "resourceType": "User"
+                  },
+                  "name": {
+                    "familyName": "Doe",
+                    "givenName": "Jane"
+                  },
+                  "schemas": [
+                    "urn:ietf:params:scim:schemas:core:2.0:User",
+                    "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User"
+                  ],
+                  "title": "Manager",
+                  "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
+                    "costCenter": "Example Cost Center",
+                    "department": "Example Department",
+                    "division": "Example Division"
+                  },
+                  "userName": "jane.doe@example.com"
+                }
+              }
+            },
+            "schema": {
+              "$ref": "#/components/schemas/SCIM-user-schema"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.scim.usersAndGroups:manage"
+        ]
+      }
+    ],
+    "summary": "Patch user",
+    "tags": [
+      "scim"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken",
+      "userApiKey"
+    ],
+    "x-airtable-is-non-api-domain": true,
+    "x-airtable-override-documentation-billing-plan": [
+      "business",
+      "enterprise",
+      "enterpriseScale"
+    ]
+  },
+  "put": {
+    "description": "Replace a user's attributes with all new values.\n\nThe body parameters are the same as those for [creating a user](/api/create-scim-user), except that you can set `active` to true or false.",
+    "operationId": "put-scim-user",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success response": {
+              "description": "Newly put user",
+              "summary": "Success response",
+              "value": {
+                "active": true,
+                "name": {
+                  "familyName": "Jane",
+                  "givenName": "Doe"
+                },
+                "schemas": [
+                  "urn:ietf:params:scim:schemas:core:2.0:User",
+                  "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User"
+                ],
+                "title": "Manager",
+                "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": {
+                  "costCenter": "Example cost center",
+                  "department": "Example department",
+                  "division": "Example division",
+                  "manager": {
+                    "displayName": "John Doe",
+                    "value": "foo@bam.com"
+                  },
+                  "organization": "Example organization"
+                },
+                "userName": "foo@bar.com"
+              }
+            }
+          },
+          "schema": {
+            "$ref": "#/components/schemas/SCIM-user-schema"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Newly put user",
+                "summary": "Success response",
+                "value": {
+                  "active": true,
+                  "id": "usrogvSbotRtzdtZW",
+                  "meta": {
+                    "created": "2021-06-02T07:37:19.000Z",
+                    "location": "/scim/v2/Users/usr00000000000000",
+                    "resourceType": "User"
+                  },
+                  "name": {
+                    "familyName": "Jane",
+                    "givenName": "Doe"
+                  },
+                  "schemas": [
+                    "urn:ietf:params:scim:schemas:core:2.0:User"
+                  ],
+                  "userName": "foo@bar.com"
+                }
+              }
+            },
+            "schema": {
+              "$ref": "#/components/schemas/SCIM-user-schema"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.scim.usersAndGroups:manage"
+        ]
+      }
+    ],
+    "summary": "Put user",
+    "tags": [
+      "scim"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken",
+      "userApiKey"
+    ],
+    "x-airtable-is-non-api-domain": true,
+    "x-airtable-override-documentation-billing-plan": [
+      "business",
+      "enterprise",
+      "enterpriseScale"
+    ]
+  }
+}

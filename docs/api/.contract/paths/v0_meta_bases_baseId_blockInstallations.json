@@ -1,0 +1,100 @@
+{
+  "get": {
+    "description": "Lists basic information of base block installations.",
+    "operationId": "list-block-installations",
+    "parameters": [],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success Response",
+                "summary": "Success response",
+                "value": [
+                  {
+                    "blockId": "blkSmwFJEdER6oksM",
+                    "blockSlug": "chart",
+                    "createdByUserId": "usrL2PNC5o3H4lBEi",
+                    "createdTime": "2019-01-01T00:00:00.000Z",
+                    "id": "bliXyN0Q6zfajnDOG",
+                    "state": "enabled"
+                  }
+                ]
+              }
+            },
+            "schema": {
+              "items": {
+                "properties": {
+                  "blockId": {
+                    "type": "string"
+                  },
+                  "blockSlug": {
+                    "description": "Unique readable string identifier for a block. Only present for Airtable authored blocks.",
+                    "type": "string"
+                  },
+                  "createdByUserId": {
+                    "description": "A user ID",
+                    "type": "string"
+                  },
+                  "createdTime": {
+                    "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "state": {
+                    "enum": [
+                      "enabled",
+                      "disabled"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "state",
+                  "blockId",
+                  "createdByUserId",
+                  "createdTime"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases:read"
+        ]
+      }
+    ],
+    "summary": "List block installations",
+    "tags": [
+      "block"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ],
+    "x-airtable-override-documentation-billing-plan": []
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ]
+}

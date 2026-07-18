@@ -1,0 +1,90 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "webhookId",
+      "required": true,
+      "schema": {
+        "pattern": "ach[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "post": {
+    "description": "Extend the life of a webhook. The new expiration time will be 7 days after the refresh time.\n\nNote that this endpoint only applies to active webhooks with an expiration time.\n\n**Creator level permissions are required in order to refresh a webhook.**",
+    "operationId": "refresh-a-webhook",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "schema": {
+            "properties": {},
+            "required": [],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Refresh webhook",
+                "summary": "Success response",
+                "value": {
+                  "expirationTime": "2023-01-30T00:00:00.000Z"
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "expirationTime": {
+                  "anyOf": [
+                    {
+                      "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "The new time when the webhook will expire and be disabled in the ISO format."
+                }
+              },
+              "required": [
+                "expirationTime"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "webhook:manage"
+        ]
+      }
+    ],
+    "summary": "Refresh a webhook",
+    "tags": [
+      "webhooks"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken"
+    ]
+  }
+}

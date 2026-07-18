@@ -1,0 +1,160 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "tableId",
+      "required": true,
+      "schema": {
+        "pattern": "tbl[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "columnId",
+      "required": true,
+      "schema": {
+        "pattern": "fld[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "patch": {
+    "description": "Updates the name, description, and/or options of a field. At least one must be specified.",
+    "operationId": "update-field",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Formula field update": {
+              "description": "Update a formula field expression via options.formula.",
+              "summary": "Formula field update",
+              "value": {
+                "options": {
+                  "formula": "{Quantity} * {Price}"
+                }
+              }
+            },
+            "Success Response": {
+              "description": "Success Response",
+              "summary": "Success Response",
+              "value": {
+                "description": "I was changed!",
+                "name": "Apartments (revised)"
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "description": {
+                "description": "The new description for the field (optional). If present, must be a string no longer than 20,000 characters.",
+                "type": "string"
+              },
+              "name": {
+                "description": "The new name for the field (optional).",
+                "type": "string"
+              },
+              "options": {
+                "description": "Type-specific field options to update.",
+                "properties": {
+                  "formula": {
+                    "description": "The new formula expression (formula fields only). Field references\ncan use field IDs (e.g., {fldXXXXXXXXXXXXXX}) or field names (e.g., {My Field}).",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Formula field update": {
+                "description": "Update a formula field expression via options.formula.",
+                "summary": "Formula field update",
+                "value": {
+                  "id": "fldoi0c3GaRQJ3xnI",
+                  "name": "Total",
+                  "options": {
+                    "formula": "{fldXXXXXXXXXXXXXX} * {fldYYYYYYYYYYYYYY}",
+                    "isValid": true,
+                    "referencedFieldIds": [],
+                    "result": null
+                  },
+                  "type": "formula"
+                }
+              },
+              "Success Response": {
+                "description": "Success Response",
+                "summary": "Success Response",
+                "value": {
+                  "description": "I was changed!",
+                  "id": "fldoi0c3GaRQJ3xnI",
+                  "name": "Name (revised)",
+                  "type": "singleLineText"
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "description": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "options": {
+                  "x-airtable-name": "Field options",
+                  "x-airtable-redirect-to-relative-path": "field-model"
+                },
+                "type": {
+                  "$ref": "#/components/schemas/Field-Type"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "schema.bases:write"
+        ]
+      }
+    ],
+    "summary": "Update field",
+    "tags": [
+      "column"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken"
+    ]
+  }
+}

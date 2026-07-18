@@ -1,0 +1,160 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "enterpriseAccountId",
+      "required": true,
+      "schema": {
+        "pattern": "ent[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "post": {
+    "description": "Grant admin access to users. To use this endpoint, provide either the user's `id` or `email` in the request body. If both are supplied, the `email` will be ignored.\n\nIn the example request provided, the first two users are successfully processed while all of the remaining users are not processed and are returned in the `errors` array with the reason why they were not able to be processed.",
+    "operationId": "grant-admin-access",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success response": {
+              "description": "Success response",
+              "summary": "Success response",
+              "value": {
+                "users": [
+                  {
+                    "id": "usrL2PNC5o3H4lBEi"
+                  },
+                  {
+                    "email": "foo@bar.com"
+                  },
+                  {
+                    "email": "bam@bam.com"
+                  },
+                  {
+                    "id": "usrsOEchC9xuwRgKk"
+                  },
+                  {
+                    "email": "foo@bam.com"
+                  },
+                  {
+                    "id": "usrGcrteE5fUMqq0R"
+                  }
+                ]
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "users": {
+                "items": {
+                  "properties": {
+                    "email": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "description": "A user ID",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "users"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success response",
+                "summary": "Success response",
+                "value": {
+                  "errors": [
+                    {
+                      "email": "bam@bam.com",
+                      "message": "User not found",
+                      "type": "NOT_FOUND"
+                    },
+                    {
+                      "id": "usrsOEchC9xuwRgKk",
+                      "message": "User not found",
+                      "type": "USER_ID_NOT_FOUND"
+                    },
+                    {
+                      "email": "foo@bam.com",
+                      "message": "User is already an admin",
+                      "type": "USER_ALREADY_ADMIN"
+                    },
+                    {
+                      "id": "usrGcrteE5fUMqq0R",
+                      "message": "User is not a member of this enterprise account or has an email not associated with this enterprise account",
+                      "type": "USER_NOT_MEMBER_OF_ENTERPRISE_ACCOUNT"
+                    }
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "errors": {
+                  "items": {
+                    "properties": {
+                      "email": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "description": "A user ID",
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "errors"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.user:write"
+        ]
+      }
+    ],
+    "summary": "Grant admin access",
+    "tags": [
+      "user"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "oauthAccessToken"
+    ]
+  }
+}

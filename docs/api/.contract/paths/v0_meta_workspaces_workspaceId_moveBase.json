@@ -1,0 +1,103 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "workspaceId",
+      "required": true,
+      "schema": {
+        "pattern": "wsp[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "post": {
+    "description": "Move a base between two workspaces owned by the enterprise.",
+    "operationId": "move-base",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Example request": {
+              "description": "Example Request",
+              "summary": "Example request",
+              "value": {
+                "baseId": "appLkNDICXNqxSDhG",
+                "targetIndex": 0,
+                "targetWorkspaceId": "wspmhESAta6clCCwF"
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "baseId": {
+                "description": "ID of the base to be moved",
+                "type": "string"
+              },
+              "targetIndex": {
+                "description": "The desired index for the base in the target workspace's base order (optional).\nIf provided, targetIndex must be a number between 0 (beginning of the list) and the number of bases\nin the target workspace (end of the list). If targetIndex is not provided,\nthe base will be moved to the end of the list of bases in the target workspace.",
+                "type": "number"
+              },
+              "targetWorkspaceId": {
+                "description": "ID of the target workspace of the move. I.e. the workspace that the base will\nbelong to once the move is complete. The target workspace must be in the same enterprise account as the source workspace.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "baseId",
+              "targetWorkspaceId"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {},
+            "schema": {
+              "type": "null"
+            }
+          }
+        },
+        "description": "200 Response"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Not admin": {
+                "description": "Only an admin can perform this action.",
+                "summary": "Not admin",
+                "value": {
+                  "error": {
+                    "message": "You are not permitted to perform this operation",
+                    "type": "INVALID_PERMISSIONS"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "403 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases:manage"
+        ]
+      }
+    ],
+    "summary": "Move base",
+    "tags": [
+      "workspace"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ]
+  }
+}

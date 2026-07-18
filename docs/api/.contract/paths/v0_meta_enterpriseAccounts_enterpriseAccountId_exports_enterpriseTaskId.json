@@ -1,0 +1,195 @@
+{
+  "get": {
+    "description": "Get the status and result of an eDiscovery export.",
+    "operationId": "get-ediscovery-export",
+    "parameters": [],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success Response": {
+                "description": "Success Response",
+                "summary": "Success Response",
+                "value": {
+                  "createdTime": "2021-01-01T00:00:00.000Z",
+                  "data": {
+                    "csvZipDownloadUrl": "https://example.com/ediscovery_export.zip",
+                    "expirationTime": "2021-01-30T00:00:00.000Z",
+                    "jsonDownloadUrl": "https://example.com/ediscovery_export.json"
+                  },
+                  "id": "etkJkReGfIaW8DZq5",
+                  "request": {
+                    "baseId": "appLkNDICXNqxSDhG",
+                    "includeCsvFormat": true,
+                    "shouldSendEmailOnCompletion": true
+                  },
+                  "state": "done",
+                  "user": {
+                    "email": "foo@bar.com",
+                    "id": "usrL2PNC5o3H4lBEi",
+                    "name": "Barry Allen"
+                  }
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "createdTime": {
+                  "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                  "type": "string"
+                },
+                "data": {
+                  "description": "Available once the export completes.",
+                  "properties": {
+                    "csvZipDownloadUrl": {
+                      "description": "URL to download CSV export (as a zipped file), if `includeCsvFormat` was\nset for this export.",
+                      "type": "string"
+                    },
+                    "expirationTime": {
+                      "description": "The date and time at which the download URLs expire.",
+                      "type": "string"
+                    },
+                    "jsonDownloadUrl": {
+                      "description": "URL to download JSON export.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "jsonDownloadUrl",
+                    "expirationTime"
+                  ],
+                  "type": "object"
+                },
+                "error": {
+                  "description": "If state is `error`, this will contain an error message.",
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "request": {
+                  "properties": {
+                    "baseId": {
+                      "description": "Base ID of the export.",
+                      "type": "string"
+                    },
+                    "includeCsvFormat": {
+                      "description": "Whether the export includes a CSV export (as a zipped file).",
+                      "type": "boolean"
+                    },
+                    "shouldSendEmailOnCompletion": {
+                      "description": "Whether an email notification should be sent when the export is complete.",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "baseId",
+                    "includeCsvFormat",
+                    "shouldSendEmailOnCompletion"
+                  ],
+                  "type": "object"
+                },
+                "state": {
+                  "enum": [
+                    "pending",
+                    "processing",
+                    "error",
+                    "done"
+                  ],
+                  "type": "string"
+                },
+                "user": {
+                  "description": "The user that created the eDiscovery export.",
+                  "properties": {
+                    "email": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "description": "A user ID",
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "email",
+                    "name"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "id",
+                "createdTime",
+                "user",
+                "request",
+                "state"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Error Response": {
+                "description": "Invalid task ID",
+                "summary": "Error Response",
+                "value": {
+                  "error": {
+                    "type": "NOT_FOUND"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "404 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.exports:manage"
+        ]
+      }
+    ],
+    "summary": "Get eDiscovery export",
+    "tags": [
+      "changeEvents"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "oauthAccessToken"
+    ],
+    "x-airtable-override-documentation-billing-plan": [
+      "enterpriseScale"
+    ]
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "enterpriseAccountId",
+      "required": true,
+      "schema": {
+        "pattern": "ent[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "enterpriseTaskId",
+      "required": true,
+      "schema": {
+        "pattern": "etk[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ]
+}

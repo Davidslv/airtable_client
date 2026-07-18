@@ -1,0 +1,87 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "enterpriseAccountId",
+      "required": true,
+      "schema": {
+        "pattern": "ent[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "post": {
+    "description": "Creates a descendant enterprise account of the enterprise account.\nDescendant enterprise accounts can only be created for root enterprise accounts with the Enterprise Hub feature enabled.\n\nNote that descendant enterprise accounts are also called organizational units (org units).\n\nFor more information on org units in organizations with Enterprise Hub, please see [our support article](https://support.airtable.com/docs/enterprise-hub-in-airtable#understanding-and-using-organizational-units).",
+    "operationId": "create-descendant-enterprise",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success Response": {
+              "description": "Success Response",
+              "summary": "Success Response",
+              "value": {
+                "name": "Example name"
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success Response": {
+                "description": "Success Response",
+                "summary": "Success Response",
+                "value": {
+                  "id": "entUBq2RGdihxl3vU"
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.account:write"
+        ]
+      }
+    ],
+    "summary": "Create descendant enterprise",
+    "tags": [
+      "enterprise"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "oauthAccessToken"
+    ]
+  }
+}

@@ -1,0 +1,613 @@
+{
+  "get": {
+    "description": "Retrieve audit log events for an enterprise. By default, this will walk all the data we're currently storing and continue walking data into the future.",
+    "operationId": "audit-log-events",
+    "parameters": [
+      {
+        "in": "query",
+        "name": "startTime",
+        "schema": {
+          "description": "Earliest audit log event to retrieve (inclusive), in ISO 8601 date time format. Optional. Defaults to the beginning of the retention period, 180 days ago.",
+          "type": "string"
+        }
+      },
+      {
+        "in": "query",
+        "name": "endTime",
+        "schema": {
+          "description": "Latest audit log event to retrieve (exclusive), in ISO 8601 date time format. Optional. Defaults to now.",
+          "type": "string"
+        }
+      },
+      {
+        "in": "query",
+        "name": "originatingUserId",
+        "schema": {
+          "anyOf": [
+            {
+              "description": "A user ID",
+              "type": "string"
+            },
+            {
+              "items": {
+                "description": "A user ID",
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "description": "Retrieve audit log events originating from the provided user ID or IDs (maximum 100). Optional."
+        }
+      },
+      {
+        "in": "query",
+        "name": "eventType",
+        "schema": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/Audit-log-event-types"
+            },
+            {
+              "items": {
+                "$ref": "#/components/schemas/Audit-log-event-types"
+              },
+              "type": "array"
+            }
+          ],
+          "description": "Retrieve audit log events falling under the provided event type or event types (maximum 100). Optional."
+        }
+      },
+      {
+        "in": "query",
+        "name": "modelId",
+        "schema": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "description": "Retrieve audit log events taking action on, or involving, the provided model ID or IDs (maximum 100). Optional."
+        }
+      },
+      {
+        "in": "query",
+        "name": "pageSize",
+        "schema": {
+          "description": "The number of events per page. Maximum value of 1000; defaults to 10.",
+          "type": "number"
+        }
+      },
+      {
+        "in": "query",
+        "name": "sortOrder",
+        "schema": {
+          "description": "Sort the events by timestamp in ascending or descending order. Defaults to descending.",
+          "enum": [
+            "descending",
+            "ascending"
+          ],
+          "type": "string"
+        }
+      },
+      {
+        "in": "query",
+        "name": "previous",
+        "schema": {
+          "description": "If there are older items to retrieve, a **previous** is returned.\nPass the **previous** from a prior call to retrieve the next-oldest page of items.\nYou may pass the special value `null` to indicate \"use the default behavior\", which operates identically to omitting the **previous** parameter entirely.",
+          "type": "string"
+        }
+      },
+      {
+        "in": "query",
+        "name": "next",
+        "schema": {
+          "description": "If there are newer items to retrieve, a **next** is returned.\nPass the **next** from a prior call to retrieve the next-newest page of items.\nYou may pass the special value `null` to indicate \"use the default behavior\", which operates identically to omitting the **next** parameter entirely.",
+          "type": "string"
+        }
+      },
+      {
+        "in": "query",
+        "name": "category",
+        "schema": {
+          "anyOf": [
+            {
+              "enum": [
+                "base",
+                "baseCollaboration",
+                "groups",
+                "role",
+                "share",
+                "user",
+                "twoFactorAuthentication",
+                "oauth",
+                "personalAccessToken",
+                "enterprise",
+                "enterpriseSettings",
+                "enterpriseLicenses",
+                "managedApps",
+                "components",
+                "publishedDataSets",
+                "dataTable",
+                "workspace",
+                "workspaceCollaboration",
+                "interface",
+                "standaloneForms",
+                "interfaceCollaboration",
+                "view",
+                "ai",
+                "solution",
+                "portal",
+                "workflow",
+                "customDomain"
+              ],
+              "type": "string"
+            },
+            {
+              "items": {
+                "enum": [
+                  "base",
+                  "baseCollaboration",
+                  "groups",
+                  "role",
+                  "share",
+                  "user",
+                  "twoFactorAuthentication",
+                  "oauth",
+                  "personalAccessToken",
+                  "enterprise",
+                  "enterpriseSettings",
+                  "enterpriseLicenses",
+                  "managedApps",
+                  "components",
+                  "publishedDataSets",
+                  "dataTable",
+                  "workspace",
+                  "workspaceCollaboration",
+                  "interface",
+                  "standaloneForms",
+                  "interfaceCollaboration",
+                  "view",
+                  "ai",
+                  "solution",
+                  "portal",
+                  "workflow",
+                  "customDomain"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ]
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success Response",
+                "summary": "Success response",
+                "value": {
+                  "events": [
+                    {
+                      "action": "createBase",
+                      "actor": {
+                        "type": "user",
+                        "user": {
+                          "email": "foo@bar.com",
+                          "id": "usrL2PNC5o3H4lBEi",
+                          "name": "Jane Doe"
+                        }
+                      },
+                      "context": {
+                        "actionId": "actxr1mLqZz1T35FA",
+                        "baseId": "appLkNDICXNqxSDhG",
+                        "enterpriseAccountId": "entUBq2RGdihxl3vU",
+                        "interfaceId": "pbdyGA3PsOziEHPDE",
+                        "workspaceId": "wspmhESAta6clCCwF"
+                      },
+                      "id": "01FYFFDE39BDDBC0HWK51R6GPF",
+                      "modelId": "appLkNDICXNqxSDhG",
+                      "modelType": "base",
+                      "origin": {
+                        "ipAddress": "1.2.3.4",
+                        "sessionId": "sesE3ulSADiRNhqAv",
+                        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/107.0.0.0 Safari/537.36"
+                      },
+                      "payload": {
+                        "name": "My newly created base!"
+                      },
+                      "payloadVersion": "1.0",
+                      "timestamp": "2022-02-01T21:25:05.663Z"
+                    }
+                  ],
+                  "pagination": {
+                    "next": "MDFHUk5OMlM4MFhTNkY0R0M2QVlZTVZNNDQ=",
+                    "previous": "MDFHUk5ITVhNMEE4UFozTlg1SlFaRlMyOFM="
+                  }
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "events": {
+                  "description": "Events are returned newest to oldest.",
+                  "items": {
+                    "properties": {
+                      "action": {
+                        "$ref": "#/components/schemas/Audit-log-event-types"
+                      },
+                      "actor": {
+                        "$ref": "#/components/schemas/Audit-log-actor"
+                      },
+                      "context": {
+                        "properties": {
+                          "actionId": {
+                            "type": "string"
+                          },
+                          "baseId": {
+                            "description": "Base ID, a unique identifier for a base.",
+                            "type": "string"
+                          },
+                          "descendantEnterpriseAccountId": {
+                            "type": "string"
+                          },
+                          "enterpriseAccountId": {
+                            "type": "string"
+                          },
+                          "interfaceId": {
+                            "type": "string"
+                          },
+                          "workspaceId": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "enterpriseAccountId",
+                          "actionId"
+                        ],
+                        "type": "object"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "modelId": {
+                        "type": "string"
+                      },
+                      "modelType": {
+                        "enum": [
+                          "base",
+                          "attachment",
+                          "extension_installation",
+                          "interface",
+                          "page",
+                          "page_element",
+                          "record",
+                          "share",
+                          "invite",
+                          "two_factor_strategy",
+                          "user",
+                          "group",
+                          "view",
+                          "workspace",
+                          "enterprise",
+                          "table",
+                          "oauth_access_token",
+                          "personal_access_token",
+                          "feature_kit_installation",
+                          "managed_app",
+                          "managed_app_release",
+                          "component",
+                          "component_release",
+                          "data_table",
+                          "data_table_import",
+                          "published_dataset",
+                          "role",
+                          "portal",
+                          "sync_integration_source",
+                          "automation",
+                          "sso_identity_provider"
+                        ],
+                        "type": "string"
+                      },
+                      "origin": {
+                        "properties": {
+                          "ipAddress": {
+                            "type": "string"
+                          },
+                          "oauthAccessTokenId": {
+                            "type": "string"
+                          },
+                          "personalAccessTokenId": {
+                            "type": "string"
+                          },
+                          "sessionId": {
+                            "type": "string"
+                          },
+                          "userAgent": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "ipAddress",
+                          "userAgent"
+                        ],
+                        "type": "object"
+                      },
+                      "payload": {
+                        "$ref": "#/components/schemas/Audit-log-event-payloads"
+                      },
+                      "payloadVersion": {
+                        "enum": [
+                          "1.0",
+                          "1.1",
+                          "1.2",
+                          "1.3",
+                          "1.4",
+                          "1.5",
+                          "1.6",
+                          "1.7",
+                          "1.8",
+                          "1.9",
+                          "1.10",
+                          "2.0",
+                          "2.1",
+                          "2.2",
+                          "2.3",
+                          "2.4",
+                          "2.5",
+                          "2.6",
+                          "2.7",
+                          "2.8",
+                          "2.9",
+                          "2.10",
+                          "3.0",
+                          "3.1",
+                          "3.2",
+                          "3.3",
+                          "3.4",
+                          "3.5",
+                          "3.6",
+                          "3.7",
+                          "3.8",
+                          "3.9",
+                          "3.10",
+                          "4.0",
+                          "4.1",
+                          "4.2",
+                          "4.3",
+                          "4.4",
+                          "4.5",
+                          "4.6",
+                          "4.7",
+                          "4.8",
+                          "4.9",
+                          "4.10",
+                          "5.0",
+                          "5.1",
+                          "5.2",
+                          "5.3",
+                          "5.4",
+                          "5.5",
+                          "5.6",
+                          "5.7",
+                          "5.8",
+                          "5.9",
+                          "5.10",
+                          "6.0",
+                          "6.1",
+                          "6.2",
+                          "6.3",
+                          "6.4",
+                          "6.5",
+                          "6.6",
+                          "6.7",
+                          "6.8",
+                          "6.9",
+                          "6.10"
+                        ],
+                        "type": "string"
+                      },
+                      "timestamp": {
+                        "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "timestamp",
+                      "action",
+                      "payloadVersion",
+                      "payload",
+                      "modelId",
+                      "modelType",
+                      "origin",
+                      "context",
+                      "actor"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "pagination": {
+                  "description": "Contains pagination tokens (if existing).",
+                  "properties": {
+                    "next": {
+                      "description": "Pagination token to retrieve the next-newest page of available items.\nIf an endTime was provided in the query, this value will be non-null if there exist any\nnewer items to retrieve. If an endTime was not provided in the query, this value will\nalways be present to provide a starting point from which to continue consuming future\naudit log events. To retrieve the next-newest page of available items, repeat the request\nthat generated _this_ page of items, but supply this value as the **next** query parameter.",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "previous": {
+                      "description": "Pagination token used to retrieve the next-oldest page of available items.\nThis value will be non-null in the response only if there exist any older items to retrieve.\nTo retrieve the next-oldest page of available items, repeat the request that generated _this_\npage of items, but supply this value as the **previous** query parameter.",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "previous",
+                    "next"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "events",
+                "pagination"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Invalid endTime (too far in the future)": {
+                "description": "Invalid **endTime**. See error message for exact reason.",
+                "summary": "Invalid endTime (too far in the future)",
+                "value": {
+                  "error": {
+                    "message": "Provided endTime is too far in the future",
+                    "type": "INVALID_TIME_RANGE"
+                  }
+                }
+              },
+              "Invalid endTime (too far in the past)": {
+                "description": "Invalid **endTime**. See error message for exact reason.",
+                "summary": "Invalid endTime (too far in the past)",
+                "value": {
+                  "error": {
+                    "message": "Provided endTime is before oldest queryable time",
+                    "type": "INVALID_TIME_RANGE"
+                  }
+                }
+              },
+              "Invalid filter": {
+                "description": "Invalid **filter**. See error message for exact reason.",
+                "summary": "Invalid filter",
+                "value": {
+                  "error": {
+                    "message": "Maximum filter count per parameter is 100",
+                    "type": "TOO_MANY_FILTERS"
+                  }
+                }
+              },
+              "Invalid pageSize": {
+                "description": "Invalid **pageSize**. See error message for exact reason.",
+                "summary": "Invalid pageSize",
+                "value": {
+                  "error": {
+                    "message": "Maximum pageSize is 1000",
+                    "type": "INVALID_PAGE_SIZE_ARGUMENT"
+                  }
+                }
+              },
+              "Invalid pagination token": {
+                "description": "Invalid **pagination**. See error message for exact reason.",
+                "summary": "Invalid pagination token",
+                "value": {
+                  "error": {
+                    "message": "Invalid pagination token",
+                    "type": "INVALID_PAGINATION_TOKEN"
+                  }
+                }
+              },
+              "Invalid pagination token (multiple tokens received)": {
+                "description": "Invalid **pagination**. See error message for exact reason.",
+                "summary": "Invalid pagination token (multiple tokens received)",
+                "value": {
+                  "error": {
+                    "message": "Multiple pagination tokens received",
+                    "type": "MULTIPLE_PAGINATION_TOKENS_RECEIVED"
+                  }
+                }
+              },
+              "Invalid pagination token (out of range)": {
+                "description": "Invalid **pagination**. See error message for exact reason.",
+                "summary": "Invalid pagination token (out of range)",
+                "value": {
+                  "error": {
+                    "message": "Pagination token is invalid for this query",
+                    "type": "INVALID_PAGINATION_TOKEN"
+                  }
+                }
+              },
+              "Invalid startTime (too far in the future)": {
+                "description": "Invalid **startTime**. See error message for exact reason.",
+                "summary": "Invalid startTime (too far in the future)",
+                "value": {
+                  "error": {
+                    "message": "Provided startTime is in the future",
+                    "type": "INVALID_TIME_RANGE"
+                  }
+                }
+              },
+              "Invalid startTime (too far in the past)": {
+                "description": "Invalid **startTime**. See error message for exact reason.",
+                "summary": "Invalid startTime (too far in the past)",
+                "value": {
+                  "error": {
+                    "message": "Provided startTime is too far in the past. Audit log events are stored for 180 days.",
+                    "type": "INVALID_TIME_RANGE"
+                  }
+                }
+              },
+              "Invalid time": {
+                "description": "Invalid **startTime** or **endTime**. See error message for exact reason.",
+                "summary": "Invalid time",
+                "value": {
+                  "error": {
+                    "message": "startTime cannot be same or after endTime",
+                    "type": "INVALID_TIME_RANGE"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "422 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.auditLogs:read"
+        ]
+      }
+    ],
+    "summary": "Audit log events",
+    "tags": [
+      "auditLogs"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ]
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "enterpriseAccountId",
+      "required": true,
+      "schema": {
+        "pattern": "ent[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ]
+}

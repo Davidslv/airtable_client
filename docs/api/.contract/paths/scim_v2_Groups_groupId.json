@@ -1,0 +1,520 @@
+{
+  "delete": {
+    "description": "Delete a single [SCIM Group](https://datatracker.ietf.org/doc/html/rfc7643#section-4.2).",
+    "operationId": "delete-scim-group",
+    "parameters": [],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Unknown group ID": {
+                "description": "With an unknown Group ID",
+                "summary": "Unknown group ID",
+                "value": {
+                  "detail": "invalid group ID",
+                  "schemas": [
+                    "urn:ietf:params:scim:api:messages:2.0:Error"
+                  ],
+                  "status": 400
+                }
+              }
+            }
+          }
+        },
+        "description": "400 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.scim.usersAndGroups:manage"
+        ]
+      }
+    ],
+    "summary": "Delete group",
+    "tags": [
+      "scim"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken",
+      "userApiKey"
+    ],
+    "x-airtable-is-non-api-domain": true
+  },
+  "get": {
+    "description": "Get a single group as a [SCIM Group](https://datatracker.ietf.org/doc/html/rfc7643#section-4.2) object.",
+    "operationId": "get-scim-group",
+    "parameters": [],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success response",
+                "summary": "Success response",
+                "value": {
+                  "displayName": "ExampleGroup",
+                  "id": "ugpQ7PJ2boxzMAKFU",
+                  "members": [
+                    {
+                      "value": "usrI7HMkO7sAefUHk"
+                    },
+                    {
+                      "value": "usrM4UuTPOjRlDOHT"
+                    }
+                  ],
+                  "schemas": [
+                    "urn:ietf:params:scim:schemas:core:2.0:Group"
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "description": "See [SCIM Groups](https://datatracker.ietf.org/doc/html/rfc7643#section-4.2)",
+              "properties": {
+                "displayName": {
+                  "description": "Becomes the displayName of the group in Airtable. It must not be in use already.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "id": {
+                  "description": "A user group ID",
+                  "type": "string"
+                },
+                "members": {
+                  "description": "List of members of the group.",
+                  "items": {
+                    "properties": {
+                      "value": {
+                        "description": "Represents the user ID of a group member",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "schemas": {
+                  "description": "A list of schemas, including at least SCIM's core group schema URI.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "schemas",
+                "id",
+                "displayName"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Unknown group ID": {
+                "description": "With an unknown Group ID",
+                "summary": "Unknown group ID",
+                "value": {
+                  "detail": "invalid group ID",
+                  "schemas": [
+                    "urn:ietf:params:scim:api:messages:2.0:Error"
+                  ],
+                  "status": 400
+                }
+              }
+            }
+          }
+        },
+        "description": "400 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.scim.usersAndGroups:manage"
+        ]
+      }
+    ],
+    "summary": "Get group",
+    "tags": [
+      "scim"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken",
+      "userApiKey"
+    ],
+    "x-airtable-is-non-api-domain": true
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "groupId",
+      "required": true,
+      "schema": {
+        "pattern": "[0-9a-zA-Z]{17}$",
+        "type": "string"
+      }
+    }
+  ],
+  "patch": {
+    "description": "SCIM patch an array of operations to a Group and applies them sequentially.\n\nSee [SCIM specification](https://datatracker.ietf.org/doc/html/rfc7644#section-3.5.2) for more.",
+    "operationId": "patch-scim-group",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Patch user group example": {
+              "description": "Newly put group",
+              "summary": "Patch user group example",
+              "value": {
+                "Operations": [
+                  {
+                    "op": "add",
+                    "path": "members",
+                    "value": {
+                      "value": "usrI7HMkO7sAefUHk"
+                    }
+                  },
+                  {
+                    "op": "remove",
+                    "path": "members[value eq\"usrI7HMkO7sAefUHk\"]"
+                  },
+                  {
+                    "op": "replace",
+                    "path": "members",
+                    "value": [
+                      {
+                        "value": "usrI7HMkO7sAefUHk"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "replace",
+                    "path": "displayName",
+                    "value": "Updated Example Group"
+                  }
+                ],
+                "schemas": [
+                  "urn:ietf:params:scim:api:messages:2.0:PatchOp"
+                ]
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "Operations": {
+                "description": "A list of SCIM patch operations to perform.\n\nSee the [SCIM PATCH protocol](https://datatracker.ietf.org/doc/html/rfc7644#section-3.5.2) for details.",
+                "items": {
+                  "properties": {
+                    "op": {
+                      "enum": [
+                        "add",
+                        "replace",
+                        "remove"
+                      ],
+                      "type": "string"
+                    },
+                    "path": {
+                      "description": "Path for a [SCIM group](https://airtable.com/api/enterprise#scimGroupFieldTypes) field.",
+                      "type": "string"
+                    },
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {}
+                      ],
+                      "description": "Replacment value. Not used when performing the `'remove'` operation."
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "path"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "schemas": {
+                "description": "A list of schemas, including at least SCIM's PatchOp schema URI.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "schemas",
+              "Operations"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Patch user group example": {
+                "description": "Newly put group",
+                "summary": "Patch user group example",
+                "value": {
+                  "displayName": "Updated Example Group",
+                  "id": "ugpQ7PJ2boxzMAKFU",
+                  "members": [
+                    {
+                      "value": "usrI7HMkO7sAefUHk"
+                    }
+                  ],
+                  "schemas": [
+                    "urn:ietf:params:scim:schemas:core:2.0:Group"
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "description": "See [SCIM Groups](https://datatracker.ietf.org/doc/html/rfc7643#section-4.2)",
+              "properties": {
+                "displayName": {
+                  "description": "Becomes the displayName of the group in Airtable. It must not be in use already.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "id": {
+                  "description": "A user group ID",
+                  "type": "string"
+                },
+                "members": {
+                  "description": "List of members of the group.",
+                  "items": {
+                    "properties": {
+                      "value": {
+                        "description": "Represents the user ID of a group member",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "schemas": {
+                  "description": "A list of schemas, including at least SCIM's core group schema URI.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "schemas",
+                "id",
+                "displayName"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.scim.usersAndGroups:manage"
+        ]
+      }
+    ],
+    "summary": "Patch group",
+    "tags": [
+      "scim"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken",
+      "userApiKey"
+    ],
+    "x-airtable-is-non-api-domain": true
+  },
+  "put": {
+    "description": "Replace a Groups's attributes with all new values.",
+    "operationId": "put-scim-group",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Put user group example": {
+              "description": "Newly put group",
+              "summary": "Put user group example",
+              "value": {
+                "displayName": "Updated Example Group",
+                "members": [
+                  {
+                    "value": "usrI7HMkO7sAefUHk"
+                  }
+                ],
+                "schemas": [
+                  "urn:ietf:params:scim:schemas:core:2.0:Group"
+                ]
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "displayName": {
+                "description": "Becomes the displayName of the group in Airtable. It must not be in use already.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "members": {
+                "description": "List of members of the group.",
+                "items": {
+                  "properties": {
+                    "value": {
+                      "description": "Represents the user ID of a group member",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "schemas": {
+                "description": "A list of schemas, including at least SCIM's core group schema URI.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "schemas"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Put user group example": {
+                "description": "Newly put group",
+                "summary": "Put user group example",
+                "value": {
+                  "displayName": "Updated Example Group",
+                  "id": "ugpQ7PJ2boxzMAKFU",
+                  "schemas": [
+                    "urn:ietf:params:scim:schemas:core:2.0:Group"
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "description": "See [SCIM Groups](https://datatracker.ietf.org/doc/html/rfc7643#section-4.2)",
+              "properties": {
+                "displayName": {
+                  "description": "Becomes the displayName of the group in Airtable. It must not be in use already.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "id": {
+                  "description": "A user group ID",
+                  "type": "string"
+                },
+                "members": {
+                  "description": "List of members of the group.",
+                  "items": {
+                    "properties": {
+                      "value": {
+                        "description": "Represents the user ID of a group member",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "schemas": {
+                  "description": "A list of schemas, including at least SCIM's core group schema URI.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "schemas",
+                "id",
+                "displayName"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.scim.usersAndGroups:manage"
+        ]
+      }
+    ],
+    "summary": "Put group",
+    "tags": [
+      "scim"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken",
+      "userApiKey"
+    ],
+    "x-airtable-is-non-api-domain": true
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "get": {
+    "description": "Lists all webhooks that are registered for a base, along with their statuses.\n\n**Read level permissions are required in order to list webhooks.**",
+    "operationId": "list-webhooks",
+    "parameters": [],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Example response": {
+                "description": "Success response",
+                "summary": "Example response",
+                "value": {
+                  "webhooks": [
+                    {
+                      "areNotificationsEnabled": false,
+                      "cursorForNextPayload": 1,
+                      "expirationTime": "2023-01-20T00:00:00.000Z",
+                      "id": "ach00000000000000",
+                      "isHookEnabled": true,
+                      "lastNotificationResult": null,
+                      "lastSuccessfulNotificationTime": null,
+                      "notificationUrl": null,
+                      "specification": {
+                        "options": {
+                          "filters": {
+                            "dataTypes": [
+                              "tableData"
+                            ],
+                            "recordChangeScope": "tbltp8DGLhqbUmjK1"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "Various last notifications": {
+                "description": "Example response with various last notification responses",
+                "summary": "Various last notifications",
+                "value": {
+                  "webhooks": [
+                    {
+                      "areNotificationsEnabled": true,
+                      "cursorForNextPayload": 1,
+                      "expirationTime": "2023-01-20T00:00:00.000Z",
+                      "id": "ach00000000000000",
+                      "isHookEnabled": true,
+                      "lastNotificationResult": {
+                        "completionTimestamp": "2022-02-01T21:25:05.663Z",
+                        "durationMs": 2.603,
+                        "retryNumber": 0,
+                        "success": true
+                      },
+                      "lastSuccessfulNotificationTime": "2022-02-01T21:25:05.663Z",
+                      "notificationUrl": "https://foo.com/receive-ping",
+                      "specification": {
+                        "options": {
+                          "filters": {
+                            "dataTypes": [
+                              "tableData"
+                            ],
+                            "recordChangeScope": "tbltp8DGLhqbUmjK1"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "areNotificationsEnabled": true,
+                      "cursorForNextPayload": 1,
+                      "expirationTime": "2023-01-25T00:00:00.000Z",
+                      "id": "ach00000000000001",
+                      "isHookEnabled": true,
+                      "lastNotificationResult": {
+                        "completionTimestamp": "2022-02-01T21:25:05.663Z",
+                        "durationMs": 2.603,
+                        "error": {
+                          "message": "The HTTP request returned a 503 status code instead of 200 or 204"
+                        },
+                        "retryNumber": 0,
+                        "success": false,
+                        "willBeRetried": true
+                      },
+                      "lastSuccessfulNotificationTime": null,
+                      "notificationUrl": "https://foo.com/receive-ping",
+                      "specification": {
+                        "options": {
+                          "filters": {
+                            "dataTypes": [
+                              "tableData"
+                            ],
+                            "recordChangeScope": "tbltp8DGLhqbUmjK1"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "webhooks": {
+                  "items": {
+                    "properties": {
+                      "areNotificationsEnabled": {
+                        "description": "Whether or not notifications are enabled for the webhook.",
+                        "type": "boolean"
+                      },
+                      "cursorForNextPayload": {
+                        "description": "The cursor associated with the next payload that will be generated.\nThis cursor will increase every time a new payload is generated for this webhook.",
+                        "type": "number"
+                      },
+                      "expirationTime": {
+                        "description": "The time when the webhook expires and is disabled in the ISO format. The webhook will not expire\nif this is null (in the case User API keys are used)",
+                        "type": "string"
+                      },
+                      "id": {
+                        "description": "An identifier for the webhook (WebhookId).",
+                        "type": "string"
+                      },
+                      "isHookEnabled": {
+                        "description": "Whether or not the webhook is enabled. Webhooks may be turned off automatically such\nas when the specification becomes invalid. [See error codes](/api/model/webhooks-payload).",
+                        "type": "boolean"
+                      },
+                      "lastNotificationResult": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/components/schemas/Webhooks-notification"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "lastSuccessfulNotificationTime": {
+                        "description": "An identifier for the created webhook.",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "notificationUrl": {
+                        "description": "The url registered with the webhook. May be null if none was given.",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "specification": {
+                        "description": "The specification registered with the webhook.",
+                        "properties": {
+                          "options": {
+                            "$ref": "#/components/schemas/Webhooks-specification"
+                          }
+                        },
+                        "required": [
+                          "options"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "specification",
+                      "notificationUrl",
+                      "cursorForNextPayload",
+                      "areNotificationsEnabled",
+                      "lastNotificationResult",
+                      "lastSuccessfulNotificationTime",
+                      "isHookEnabled"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "webhooks"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "webhook:manage"
+        ]
+      }
+    ],
+    "summary": "List webhooks",
+    "tags": [
+      "webhooks"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken"
+    ],
+    "x-airtable-override-documentation-scopes-and-user-role": {
+      "scopesMarkdown": "[webhook:manage](/api/scopes#webhook-manage)",
+      "userRoleMarkdown": "Base read-only"
+    }
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "post": {
+    "description": "Creates a new webhook in the specified base. Payloads may be generated and the notification URL (if given)\nwill get a ping shortly after this completes.\n\nThe number of webhooks per base is limited to 10. A single OAuth integration can create up to 2 webhooks per base.\n\nEach webhook created with OAuth or personal access token will expire and be disabled after 7 days. The webhook life can be\nextended while it is still active by calling [refresh webhook](/api/refresh-a-webhook) or [list webhook payloads](/api/list-webhook-payloads).\nAfter a webhook has expired and been disabled, the webhook's metadata and past payloads can be accessed for an additional 7 days.\n\n**Creator level permissions are required in order to register a webhook.**",
+    "operationId": "create-a-webhook",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success response": {
+              "description": "Create webhook",
+              "summary": "Success response",
+              "value": {
+                "notificationUrl": "https://foo.com/receive-ping",
+                "specification": {
+                  "options": {
+                    "filters": {
+                      "dataTypes": [
+                        "tableData"
+                      ],
+                      "recordChangeScope": "tbltp8DGLhqbUmjK1"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "notificationUrl": {
+                "description": "An optional url that can receive notification pings. [See notification delivery](/api/webhooks-overview#webhook-notification-delivery).",
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-airtable-hide-null": true
+              },
+              "specification": {
+                "description": "A JSON object that describe the types of changes the webhook is interested in.",
+                "properties": {
+                  "options": {
+                    "$ref": "#/components/schemas/Webhooks-specification"
+                  }
+                },
+                "required": [
+                  "options"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "specification"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Create webhook",
+                "summary": "Success response",
+                "value": {
+                  "expirationTime": "2023-01-20T00:00:00.000Z",
+                  "id": "ach00000000000000",
+                  "macSecretBase64": "someBase64MacSecret"
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "expirationTime": {
+                  "description": "The time when the webhook expires and is disabled in the ISO format. The webhook will not expire\nif this is null (in the case User API keys are used)",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "An identifier for the webhook (WebhookId).",
+                  "type": "string"
+                },
+                "macSecretBase64": {
+                  "description": "A MAC secret. The client should store this value to authenticate webhook pings.\nThere is no way to retrieve this value after the initial creation of the webhook.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "macSecretBase64"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "webhook:manage"
+        ]
+      }
+    ],
+    "summary": "Create a webhook",
+    "tags": [
+      "webhooks"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken"
+    ],
+    "x-airtable-override-documentation-scopes-and-user-role": {
+      "scopesMarkdown": "Scopes depend on the subscribed [dataTypes](/api/model/webhooks-specification#filters-datatypes), more details [here](/api/webhooks-overview#authorization)",
+      "userRoleMarkdown": "Base creator"
+    }
+  }
+}

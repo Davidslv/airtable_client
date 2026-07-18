@@ -1,0 +1,22 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "tableId",
+      "required": true,
+      "schema": {
+        "pattern": "tbl[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ]
+}

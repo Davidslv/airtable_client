@@ -1,0 +1,165 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "enterpriseAccountId",
+      "required": true,
+      "schema": {
+        "pattern": "ent[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "post": {
+    "description": "Batch move workspaces between two enterprise accounts belonging to the same organization.\n\nThis endpoint can only be used if your enterprise account has the Enterprise Hub feature enabled.\n\nIf the target enterprise account has the invite settings restricted to org unit members, all non-org unit member\ncollaborators will be removed when the workspaces are moved.\n\nFor more information about invites settings, please see [our support article](https://support.airtable.com/docs/settings-airtable-admin-panel#sharing-and-data-in-the-admin-panel).",
+    "operationId": "move-workspaces",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Success response": {
+              "description": "Success Response",
+              "summary": "Success response",
+              "value": {
+                "targetEnterpriseAccountId": "entUBq2RGdihxl3vU",
+                "workspaceIds": [
+                  "wspmhESAta6clCCwF",
+                  "wspHvvm4dAktsStZH",
+                  "wspHvvm4dAktsStZH",
+                  "wspgAeR3b03M3tSSy",
+                  "wsp4mAKZgXB0vBqU2"
+                ]
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "replacementOwnerId": {
+                "description": "If the target enterprise account has the invites settings restricted to org unit members, all non-member\ncollaborators will be removed when the workspace are moved. If any workspace only has non-member owners, you must specify\na replacementOwnerId to be added as the new owner of such workspaces. If no workspace has only non-member owners, replaceOwnerId\nis optional and will be ignored if provided.",
+                "type": "string"
+              },
+              "targetEnterpriseAccountId": {
+                "description": "ID of the target enterprise account of the move. The target enterprise account must be in the same Hub-enabled\norganization as the source enterprise account, and you must have admin rights over the target enterprise account.",
+                "type": "string"
+              },
+              "workspaceIds": {
+                "description": "ID of the workspaces to be moved. Up to 100 workspaceIds can be provided.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "workspaceIds",
+              "targetEnterpriseAccountId"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Success response": {
+                "description": "Success Response",
+                "summary": "Success response",
+                "value": {
+                  "errors": [
+                    {
+                      "id": "wspmhESAta6clCCwF",
+                      "message": "Workspace not found",
+                      "type": "NOT_FOUND"
+                    },
+                    {
+                      "id": "wspHvvm4dAktsStZH",
+                      "message": "Duplicate workspace",
+                      "type": "DUPLICATE"
+                    },
+                    {
+                      "id": "wsp4mAKZgXB0vBqU2",
+                      "message": "Workspace is not managed by the enterprise account",
+                      "type": "INVALID_PERMISSIONS"
+                    }
+                  ],
+                  "movedWorkspaces": [
+                    {
+                      "id": "wspHvvm4dAktsStZH"
+                    },
+                    {
+                      "id": "wspgAeR3b03M3tSSy"
+                    }
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "errors": {
+                  "items": {
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "type",
+                      "message"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "movedWorkspaces": {
+                  "items": {
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "errors",
+                "movedWorkspaces"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "workspacesAndBases:manage"
+        ]
+      }
+    ],
+    "summary": "Move workspaces",
+    "tags": [
+      "workspace"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "oauthAccessToken"
+    ]
+  }
+}

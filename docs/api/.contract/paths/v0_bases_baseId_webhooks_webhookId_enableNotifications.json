@@ -1,0 +1,80 @@
+{
+  "parameters": [
+    {
+      "in": "path",
+      "name": "baseId",
+      "required": true,
+      "schema": {
+        "pattern": "app[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    },
+    {
+      "in": "path",
+      "name": "webhookId",
+      "required": true,
+      "schema": {
+        "pattern": "ach[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ],
+  "post": {
+    "description": "Enables or disables notification pings for a webhook. See [notification delivery](/api/webhooks-overview#webhook-notification-delivery).\n\n**Creator level permissions are required in order to enable or disable webhook notification pings.**",
+    "operationId": "enable-disable-webhook-notifications",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "Example request": {
+              "description": "Example request",
+              "summary": "Example request",
+              "value": {
+                "enable": true
+              }
+            }
+          },
+          "schema": {
+            "properties": {
+              "enable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "enable"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {},
+            "schema": {
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "webhook:manage"
+        ]
+      }
+    ],
+    "summary": "Enable/disable webhook notifications",
+    "tags": [
+      "webhooks"
+    ],
+    "x-airtable-auth-methods": [
+      "oauthAccessToken",
+      "personalAccessToken"
+    ]
+  }
+}

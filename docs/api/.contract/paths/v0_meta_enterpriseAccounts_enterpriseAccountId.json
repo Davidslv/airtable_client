@@ -1,0 +1,235 @@
+{
+  "get": {
+    "description": "Returns basic information relevant to the enterprise account.",
+    "operationId": "get-enterprise",
+    "parameters": [
+      {
+        "in": "query",
+        "name": "include",
+        "schema": {
+          "description": "If specified, aggregated and/or descendants keys will be included in the response object.\nOtherwise, it will be left out.",
+          "items": {
+            "enum": [
+              "aggregated",
+              "descendants"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "Example response": {
+                "description": "Simple example",
+                "summary": "Example response",
+                "value": {
+                  "createdTime": "2019-01-03T12:33:12.421Z",
+                  "descendantEnterpriseAccountIds": [
+                    "entJ9ZQ5vz9ZQ5vz9"
+                  ],
+                  "emailDomains": [
+                    {
+                      "emailDomain": "foobar.com",
+                      "isSsoRequired": true
+                    }
+                  ],
+                  "groupIds": [
+                    "ugp1mKGb3KXUyQfOZ",
+                    "ugpR8ZT9KtIgp8Bh3"
+                  ],
+                  "id": "entUBq2RGdihxl3vU",
+                  "rootEnterpriseAccountId": "entUBq2RGdihxl3vU",
+                  "userIds": [
+                    "usrL2PNC5o3H4lBEi",
+                    "usrsOEchC9xuwRgKk",
+                    "usrGcrteE5fUMqq0R"
+                  ],
+                  "workspaceIds": [
+                    "wspmhESAta6clCCwF",
+                    "wspHvvm4dAktsStZH"
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "properties": {
+                "aggregated": {
+                  "description": "The aggregated values across the enterprise account and its descendants.\nOnly returned when the enterprise account has the Enterprise Hub feature enabled.",
+                  "properties": {
+                    "groupIds": {
+                      "description": "A list of groups that belong to the enterprise account and its descendants.",
+                      "items": {
+                        "description": "A user group ID",
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "userIds": {
+                      "description": "A list of users including all the collaborators with the enterprise account and its descendants.",
+                      "items": {
+                        "description": "A user ID",
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "workspaceIds": {
+                      "description": "A list of workspaces that are managed by the enterprise account and its descendants.",
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "userIds",
+                    "groupIds",
+                    "workspaceIds"
+                  ],
+                  "type": "object"
+                },
+                "createdTime": {
+                  "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                  "type": "string"
+                },
+                "descendantEnterpriseAccountIds": {
+                  "description": "A list of descendant org unit's belonging to the enterprise account.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "descendants": {
+                  "additionalProperties": {
+                    "properties": {
+                      "groupIds": {
+                        "items": {
+                          "description": "A user group ID",
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "userIds": {
+                        "items": {
+                          "description": "A user ID",
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "workspaceIds": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "userIds",
+                      "groupIds",
+                      "workspaceIds"
+                    ],
+                    "type": "object"
+                  },
+                  "description": "The enterprise account values per descendant enterprise account.\nOnly returned when the enterprise account has the Enterprise Hub feature enabled.",
+                  "type": "object"
+                },
+                "emailDomains": {
+                  "description": "A list of email domains associated to the enterprise account.",
+                  "items": {
+                    "properties": {
+                      "emailDomain": {
+                        "type": "string"
+                      },
+                      "isSsoRequired": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "emailDomain",
+                      "isSsoRequired"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "groupIds": {
+                  "description": "A list of groups that belong to the enterprise account.",
+                  "items": {
+                    "description": "A user group ID",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "rootEnterpriseAccountId": {
+                  "description": "The ID of this account's root enterprise account. For accounts that are not part of an Enterprise Hub, this is the same as the account's own ID.",
+                  "type": "string"
+                },
+                "userIds": {
+                  "description": "A list of users including all the collaborators of all of the enterprise account's workspaces, bases, and interfaces.",
+                  "items": {
+                    "description": "A user ID",
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "workspaceIds": {
+                  "description": "A list of workspaces that are managed by the enterprise account.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "rootEnterpriseAccountId",
+                "userIds",
+                "groupIds",
+                "workspaceIds",
+                "emailDomains",
+                "createdTime",
+                "descendantEnterpriseAccountIds"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "enterprise.account:read"
+        ]
+      }
+    ],
+    "summary": "Get enterprise",
+    "tags": [
+      "enterprise"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "userApiKey",
+      "oauthAccessToken"
+    ]
+  },
+  "parameters": [
+    {
+      "in": "path",
+      "name": "enterpriseAccountId",
+      "required": true,
+      "schema": {
+        "pattern": "ent[0-9a-zA-Z]{14}$",
+        "type": "string"
+      }
+    }
+  ]
+}
