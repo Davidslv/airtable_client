@@ -6,7 +6,6 @@ Gem::Specification.new do |spec|
   spec.name          = 'airtable-rb'
   spec.version       = Airtable::VERSION
   spec.authors       = ['David Silva']
-  spec.email         = ['davidslv.london@gmail.com']
   spec.summary       = 'A resilient Ruby client for the Airtable Web API'
   spec.description   = 'Ruby client for the Airtable Web API with zero runtime dependencies: ' \
                        'persistent Net::HTTP connections, client-side rate limiting, automatic ' \
