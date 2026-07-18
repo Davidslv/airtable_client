@@ -1,0 +1,46 @@
+name: Live smoke
+
+# Weekly canary against the real Airtable API. Runs the test/integration
+# suite, which exercises a genuine record round-trip on a dedicated throwaway
+# base. The suite skips cleanly (and this workflow stays green) until the
+# AIRTABLE_SMOKE_TOKEN and AIRTABLE_SMOKE_BASE_ID repository secrets exist.
+# Red here means the live API and the gem disagree — independent of any code
+# change. Never runs on pull requests: it needs secrets and external network.
+
+on:
+  schedule:
+    - cron: '30 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.0'
+          bundler-cache: true
+      - name: Run live smoke suite
+        env:
+          AIRTABLE_SMOKE_TOKEN: ${{ secrets.AIRTABLE_SMOKE_TOKEN }}
+          AIRTABLE_SMOKE_BASE_ID: ${{ secrets.AIRTABLE_SMOKE_BASE_ID }}
+          AIRTABLE_SMOKE_TABLE: ${{ secrets.AIRTABLE_SMOKE_TABLE }}
+        run: bundle exec rake smoke
+      - name: Open smoke-failure issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "$(gh issue list --label smoke-failure --state open --json number --jq '.[0].number')" ]; then
+            echo "An open smoke-failure issue already exists; not creating another."
+            exit 0
+          fi
+          gh issue create \
+            --title "Live smoke run failed $(date -u +%Y-%m-%d)" \
+            --label smoke-failure \
+            --body "The weekly live smoke run against the real Airtable API failed — the API and the gem disagree about something. See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} for the failing assertion."
