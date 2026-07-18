@@ -53,7 +53,7 @@ The first argument to `table` is the base ID (starts with `app`, visible in
 the base URL or the API docs for your base); the second is the table name as
 it appears in Airtable.
 
-`Client.new` accepts an optional `timeout:` keyword (seconds, default 30)
+`Client.new` accepts an optional `timeout:` keyword (seconds, default 52)
 applied to connection open, read, and write:
 
 ```ruby
