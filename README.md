@@ -14,6 +14,20 @@ Built on the Ruby standard library (`Net::HTTP`), with the operational behaviour
 - **Upsert** — find-or-create in one call via Airtable's `performUpsert`
 - **Pluggable observability** — bring your own logger and metrics via `Airtable.configure`
 
+## Contents
+
+- [Installation](#installation)
+- [Authentication](#authentication)
+- [Reading records](#reading-records)
+- [Writing records](#writing-records)
+- [Batch operations](#batch-operations)
+- [Error handling](#error-handling)
+- [Configuration](#configuration)
+- [Thread safety](#thread-safety)
+- [Staying in sync with the Airtable API](#staying-in-sync-with-the-airtable-api)
+- [Documentation](#documentation)
+- [Development](#development)
+
 ## Installation
 
 Add to your Gemfile:
@@ -155,9 +169,19 @@ end
 - `Airtable::Table` holds a persistent connection and is **not** thread-safe — give each thread its own instance.
 - The rate limiter is process-global, thread-safe, and shared across all tables keyed by base, so concurrent threads collectively respect the 5 rps/base limit.
 
+## Staying in sync with the Airtable API
+
+Two weekly scheduled workflows guard against silent drift between this gem and the live API:
+
+- **Contract drift** re-extracts Airtable's published OpenAPI contract (`ruby tools/extract_api_contract.rb`) and compares it to the committed snapshot in `docs/api/.contract/`. Divergence opens an [`api-drift` issue](https://github.com/Davidslv/airtable-rb/issues?q=label%3Aapi-drift) containing the diff.
+- **Live smoke** (`bundle exec rake smoke`) runs a real record round-trip — create, find, update, batch, upsert, delete — against a dedicated throwaway base. Failure opens a [`smoke-failure` issue](https://github.com/Davidslv/airtable-rb/issues?q=label%3Asmoke-failure). It is credential-gated and never runs on pull requests.
+
+Green silence on Monday mornings means the documented contract is unchanged and the gem still works against the real thing.
+
 ## Documentation
 
 - [Getting started](docs/getting-started.md) — the guided tour
+- [How-to recipes](docs/how-to.md) — Rails/Sidekiq, testing your app, pagination, partial batch failures
 - [Architecture](docs/architecture.md) — how the gem is built and why
 - [Airtable Web API reference](docs/api/) — the official API contract, extracted locally
 
