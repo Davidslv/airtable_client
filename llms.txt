@@ -1,0 +1,36 @@
+# airtable-rb
+
+> Zero-dependency Ruby client for the Airtable Web API: persistent Net::HTTP connections, client-side rate limiting (5 req/s per base), automatic 429/503 retries with backoff, airtable.js-style error classification, batch operations with auto-chunking, and upsert.
+
+Install with `gem 'airtable-rb'`, then `require 'airtable'`. Authenticate with an Airtable personal access token via `Airtable::Client.new(token)`. Ruby >= 3.1, MIT licensed.
+
+## Docs
+
+- [README](README.md): Overview, quick start, and feature summary
+- [Getting started](docs/getting-started.md): Install, tokens, reading/writing records, batch ops, upsert, formula escaping, configuration
+- [Architecture](docs/architecture.md): Components, the request pipeline, design rationale, thread-safety contract, known limits
+
+## API reference
+
+Extracted copies of the Airtable Web API docs the gem is written against (source URLs and retrieval dates inside each file):
+
+- [Introduction](docs/api/01-introduction.md): API basics and conventions
+- [Authentication](docs/api/02-authentication.md): Personal access tokens and scopes
+- [Rate limits](docs/api/03-rate-limits.md): The 5 requests/second/base limit
+- [Errors](docs/api/04-errors.md): Status codes and error body shapes
+- [List records](docs/api/05-list-records.md): Listing, filtering, sorting, pagination
+- [Get record](docs/api/06-get-record.md): Fetching a single record
+- [Create records](docs/api/07-create-records.md): Single and batch creation
+- [Update records](docs/api/08-update-records.md): PUT/PATCH updates and upsert (performUpsert)
+- [Delete records](docs/api/09-delete-records.md): Single and batch deletion
+- [Field model](docs/api/10-field-model.md): Field types and cell value formats
+- [Base metadata](docs/api/11-metadata-bases.md): Listing bases and base schema
+- [Table and field metadata](docs/api/12-metadata-tables-fields.md): Creating/updating tables and fields
+- [Webhooks](docs/api/13-webhooks.md): Webhook lifecycle and payloads
+- [Upload attachment](docs/api/14-upload-attachment.md): The content.airtable.com upload endpoint (not yet implemented by the gem)
+
+## Meta
+
+- [Contributing](CONTRIBUTING.md): How to contribute; `bundle exec rake` must pass
+- [Changelog](CHANGELOG.md): Release history
+- [Security](SECURITY.md): Reporting vulnerabilities
