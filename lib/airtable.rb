@@ -20,6 +20,7 @@ module Airtable
 end
 
 require 'airtable/version'
+require 'airtable/configuration'
 require 'airtable/resource'
 require 'airtable/record'
 require 'airtable/record_set'

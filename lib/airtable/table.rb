@@ -230,36 +230,18 @@ module Airtable
       log_line = "[Airtable] #{status_code} #{http_method} #{worksheet_name} #{duration_ms}ms request=#{request_body_size}b response=#{response_body_size}b"
       log_line += " error_type=#{error_type} error_message=#{error_message}" if error_type
 
-      if defined?(Rails)
-        Rails.logger.info(log_line)
-      else
-        $stderr.puts(log_line)
-      end
+      emit_log(:info, log_line)
 
-      if defined?(NewRelic::Agent)
-        attributes = {
-          airtable_status_code: status_code,
-          airtable_table: worksheet_name,
-          airtable_method: http_method,
-          airtable_duration_ms: duration_ms,
-          airtable_request_body_size: request_body_size,
-          airtable_response_body_size: response_body_size
-        }
-        attributes[:airtable_error_type] = error_type if error_type
-        attributes[:airtable_error_message] = error_message if error_message
-
-        NewRelic::Agent.add_custom_attributes(attributes)
-        NewRelic::Agent.record_custom_event('AirtableRequest', {
-          status_code: status_code,
-          table: worksheet_name,
-          http_method: http_method,
-          duration_ms: duration_ms,
-          request_body_size: request_body_size,
-          response_body_size: response_body_size,
-          error_type: error_type,
-          error_message: error_message
-        })
-      end
+      Airtable.configuration.on_request&.call({
+        status_code: status_code,
+        table: worksheet_name,
+        http_method: http_method,
+        duration_ms: duration_ms,
+        request_body_size: request_body_size,
+        response_body_size: response_body_size,
+        error_type: error_type,
+        error_message: error_message
+      })
     end
 
     def parse_response(response)

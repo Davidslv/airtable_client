@@ -110,28 +110,26 @@ module Airtable
     end
 
     def log_api_retry(request, status, attempt, delay)
-      message = "[Airtable] HTTP #{status} on #{request.method} #{worksheet_name}, " \
-                "retry #{attempt}/#{MAX_API_RETRIES - 1} in #{'%.2f' % delay}s"
-      if defined?(Rails)
-        Rails.logger.warn(message)
-      else
-        $stderr.puts(message)
-      end
+      emit_log(:warn, "[Airtable] HTTP #{status} on #{request.method} #{worksheet_name}, " \
+                      "retry #{attempt}/#{MAX_API_RETRIES - 1} in #{'%.2f' % delay}s")
     end
 
     def log_retry(request, error)
-      message = "[Airtable] Connection reset (#{error.class}: #{error.message}), retrying #{request.method} #{worksheet_name}"
-      if defined?(Rails)
-        Rails.logger.warn(message)
-      else
-        $stderr.puts(message)
-      end
+      emit_log(:warn, "[Airtable] Connection reset (#{error.class}: #{error.message}), retrying #{request.method} #{worksheet_name}")
     end
 
     def log_connection(event)
-      message = "[Airtable] Connection #{event} for #{worksheet_name}"
-      if defined?(Rails)
-        Rails.logger.debug(message)
+      Airtable.configuration.logger&.debug("[Airtable] Connection #{event} for #{worksheet_name}")
+    end
+
+    # Routes a message to the configured logger. Without a logger, info/warn
+    # fall back to $stderr and debug is suppressed.
+    def emit_log(severity, message)
+      logger = Airtable.configuration.logger
+      if logger
+        logger.public_send(severity, message)
+      else
+        $stderr.puts(message)
       end
     end
 
