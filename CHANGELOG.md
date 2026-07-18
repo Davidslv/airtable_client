@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Contract-drift watch: `tools/extract_api_contract.rb` snapshots Airtable's
+  published OpenAPI contract into `docs/api/.contract/`, and a weekly
+  workflow opens an `api-drift` issue when the live contract diverges.
+- Credential-gated live smoke suite (`bundle exec rake smoke`) exercising a
+  real record round-trip; runs weekly once the smoke secrets are configured
+  and skips cleanly until then.
+
 ## [0.1.0] - 2026-07-18
 
 First public release under the `airtable-rb` name. This gem is a fork of
