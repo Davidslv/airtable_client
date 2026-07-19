@@ -30,7 +30,7 @@ Gem::Specification.new do |spec|
   spec.add_development_dependency 'bundler'
   # The logger stdlib gem stopped being a default gem in Ruby 4.0; only the
   # test suite requires it (the library itself never does).
-  spec.add_development_dependency 'logger'
+  spec.add_development_dependency 'logger', '~> 1.6'
   spec.add_development_dependency 'minitest', '~> 5.25'
   spec.add_development_dependency 'rake'
   spec.add_development_dependency 'webmock', '~> 3.24'
