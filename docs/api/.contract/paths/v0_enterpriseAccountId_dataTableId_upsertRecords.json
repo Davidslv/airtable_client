@@ -226,7 +226,7 @@
         ]
       }
     ],
-    "summary": "Update or insert records from a HyperDB table by primary keys",
+    "summary": "Update or insert records",
     "tags": [
       "hyperDB",
       "enterprise"

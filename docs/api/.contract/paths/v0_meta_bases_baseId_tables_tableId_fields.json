@@ -1759,6 +1759,114 @@
                   "type"
                 ],
                 "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "createdTime",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "properties": {
+                      "referencedFieldIds": {
+                        "description": "The IDs of the fields to track modifications of. Omit to track\nthe most recent change to any editable field.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "lastModifiedTime",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "type": {
+                    "const": "createdBy",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "description": {
+                    "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name for the field.",
+                    "type": "string"
+                  },
+                  "options": {
+                    "properties": {
+                      "referencedFieldIds": {
+                        "description": "The IDs of the fields to track modifications of. Omit to track\nthe most recent change to any editable field.",
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": {
+                    "const": "lastModifiedBy",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "type": "object"
               }
             ],
             "description": "This identical to Field type and options, with\nan additional `name` and `description` property on all types",

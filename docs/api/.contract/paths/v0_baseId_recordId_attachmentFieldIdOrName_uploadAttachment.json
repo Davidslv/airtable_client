@@ -48,7 +48,7 @@
           "schema": {
             "properties": {
               "contentType": {
-                "description": "Content type, e.g. \"image/jpeg\"",
+                "description": "Content type, e.g. \"image/jpeg\". Limited to 255 characters.",
                 "type": "string"
               },
               "file": {

@@ -27,5 +27,90 @@
         "type": "string"
       }
     }
-  ]
+  ],
+  "patch": {
+    "description": "Update date dependency metadata for a linked predecessor on a successor record.\nThe rowId path parameter is the successor record ID.",
+    "operationId": "update-date-dependency-metadata",
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "schema": {
+            "properties": {
+              "dateDependencyMetadata": {
+                "$ref": "#/components/schemas/Date-Dependency-Metadata",
+                "description": "Date dependency metadata to set on the successor→predecessor link."
+              },
+              "predecessorRecordId": {
+                "description": "The predecessor record ID that is already linked in the successor's predecessor field.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "predecessorRecordId",
+              "dateDependencyMetadata"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "description": "A single record with field and cell values",
+              "properties": {
+                "commentCount": {
+                  "description": "The number of comments (if there are any) on the record.\n\nThe `recordMetadata` query parameter must include `\"commentCount\"` in order to receive this.",
+                  "type": "number"
+                },
+                "createdTime": {
+                  "description": "A date timestamp in the ISO format, eg:\"2018-01-01T00:00:00.000Z\"",
+                  "type": "string"
+                },
+                "fields": {
+                  "additionalProperties": {
+                    "$ref": "#/components/schemas/Cell-value"
+                  },
+                  "description": "Cell values are keyed by either field name or field ID (conditioned on `returnFieldsByFieldId`).\n\nSee [Cell Values](/api/field-model) for more information on cell value response types.",
+                  "type": "object"
+                },
+                "id": {
+                  "description": "Record ID",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "createdTime",
+                "fields"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "200 Response"
+      }
+    },
+    "security": [
+      {
+        "oauth": [
+          "data.records:write"
+        ]
+      }
+    ],
+    "summary": "Update date dependency metadata",
+    "tags": [
+      "record"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken",
+      "oauthAccessToken",
+      "userApiKey"
+    ],
+    "x-airtable-feature-flagged": [
+      "updateDateDependencyMetadataViaPublicApi"
+    ]
+  }
 }

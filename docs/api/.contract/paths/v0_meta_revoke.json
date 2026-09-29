@@ -1,0 +1,26 @@
+{
+  "parameters": [],
+  "post": {
+    "description": "Revoke the personal access token used to authenticate this request.",
+    "operationId": "revoke-personal-access-token",
+    "responses": {
+      "200": {
+        "content": {
+          "application/json": {}
+        },
+        "description": "200 Response"
+      }
+    },
+    "summary": "Revoke a personal access token",
+    "tags": [
+      "doNotRender"
+    ],
+    "x-airtable-auth-methods": [
+      "personalAccessToken"
+    ],
+    "x-airtable-override-documentation-scopes-and-user-role": {
+      "scopesMarkdown": "No scopes are required for this endpoint",
+      "userRoleMarkdown": "Any user"
+    }
+  }
+}

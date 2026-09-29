@@ -164,6 +164,7 @@
                   ],
                   "id": "usrL2PNC5o3H4lBEi",
                   "invitedToAirtableByUserId": "usrsOEchC9xuwRgKk",
+                  "isAgentUser": false,
                   "isManaged": true,
                   "isServiceAccount": false,
                   "isSsoRequired": true,
@@ -347,6 +348,10 @@
                 },
                 "isAdmin": {
                   "description": "Whether the user has directly assigned admin rights over this enterprise account. Only returned when\nthe user is on a claimed domain.\nNote: if a user is a super admin but is not directly assigned admin rights over this enterprise account, this field is `false`.",
+                  "type": "boolean"
+                },
+                "isAgentUser": {
+                  "description": "Whether the user is an Agent user: a non-human account that a person creates and owns.\nAgent users cannot sign in and act only through credentials issued for them, such as personal access tokens and OAuth access tokens.\nNever `true` together with `isServiceAccount`. A missing value means `false`.",
                   "type": "boolean"
                 },
                 "isManaged": {

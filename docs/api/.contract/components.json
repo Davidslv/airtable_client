@@ -199,6 +199,36 @@
         {
           "properties": {
             "type": {
+              "const": "agent",
+              "type": "string"
+            },
+            "user": {
+              "properties": {
+                "email": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "email"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "type": {
               "const": "formSubmission",
               "type": "string"
             },
@@ -307,6 +337,19 @@
         "removeBaseInviteLink",
         "configureBaseInviteLink",
         "changeBaseAiPermissions",
+        "createTable",
+        "duplicateTable",
+        "createField",
+        "duplicateField",
+        "renameField",
+        "updateFieldType",
+        "configureField",
+        "deleteField",
+        "updatePrimaryField",
+        "createPermissionSet",
+        "updatePermissionSetName",
+        "updatePermissionSetConfig",
+        "deletePermissionSet",
         "createSandboxBase",
         "inviteBaseCollaborator",
         "addBaseCollaborator",
@@ -361,6 +404,9 @@
         "changeSyncIntegrationTableSource",
         "disconnectSyncIntegrationFromTable",
         "createPersonalAccessToken",
+        "regeneratePersonalAccessToken",
+        "updatePersonalAccessToken",
+        "deletePersonalAccessToken",
         "grantEnterpriseAdminAccess",
         "revokeEnterpriseAdminAccess",
         "grantEnterpriseUpgraderAccess",
@@ -384,10 +430,12 @@
         "changeEnterpriseGlobalShareRestrictions",
         "changeEnterpriseInterfaceOrgWideSharingRestrictions",
         "changeEnterpriseGroupCreateRestrictions",
+        "changeEnterprisePersonalAccessTokenMaxLifetimePolicy",
         "changeEnterpriseIpAddressAccessRestrictions",
         "changeEnterpriseExtensionConfigurationRestrictions",
         "changeEnterpriseDataRetentionPolicy",
         "changeEnterpriseAiRestrictionPolicy",
+        "changeEnterpriseAiCreditAlerts",
         "changeEnterpriseMfaPolicy",
         "changeEnterpriseLicenseUpgradeRequestConfig",
         "changeDataTableInstallationRestrictions",
@@ -404,6 +452,7 @@
         "removeOutboundAccessAllowlistEntry",
         "revokeOutboundAccess",
         "changeEnterpriseExternalMcpAccessRestrictions",
+        "changeEnterpriseExternalAgentIdentityRestrictions",
         "applyDefaultEnterpriseSetting",
         "createSsoIdentityProvider",
         "updateSsoIdentityProvider",
@@ -411,6 +460,7 @@
         "unlinkUserSsoIdentity",
         "setEmailDomainSsoPiggybacking",
         "clearEmailDomainSsoPiggybacking",
+        "updatePortalSsoRequirement",
         "requestLicenseUpgrade",
         "approveLicenseUpgradeRequest",
         "denyLicenseUpgradeRequest",
@@ -495,12 +545,25 @@
         "changePortalCollaboratorPermission",
         "removePortalCollaborator",
         "uninvitePortalCollaborator",
+        "invitePermissionSetCollaborator",
+        "addPermissionSetCollaborator",
+        "removePermissionSetCollaborator",
         "downloadCSV",
         "aiCreditConsumed",
         "moderateAiContent",
         "installSolution",
         "updateSolutionVersion",
-        "updateAutomationSubscribers"
+        "updateAutomationSubscribers",
+        "createAutomation",
+        "deleteAutomation",
+        "duplicateAutomation",
+        "activateAutomation",
+        "publishAutomationChanges",
+        "deactivateAutomation",
+        "renameAutomation",
+        "updateAutomationDescription",
+        "updateAutomationTrigger",
+        "updateAutomationActions"
       ],
       "type": "string",
       "x-airtable-name": "Audit log event types",
@@ -3709,6 +3772,114 @@
             "type"
           ],
           "type": "object"
+        },
+        {
+          "properties": {
+            "description": {
+              "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+              "type": "string"
+            },
+            "name": {
+              "description": "The name for the field.",
+              "type": "string"
+            },
+            "type": {
+              "const": "createdTime",
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "description": {
+              "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+              "type": "string"
+            },
+            "name": {
+              "description": "The name for the field.",
+              "type": "string"
+            },
+            "options": {
+              "properties": {
+                "referencedFieldIds": {
+                  "description": "The IDs of the fields to track modifications of. Omit to track\nthe most recent change to any editable field.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            },
+            "type": {
+              "const": "lastModifiedTime",
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "description": {
+              "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+              "type": "string"
+            },
+            "name": {
+              "description": "The name for the field.",
+              "type": "string"
+            },
+            "type": {
+              "const": "createdBy",
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "description": {
+              "description": "The description for the field (optional). If present, must be a non-empty string no longer than 20,000 characters.",
+              "type": "string"
+            },
+            "name": {
+              "description": "The name for the field.",
+              "type": "string"
+            },
+            "options": {
+              "properties": {
+                "referencedFieldIds": {
+                  "description": "The IDs of the fields to track modifications of. Omit to track\nthe most recent change to any editable field.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            },
+            "type": {
+              "const": "lastModifiedBy",
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "type"
+          ],
+          "type": "object"
         }
       ],
       "description": "This identical to Field type and options, with\nan additional `name` and `description` property on all types",
@@ -5091,6 +5262,78 @@
             "options"
           ],
           "type": "object"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "createdTime",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "options": {
+              "properties": {
+                "referencedFieldIds": {
+                  "description": "The IDs of the fields to track modifications of. Omit to track\nthe most recent change to any editable field.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            },
+            "type": {
+              "const": "lastModifiedTime",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "createdBy",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "options": {
+              "properties": {
+                "referencedFieldIds": {
+                  "description": "The IDs of the fields to track modifications of. Omit to track\nthe most recent change to any editable field.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            },
+            "type": {
+              "const": "lastModifiedBy",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
         }
       ],
       "x-airtable-name": "Field type and options",
@@ -5729,7 +5972,7 @@
           "description": "Custom extension, see [SCIM Field Types](/api/scim-overview#scim-user-objects) for more"
         },
         "userName": {
-          "description": "Becomes the \"email\" field in Airtable. It must not be in use already, and\nthe email's domain must match the enterprise account.",
+          "description": "The user's SSO identifier. In most configurations this is the user's\nemail address and `userName` becomes the \"email\" field in Airtable. When\nthe user's SSO identity provider has `emailAttribute` configured,\n`userName` is the non-email NameID sent by the IdP (any unique string up\nto 255 characters) and the user's email is taken from `emails[primary]`.\n\nThe user's email must not already be in use on another account. For\non-domain users, the email's domain must be a verified domain on the\nenterprise. Off-domain provisioning is supported only when the request\nalso sends the `urn:airtable:params:scim:schemas:extension:sso:2.0:User`\nextension naming an IdP with `emailAttribute` configured.",
           "type": "string"
         },
         "userType": {

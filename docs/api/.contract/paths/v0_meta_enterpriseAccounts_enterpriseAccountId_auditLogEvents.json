@@ -220,6 +220,7 @@
                       "origin": {
                         "ipAddress": "1.2.3.4",
                         "sessionId": "sesE3ulSADiRNhqAv",
+                        "source": "client",
                         "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/107.0.0.0 Safari/537.36"
                       },
                       "payload": {
@@ -300,6 +301,7 @@
                           "workspace",
                           "enterprise",
                           "table",
+                          "field",
                           "oauth_access_token",
                           "personal_access_token",
                           "feature_kit_installation",
@@ -309,6 +311,8 @@
                           "component_release",
                           "data_table",
                           "data_table_import",
+                          "permission_set",
+                          "permission_set_group",
                           "published_dataset",
                           "role",
                           "portal",
@@ -326,10 +330,23 @@
                           "oauthAccessTokenId": {
                             "type": "string"
                           },
+                          "oauthAppClientId": {
+                            "type": "string"
+                          },
                           "personalAccessTokenId": {
                             "type": "string"
                           },
                           "sessionId": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "enum": [
+                              "client",
+                              "server",
+                              "background",
+                              "agent",
+                              "mcp"
+                            ],
                             "type": "string"
                           },
                           "userAgent": {

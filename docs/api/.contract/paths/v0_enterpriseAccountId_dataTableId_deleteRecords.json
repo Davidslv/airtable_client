@@ -185,7 +185,7 @@
         ]
       }
     ],
-    "summary": "Delete records from a HyperDB table by primary keys",
+    "summary": "Delete records",
     "tags": [
       "hyperDB",
       "enterprise"

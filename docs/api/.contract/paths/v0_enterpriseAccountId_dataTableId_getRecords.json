@@ -228,7 +228,7 @@
         ]
       }
     ],
-    "summary": "Read records from a HyperDB table",
+    "summary": "Read records",
     "tags": [
       "hyperDB",
       "enterprise"

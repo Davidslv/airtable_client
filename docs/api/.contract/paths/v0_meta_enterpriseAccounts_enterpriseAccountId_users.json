@@ -286,6 +286,7 @@
                       "id": "usrsOEchC9xuwRgKk",
                       "invitedToAirtableByUserId": "usrGcrteE5fUMqq0R",
                       "isAdmin": false,
+                      "isAgentUser": false,
                       "isManaged": true,
                       "isServiceAccount": false,
                       "isSsoRequired": true,
@@ -335,6 +336,7 @@
                       "id": "usrL2PNC5o3H4lBEi",
                       "invitedToAirtableByUserId": "usrsOEchC9xuwRgKk",
                       "isAdmin": true,
+                      "isAgentUser": false,
                       "isManaged": true,
                       "isServiceAccount": false,
                       "isSsoRequired": true,
@@ -525,6 +527,10 @@
                         "description": "Whether the user has directly assigned admin rights over this enterprise account. Only returned when\nthe user is on a claimed domain.\nNote: if a user is a super admin but is not directly assigned admin rights over this enterprise account, this field is `false`.",
                         "type": "boolean"
                       },
+                      "isAgentUser": {
+                        "description": "Whether the user is an Agent user: a non-human account that a person creates and owns.\nAgent users cannot sign in and act only through credentials issued for them, such as personal access tokens and OAuth access tokens.\nNever `true` together with `isServiceAccount`. A missing value means `false`.",
+                        "type": "boolean"
+                      },
                       "isManaged": {
                         "description": "Whether the user is managed by this enterprise account. Only returned when the user is on a claimed domain.",
                         "type": "boolean"
@@ -674,7 +680,7 @@
                 "items": {
                   "properties": {
                     "email": {
-                      "description": "Enterprise account must own both the original and destination email domains.\n\n*WARNING:* If SSO is required for your enterprise account, you must follow these steps precisely to\navoid locking the end user out of their account or creating duplicate accounts.\n\n - Use this API to update the user's email to a new value (this effectively logs the user out)\n - Use your SSO provider's (e.g. Okta's) admin panel to update the user's email to the new value\n - Tell the user to log into Airtable with the new email",
+                      "description": "Enterprise account must own both the original and destination email domains.\n\n*WARNING:* If SSO is required for your enterprise account and the user's identity provider\nuses the email address as its SSO NameID, you must follow these steps precisely to avoid\nlocking the end user out of their account or creating duplicate accounts.\n\n - Use this API to update the user's email to a new value (this effectively logs the user out)\n - Use your SSO provider's (e.g. Okta's) admin panel to update the user's email to the new value\n - Tell the user to log into Airtable with the new email\n\nIf the user's identity provider has an email attribute configured (so the SSO NameID is not\nthe email address), no pre-work is required: update the email in the identity provider, and\nthe change flows through to Airtable on the user's next SSO sign-in or SCIM sync. This avoids\nboth the lockout and the duplicate-account risks above.",
                       "type": "string"
                     },
                     "firstName": {
