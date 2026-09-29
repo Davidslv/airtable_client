@@ -30,10 +30,16 @@ Built on the Ruby standard library (`Net::HTTP`), with the operational behaviour
 
 ## Installation
 
-`airtable_client` is not published to RubyGems yet. Install it from GitHub:
+Add to your Gemfile:
 
 ```ruby
-gem 'airtable_client', git: 'https://github.com/Davidslv/airtable_client'
+gem 'airtable_client'
+```
+
+Or install directly:
+
+```console
+$ gem install airtable_client
 ```
 
 Requires Ruby 3.1+.

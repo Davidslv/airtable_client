@@ -7,8 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-Planned as 0.1.0, the first release under the `airtable_client` name. Not yet
-published to RubyGems. This gem is a fork of
+## [0.1.0] - 2026-09-30
+
+First release under the `airtable_client` name. This gem is a fork of
 [nesquena/airtable-ruby](https://github.com/nesquena/airtable-ruby), heavily
 reworked.
 
@@ -52,4 +53,5 @@ reworked.
 - ActiveSupport runtime dependency.
 - NewRelic and Rails coupling.
 
-[unreleased]: https://github.com/Davidslv/airtable_client/commits/main
+[unreleased]: https://github.com/Davidslv/airtable_client/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Davidslv/airtable_client/releases/tag/v0.1.0

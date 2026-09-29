@@ -53,3 +53,16 @@ why. That avoids spending effort on work that may not fit the gem's direction.
 
 By participating in this project you agree to abide by the
 [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Releasing (maintainers)
+
+Releases publish from GitHub Actions through RubyGems trusted publishing, so no
+API key is needed. Bump `lib/airtable_client/version.rb`, date the CHANGELOG
+entry, commit to `main`, then push a matching tag:
+
+```sh
+git tag v0.2.0 && git push origin v0.2.0
+```
+
+`.github/workflows/release.yml` checks the tag matches the version, runs the
+tests, and pushes the gem.
