@@ -6,17 +6,14 @@ doesn't work, that's a bug worth reporting.
 
 ## Install
 
-In a Gemfile:
+`airtable-rb` is not published to RubyGems yet. In a Gemfile:
 
 ```ruby
-gem 'airtable-rb'
+gem 'airtable-rb', git: 'https://github.com/Davidslv/airtable-rb'
 ```
 
-Or standalone:
-
-```sh
-gem install airtable-rb
-```
+Remove the old `airtable` gem first if you have it. Both gems provide
+`require 'airtable'`.
 
 Then:
 

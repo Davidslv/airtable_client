@@ -16,7 +16,6 @@ Gem::Specification.new do |spec|
 
   spec.metadata = {
     'homepage_uri' => spec.homepage,
-    'source_code_uri' => spec.homepage,
     'changelog_uri' => "#{spec.homepage}/blob/main/CHANGELOG.md",
     'bug_tracker_uri' => "#{spec.homepage}/issues",
     'rubygems_mfa_required' => 'true'
@@ -27,11 +26,10 @@ Gem::Specification.new do |spec|
   spec.files = (Dir['lib/**/*.rb'] + %w[LICENSE.txt README.md CHANGELOG.md]).select { |f| File.file?(f) }
   spec.require_paths = ['lib']
 
-  spec.add_development_dependency 'bundler'
   # The logger stdlib gem stopped being a default gem in Ruby 4.0; only the
   # test suite requires it (the library itself never does).
   spec.add_development_dependency 'logger', '~> 1.6'
   spec.add_development_dependency 'minitest', '~> 5.25'
-  spec.add_development_dependency 'rake'
+  spec.add_development_dependency 'rake', '~> 13.0'
   spec.add_development_dependency 'webmock', '~> 3.24'
 end

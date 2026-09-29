@@ -30,19 +30,17 @@ Built on the Ruby standard library (`Net::HTTP`), with the operational behaviour
 
 ## Installation
 
-Add to your Gemfile:
+`airtable-rb` is not published to RubyGems yet. Install it from GitHub:
 
 ```ruby
-gem 'airtable-rb'
-```
-
-Or install directly:
-
-```console
-$ gem install airtable-rb
+gem 'airtable-rb', git: 'https://github.com/Davidslv/airtable-rb'
 ```
 
 Requires Ruby 3.1+.
+
+If you are moving from the old `airtable` gem, remove it first. Both gems
+provide `require 'airtable'` and the `Airtable` namespace, so only one can be
+installed at a time.
 
 ## Authentication
 
