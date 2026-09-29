@@ -1,0 +1,36 @@
+# Publishes the gem to RubyGems.org when a v* tag is pushed, using trusted
+# publishing (OIDC): no API key is stored in this repository.
+#
+# RubyGems.org side: a trusted publisher for airtable_client pointing at this
+# repository, workflow release.yml, environment "release".
+#
+# To release: bump lib/airtable_client/version.rb, date the CHANGELOG entry,
+# commit, then `git tag vX.Y.Z && git push origin vX.Y.Z`.
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ruby
+          bundler-cache: true
+      - name: Check the tag matches the gem version
+        run: |
+          version=$(ruby -Ilib -e 'require "airtable_client/version"; print AirtableClient::VERSION')
+          test "v${version}" = "${GITHUB_REF_NAME}" || { echo "Tag ${GITHUB_REF_NAME} does not match version ${version}"; exit 1; }
+      - run: bundle exec rake test
+      - uses: rubygems/release-gem@v1
