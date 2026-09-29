@@ -1,4 +1,4 @@
-module Airtable
+class AirtableClient
   # Base class for authorised resources sending network requests.
   #
   # Each Table instance holds its own persistent connection to the Airtable
@@ -62,7 +62,7 @@ module Airtable
       api_attempts = 0
 
       loop do
-        Airtable::RateLimiter.instance.wait!(app_token)
+        AirtableClient::RateLimiter.instance.wait!(app_token)
 
         response = perform_request_with_connection_retry(request)
         api_attempts += 1
@@ -119,13 +119,13 @@ module Airtable
     end
 
     def log_connection(event)
-      Airtable.configuration.logger&.debug("[Airtable] Connection #{event} for #{worksheet_name}")
+      AirtableClient.configuration.logger&.debug("[Airtable] Connection #{event} for #{worksheet_name}")
     end
 
     # Routes a message to the configured logger. Without a logger, info/warn
     # fall back to $stderr and debug is suppressed.
     def emit_log(severity, message)
-      logger = Airtable.configuration.logger
+      logger = AirtableClient.configuration.logger
       if logger
         logger.public_send(severity, message)
       else

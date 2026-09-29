@@ -2,7 +2,7 @@
 
 ## Threat model
 
-airtable-client is a client library for the Airtable REST API. The
+airtable_client is a client library for the Airtable REST API. The
 security-relevant facts about how it behaves:
 
 - The gem sends your Airtable personal access token as an
@@ -13,7 +13,7 @@ security-relevant facts about how it behaves:
 - The gem executes no remote or dynamic code. It has zero runtime dependencies,
   so there is no transitive dependency surface beyond the Ruby standard
   library.
-- `Airtable.escape_formula_value` is provided to help callers escape values
+- `AirtableClient.escape_formula_value` is provided to help callers escape values
   interpolated into Airtable formulas, reducing the risk of formula injection.
   Callers building formulas from untrusted input should use it.
 

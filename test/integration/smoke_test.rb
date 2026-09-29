@@ -12,7 +12,7 @@
 # Skips cleanly when the environment variables are absent. Deletes every
 # record it creates, including on failure.
 
-require 'airtable'
+require 'airtable_client'
 require 'minitest/autorun'
 require 'minitest/spec'
 
@@ -24,7 +24,7 @@ describe 'live Airtable API smoke' do
 
     table_name = ENV['AIRTABLE_SMOKE_TABLE']
     table_name = 'Smoke' if table_name.nil? || table_name.empty?
-    @table = Airtable::Client.new(@token).table(@base_id, table_name)
+    @table = AirtableClient.new(@token).table(@base_id, table_name)
     @run_marker = "smoke-#{Process.pid}-#{Time.now.to_i}"
     @created_ids = []
   end
@@ -34,14 +34,14 @@ describe 'live Airtable API smoke' do
 
     begin
       @table.destroy_batch(@created_ids)
-    rescue Airtable::Error
+    rescue AirtableClient::Error
       # best-effort cleanup; leftovers carry the run marker in Name
     end
   end
 
   it 'round-trips records against the real API' do
     # create → find
-    record = @table.create(Airtable::Record.new('Name' => "#{@run_marker}-single"))
+    record = @table.create(AirtableClient::Record.new('Name' => "#{@run_marker}-single"))
     @created_ids << record.id
     refute_nil record.id, 'create should assign an id'
     found = @table.find(record.id)
@@ -52,7 +52,7 @@ describe 'live Airtable API smoke' do
     assert_equal "#{@run_marker}-updated", updated[:name]
 
     # batch create across more than one chunk (12 records, default batch_size 10)
-    batch = (1..12).map { |i| Airtable::Record.new('Name' => "#{@run_marker}-batch-#{i}") }
+    batch = (1..12).map { |i| AirtableClient::Record.new('Name' => "#{@run_marker}-batch-#{i}") }
     result = @table.create_batch(batch)
     @created_ids.concat(result.successes.map(&:id))
     assert_equal 12, result.successes.length, "batch failures: #{result.failures.inspect}"
@@ -60,8 +60,8 @@ describe 'live Airtable API smoke' do
     # upsert: one match (update), one miss (create)
     upserted = @table.upsert(
       [
-        Airtable::Record.new('Name' => "#{@run_marker}-batch-1"),
-        Airtable::Record.new('Name' => "#{@run_marker}-upsert-new")
+        AirtableClient::Record.new('Name' => "#{@run_marker}-batch-1"),
+        AirtableClient::Record.new('Name' => "#{@run_marker}-upsert-new")
       ],
       fields_to_merge_on: ['Name']
     )
@@ -69,7 +69,7 @@ describe 'live Airtable API smoke' do
     assert_equal 1, upserted.created_record_ids.length, 'exactly one upsert record should be newly created'
 
     # error classification on a missing record
-    error = assert_raises(Airtable::Error) { @table.find('recDoesNotExist12345') }
+    error = assert_raises(AirtableClient::Error) { @table.find('recDoesNotExist12345') }
     assert_equal 404, error.status_code
     refute_nil error.type
 

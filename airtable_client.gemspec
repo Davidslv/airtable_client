@@ -1,17 +1,17 @@
 lib = File.expand_path('lib', __dir__)
 $LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
-require 'airtable/version'
+require 'airtable_client/version'
 
 Gem::Specification.new do |spec|
-  spec.name          = 'airtable-client'
-  spec.version       = Airtable::VERSION
+  spec.name          = 'airtable_client'
+  spec.version       = AirtableClient::VERSION
   spec.authors       = ['David Silva']
   spec.summary       = 'A resilient Ruby client for the Airtable Web API'
   spec.description   = 'Ruby client for the Airtable Web API with zero runtime dependencies: ' \
                        'persistent Net::HTTP connections, client-side rate limiting, automatic ' \
                        'retries with exponential backoff, error classification, batch operations ' \
                        'with auto-chunking, and upsert support.'
-  spec.homepage      = 'https://github.com/Davidslv/airtable-client'
+  spec.homepage      = 'https://github.com/Davidslv/airtable_client'
   spec.license       = 'MIT'
 
   spec.metadata = {

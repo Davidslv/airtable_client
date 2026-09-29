@@ -1,8 +1,8 @@
-module Airtable
-  # Process-global gem configuration, set through {Airtable.configure}.
+class AirtableClient
+  # Process-global gem configuration, set through {AirtableClient.configure}.
   #
   # @example
-  #   Airtable.configure do |config|
+  #   AirtableClient.configure do |config|
   #     config.logger = Rails.logger
   #     config.on_request = ->(event) { StatsD.increment('airtable.request', tags: event) }
   #     config.batch_size = 10
@@ -62,7 +62,7 @@ module Airtable
     #
     # @yieldparam config [Configuration]
     # @example
-    #   Airtable.configure { |config| config.logger = Logger.new($stdout) }
+    #   AirtableClient.configure { |config| config.logger = Logger.new($stdout) }
     def configure
       yield(configuration)
     end

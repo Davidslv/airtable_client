@@ -1,11 +1,11 @@
-module Airtable
+class AirtableClient
 
   # A single Airtable record: a set of fields plus (once persisted) an id.
   #
   # Attributes are readable by original column name, underscored symbol, or
   # generated accessor method:
   #
-  #   record = Airtable::Record.new('Full Name' => 'Sarah Jaine')
+  #   record = AirtableClient::Record.new('Full Name' => 'Sarah Jaine')
   #   record['Full Name']  # => "Sarah Jaine"
   #   record[:full_name]   # => "Sarah Jaine"
   #   record.full_name     # => "Sarah Jaine"
@@ -44,7 +44,7 @@ module Airtable
     end
 
     def inspect
-      "#<Airtable::Record #{attributes.map { |a, v| ":#{a}=>#{v.inspect}" }.join(", ")}>"
+      "#<AirtableClient::Record #{attributes.map { |a, v| ":#{a}=>#{v.inspect}" }.join(", ")}>"
     end
 
     # @return [Hash{Symbol => Object}] attributes keyed by underscored symbol

@@ -1,26 +1,26 @@
 # Architecture
 
 How the gem is put together, and why. Written for someone about to change the
-code. Everything here describes the actual source in `lib/airtable/` — if the
+code. Everything here describes the actual source in `lib/airtable_client/` — if the
 code and this document disagree, the code wins and this document has a bug.
 
 ## Components
 
 | Component | File | Role |
 |---|---|---|
-| `Airtable::Client` | `lib/airtable/client.rb` | Entry point. Holds the access token and timeout; `client.table(base_id, name)` builds `Table` instances. Nothing else. |
-| `Airtable::Resource` | `lib/airtable/resource.rb` | Base class for `Table`. Owns the HTTP machinery: persistent connection, request builders, retry loops, backoff, logging plumbing. |
-| `Airtable::Table` | `lib/airtable/table.rb` | The API surface: `records`/`select`/`all`/`find`, `create`/`update`/`update_record_fields`/`destroy`, the batch methods, `upsert`. Also response parsing, error checking, and per-request logging. |
-| `Airtable::Record` | `lib/airtable/record.rb` | A record: field storage with underscored-symbol keys, `[]`/`[]=`, dynamic accessors, `fields` (original column names, for request bodies), `fields_for_update` (same minus `id`). |
-| `Airtable::RecordSet` | `lib/airtable/record_set.rb` | One page of results. `SimpleDelegator` around the records array, plus the pagination `offset`. |
-| `Airtable::Error` | `lib/airtable/error.rb` | The one exception class. Carries `message`, `type`, `status_code`; maps status codes to airtable.js-style type names. |
-| `Airtable::RateLimiter` | `lib/airtable/rate_limiter.rb` | Process-global singleton. Sliding-window limiter, 5 req/s per base, keyed by base ID. Thread-safe. |
-| `Airtable::BatchResult` | `lib/airtable/batch_result.rb` | Accumulator for batch calls: `successes`, `failures` (record + error pairs), `created_record_ids`, `all_succeeded?`. |
-| `Airtable::Configuration` | `lib/airtable/configuration.rb` | Global config: `logger` and the `on_request` instrumentation callback. |
+| `AirtableClient` | `lib/airtable_client.rb` | Entry point. Holds the access token and timeout; `client.table(base_id, name)` builds `Table` instances. Nothing else. |
+| `AirtableClient::Resource` | `lib/airtable_client/resource.rb` | Base class for `Table`. Owns the HTTP machinery: persistent connection, request builders, retry loops, backoff, logging plumbing. |
+| `AirtableClient::Table` | `lib/airtable_client/table.rb` | The API surface: `records`/`select`/`all`/`find`, `create`/`update`/`update_record_fields`/`destroy`, the batch methods, `upsert`. Also response parsing, error checking, and per-request logging. |
+| `AirtableClient::Record` | `lib/airtable_client/record.rb` | A record: field storage with underscored-symbol keys, `[]`/`[]=`, dynamic accessors, `fields` (original column names, for request bodies), `fields_for_update` (same minus `id`). |
+| `AirtableClient::RecordSet` | `lib/airtable_client/record_set.rb` | One page of results. `SimpleDelegator` around the records array, plus the pagination `offset`. |
+| `AirtableClient::Error` | `lib/airtable_client/error.rb` | The one exception class. Carries `message`, `type`, `status_code`; maps status codes to airtable.js-style type names. |
+| `AirtableClient::RateLimiter` | `lib/airtable_client/rate_limiter.rb` | Process-global singleton. Sliding-window limiter, 5 req/s per base, keyed by base ID. Thread-safe. |
+| `AirtableClient::BatchResult` | `lib/airtable_client/batch_result.rb` | Accumulator for batch calls: `successes`, `failures` (record + error pairs), `created_record_ids`, `all_succeeded?`. |
+| `AirtableClient::Configuration` | `lib/airtable_client/configuration.rb` | Global config: `logger` and the `on_request` instrumentation callback. |
 
-Relationships: `Client` creates `Table`; `Table < Resource`. `Table` methods
+Relationships: `AirtableClient` creates `Table`; `Table < Resource`. `Table` methods
 return `Record`, `RecordSet`, or `BatchResult`, and raise `Error`. `Resource`
-consults the `RateLimiter` singleton and `Airtable.configuration` on every
+consults the `RateLimiter` singleton and `AirtableClient.configuration` on every
 request.
 
 ## The request pipeline
@@ -43,14 +43,14 @@ Every API call flows through `Resource#perform_request`:
 4. **Parse.** `Table#parse_response` JSON-parses the body; an empty body
    becomes `{}`; unparseable bodies raise `Error.from_response` immediately.
 5. **Error classification.** `Table#check_and_raise_error` raises
-   `Airtable::Error` when the parsed body contains an `error` hash (keeping
+   `AirtableClient::Error` when the parsed body contains an `error` hash (keeping
    Airtable's specific `type` if present, otherwise classifying by status
    code), and also on any >= 400 status that carried no error hash. Batch
    methods differ: they *catch* per-chunk errors into the `BatchResult`
    instead of letting one chunk's failure abort the rest.
 6. **Logging / instrumentation.** `Table#log_response` emits one info line
    per request (`[Airtable] 200 GET Contacts 41ms request=0b response=1234b`)
-   and invokes `Airtable.configuration.on_request` with the structured event
+   and invokes `AirtableClient.configuration.on_request` with the structured event
    hash. This runs before error raising, so failed requests are observed too.
 
 ## Design rationale
@@ -124,7 +124,7 @@ Honest limits — none are bugs, all are trade-offs that fit the current scale:
   rate-limit waits block the calling thread. In a threaded job processor
   that's a worker doing nothing for up to several seconds. There is no async
   or fiber-aware path.
-- **Batch chunk size is a process-global setting.** `Airtable.configuration.batch_size`
+- **Batch chunk size is a process-global setting.** `AirtableClient.configuration.batch_size`
   (default 10, Airtable's long-documented per-request cap) applies to every
   table in the process; there is no per-table or per-call override.
 - **The base URI is hardcoded.** `Resource::BASE_URI` is

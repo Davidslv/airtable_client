@@ -1,4 +1,4 @@
-module Airtable
+class AirtableClient
 
   # One page of query results: the records plus the pagination offset for
   # the next page. Delegates array behaviour to {#records}, so it can be

@@ -1,4 +1,4 @@
-require 'airtable'
+require 'airtable_client'
 require 'webmock/minitest'
 require 'minitest/pride'
 require 'minitest/autorun'

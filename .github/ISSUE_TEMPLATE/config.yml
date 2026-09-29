@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security reports
-    url: https://github.com/Davidslv/airtable-client/security/advisories/new
+    url: https://github.com/Davidslv/airtable_client/security/advisories/new
     about: Report a vulnerability privately — do not open a public issue.
   - name: Questions/help
-    url: https://github.com/Davidslv/airtable-client/blob/main/SUPPORT.md
-    about: See SUPPORT.md for how to get help with airtable-client.
+    url: https://github.com/Davidslv/airtable_client/blob/main/SUPPORT.md
+    about: See SUPPORT.md for how to get help with airtable_client.

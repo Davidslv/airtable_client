@@ -1,4 +1,4 @@
-module Airtable
+class AirtableClient
   # The outcome of a batch operation ({Table#create_batch},
   # {Table#update_batch}, {Table#destroy_batch}, {Table#upsert}).
   #

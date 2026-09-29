@@ -1,19 +1,19 @@
 require 'test_helper'
 require 'logger'
 
-describe Airtable::Configuration do
+describe AirtableClient::Configuration do
   before do
-    Airtable.reset_configuration!
-    @table = Airtable::Client.new("api_key").table("appkey", "Test Table")
+    AirtableClient.reset_configuration!
+    @table = AirtableClient.new("api_key").table("appkey", "Test Table")
   end
 
   after do
-    Airtable.reset_configuration!
+    AirtableClient.reset_configuration!
   end
 
   it "routes log lines to a configured logger instead of $stderr" do
     log_output = StringIO.new
-    Airtable.configure { |config| config.logger = Logger.new(log_output) }
+    AirtableClient.configure { |config| config.logger = Logger.new(log_output) }
 
     stub_airtable_response! "https://api.airtable.com/v0/appkey/Test%20Table",
       { "records" => [] }
@@ -48,23 +48,23 @@ describe Airtable::Configuration do
   end
 
   it "defaults batch_size to 10" do
-    assert_equal 10, Airtable.configuration.batch_size
+    assert_equal 10, AirtableClient.configuration.batch_size
   end
 
   it "rejects a non-positive or non-integer batch_size" do
-    assert_raises(ArgumentError) { Airtable.configuration.batch_size = 0 }
-    assert_raises(ArgumentError) { Airtable.configuration.batch_size = -1 }
-    assert_raises(ArgumentError) { Airtable.configuration.batch_size = "5" }
-    assert_raises(ArgumentError) { Airtable.configuration.batch_size = 2.5 }
+    assert_raises(ArgumentError) { AirtableClient.configuration.batch_size = 0 }
+    assert_raises(ArgumentError) { AirtableClient.configuration.batch_size = -1 }
+    assert_raises(ArgumentError) { AirtableClient.configuration.batch_size = "5" }
+    assert_raises(ArgumentError) { AirtableClient.configuration.batch_size = 2.5 }
   end
 
   it "chunks batch operations by the configured batch_size" do
-    Airtable.configure { |config| config.batch_size = 2 }
+    AirtableClient.configure { |config| config.batch_size = 2 }
 
     stub_airtable_response! "https://api.airtable.com/v0/appkey/Test%20Table",
       { "records" => [] }, :post
 
-    records = 5.times.map { |i| Airtable::Record.new(name: "Record #{i}") }
+    records = 5.times.map { |i| AirtableClient::Record.new(name: "Record #{i}") }
     capture_io { @table.create_batch(records) }
 
     assert_requested(:post, "https://api.airtable.com/v0/appkey/Test%20Table", times: 3)
@@ -72,7 +72,7 @@ describe Airtable::Configuration do
 
   it "invokes on_request with the request event" do
     events = []
-    Airtable.configure { |config| config.on_request = ->(event) { events << event } }
+    AirtableClient.configure { |config| config.on_request = ->(event) { events << event } }
 
     stub_airtable_response! "https://api.airtable.com/v0/appkey/Test%20Table",
       { "records" => [] }
@@ -90,13 +90,13 @@ describe Airtable::Configuration do
 
   it "includes error details in the on_request event" do
     events = []
-    Airtable.configure { |config| config.on_request = ->(event) { events << event } }
+    AirtableClient.configure { |config| config.on_request = ->(event) { events << event } }
 
     stub_airtable_response! "https://api.airtable.com/v0/appkey/Test%20Table",
       { "error" => { "type" => "NOT_FOUND", "message" => "Route not found" } }, :get, 404
 
     capture_io do
-      assert_raises(Airtable::Error) { @table.records }
+      assert_raises(AirtableClient::Error) { @table.records }
     end
 
     assert_equal 'NOT_FOUND', events.first[:error_type]

@@ -1,6 +1,6 @@
-# airtable-client
+# airtable_client
 
-[![CI](https://github.com/Davidslv/airtable-client/actions/workflows/ci.yml/badge.svg)](https://github.com/Davidslv/airtable-client/actions/workflows/ci.yml)
+[![CI](https://github.com/Davidslv/airtable_client/actions/workflows/ci.yml/badge.svg)](https://github.com/Davidslv/airtable_client/actions/workflows/ci.yml)
 
 A resilient Ruby client for the [Airtable Web API](https://airtable.com/developers/web/api/introduction) with **zero runtime dependencies**.
 
@@ -9,10 +9,10 @@ Built on the Ruby standard library (`Net::HTTP`), with the operational behaviour
 - **Persistent connections** — each table keeps a keep-alive connection, reconnecting transparently when it drops
 - **Client-side rate limiting** — a thread-safe sliding-window limiter holds you under Airtable's 5 requests/second/base cap instead of bouncing off 429s
 - **Automatic retries** — HTTP 429/503 responses retry up to 3 times with exponential backoff and full jitter
-- **Error classification** — every API error raises `Airtable::Error` with a `type` (matching [airtable.js](https://github.com/Airtable/airtable.js) naming) and `status_code`
+- **Error classification** — every API error raises `AirtableClient::Error` with a `type` (matching [airtable.js](https://github.com/Airtable/airtable.js) naming) and `status_code`
 - **Batch operations** — create/update/delete in bulk with automatic chunking (configurable, default 10 per request) and per-record partial-failure reporting
 - **Upsert** — find-or-create in one call via Airtable's `performUpsert`
-- **Pluggable observability** — bring your own logger and metrics via `Airtable.configure`
+- **Pluggable observability** — bring your own logger and metrics via `AirtableClient.configure`
 
 ## Contents
 
@@ -30,26 +30,34 @@ Built on the Ruby standard library (`Net::HTTP`), with the operational behaviour
 
 ## Installation
 
-`airtable-client` is not published to RubyGems yet. Install it from GitHub:
+`airtable_client` is not published to RubyGems yet. Install it from GitHub:
 
 ```ruby
-gem 'airtable-client', git: 'https://github.com/Davidslv/airtable-client'
+gem 'airtable_client', git: 'https://github.com/Davidslv/airtable_client'
 ```
 
 Requires Ruby 3.1+.
 
-If you are moving from the old `airtable` gem, remove it first. Both gems
-provide `require 'airtable'` and the `Airtable` namespace, so only one can be
-installed at a time.
+### Moving from the `airtable` gem
+
+`airtable_client` uses its own namespace, so it does not conflict with the old
+`airtable` gem. Table and record methods keep their names. Change the entry
+points:
+
+| `airtable` gem | `airtable_client` |
+| --- | --- |
+| `require 'airtable'` | `require 'airtable_client'` |
+| `Airtable::Client.new(token)` | `AirtableClient.new(token)` |
+| `Airtable::Error` | `AirtableClient::Error` |
 
 ## Authentication
 
 Create a [personal access token](https://airtable.com/create/tokens) with the scopes you need (typically `data.records:read` and `data.records:write`) and access to your base. Keep it out of source control — read it from the environment:
 
 ```ruby
-require 'airtable'
+require 'airtable_client'
 
-client = Airtable::Client.new(ENV.fetch('AIRTABLE_ACCESS_TOKEN'))
+client = AirtableClient.new(ENV.fetch('AIRTABLE_ACCESS_TOKEN'))
 table  = client.table('appXXXXXXXXXXXXXX', 'Table Name')
 ```
 
@@ -79,7 +87,7 @@ record = table.find('rec02sKGVIzU65eV2')
 When interpolating user input into a formula, escape it:
 
 ```ruby
-formula = "{Email} = #{Airtable.escape_formula_value(user_email)}"
+formula = "{Email} = #{AirtableClient.escape_formula_value(user_email)}"
 table.select(formula: formula)
 ```
 
@@ -87,7 +95,7 @@ table.select(formula: formula)
 
 ```ruby
 # Create
-record = Airtable::Record.new(name: 'Sarah Jaine', email: 'sarah@jaine.com')
+record = AirtableClient::Record.new(name: 'Sarah Jaine', email: 'sarah@jaine.com')
 table.create(record)
 record.id  # => "rec03sKOVIzU65eV4"
 
@@ -104,14 +112,14 @@ table.destroy('rec03sKOVIzU65eV4')
 
 ## Batch operations
 
-Batch methods chunk into groups of `Airtable.configuration.batch_size` — default 10, Airtable's long-documented per-request maximum — and return an `Airtable::BatchResult` instead of raising on partial failure:
+Batch methods chunk into groups of `AirtableClient.configuration.batch_size` — default 10, Airtable's long-documented per-request maximum — and return an `AirtableClient::BatchResult` instead of raising on partial failure:
 
 ```ruby
-records = names.map { |n| Airtable::Record.new(name: n) }
+records = names.map { |n| AirtableClient::Record.new(name: n) }
 result  = table.create_batch(records)
 
-result.successes  # => [Airtable::Record, ...]
-result.failures   # => [[record, Airtable::Error], ...]
+result.successes  # => [AirtableClient::Record, ...]
+result.failures   # => [[record, AirtableClient::Error], ...]
 
 table.update_batch(records)      # PATCH, records need ids
 table.destroy_batch(record_ids)  # by id
@@ -126,12 +134,12 @@ result.created_record_ids  # ids that were newly created rather than updated
 
 ## Error handling
 
-API failures raise `Airtable::Error`:
+API failures raise `AirtableClient::Error`:
 
 ```ruby
 begin
   table.find('recDoesNotExist')
-rescue Airtable::Error => e
+rescue AirtableClient::Error => e
   e.type         # => "NOT_FOUND" (Airtable's type when given, else classified from the status)
   e.status_code  # => 404
   e.message      # => "Record not found"
@@ -143,7 +151,7 @@ Types follow airtable.js: `AUTHENTICATION_REQUIRED` (401), `NOT_AUTHORIZED` (403
 ## Configuration
 
 ```ruby
-Airtable.configure do |config|
+AirtableClient.configure do |config|
   # Anything responding to debug/info/warn. Without one, info/warn lines
   # go to $stderr and debug (connection lifecycle) is suppressed.
   config.logger = Logger.new($stdout)
@@ -164,15 +172,15 @@ end
 
 ## Thread safety
 
-- `Airtable::Table` holds a persistent connection and is **not** thread-safe — give each thread its own instance.
+- `AirtableClient::Table` holds a persistent connection and is **not** thread-safe — give each thread its own instance.
 - The rate limiter is process-global, thread-safe, and shared across all tables keyed by base, so concurrent threads collectively respect the 5 rps/base limit.
 
 ## Staying in sync with the Airtable API
 
 Two weekly scheduled workflows guard against silent drift between this gem and the live API:
 
-- **Contract drift** re-extracts Airtable's published OpenAPI contract (`ruby tools/extract_api_contract.rb`) and compares it to the committed snapshot in `docs/api/.contract/`. Divergence opens an [`api-drift` issue](https://github.com/Davidslv/airtable-client/issues?q=label%3Aapi-drift) containing the diff.
-- **Live smoke** (`bundle exec rake smoke`) runs a real record round-trip — create, find, update, batch, upsert, delete — against a dedicated throwaway base. Failure opens a [`smoke-failure` issue](https://github.com/Davidslv/airtable-client/issues?q=label%3Asmoke-failure). It is credential-gated and never runs on pull requests.
+- **Contract drift** re-extracts Airtable's published OpenAPI contract (`ruby tools/extract_api_contract.rb`) and compares it to the committed snapshot in `docs/api/.contract/`. Divergence opens an [`api-drift` issue](https://github.com/Davidslv/airtable_client/issues?q=label%3Aapi-drift) containing the diff.
+- **Live smoke** (`bundle exec rake smoke`) runs a real record round-trip — create, find, update, batch, upsert, delete — against a dedicated throwaway base. Failure opens a [`smoke-failure` issue](https://github.com/Davidslv/airtable_client/issues?q=label%3Asmoke-failure). It is credential-gated and never runs on pull requests.
 
 Green silence on Monday mornings means the documented contract is unchanged and the gem still works against the real thing.
 

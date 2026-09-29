@@ -6,19 +6,19 @@ doesn't work, that's a bug worth reporting.
 
 ## Install
 
-`airtable-client` is not published to RubyGems yet. In a Gemfile:
+`airtable_client` is not published to RubyGems yet. In a Gemfile:
 
 ```ruby
-gem 'airtable-client', git: 'https://github.com/Davidslv/airtable-client'
+gem 'airtable_client', git: 'https://github.com/Davidslv/airtable_client'
 ```
 
-Remove the old `airtable` gem first if you have it. Both gems provide
-`require 'airtable'`.
+Moving from the old `airtable` gem? See the migration table in the
+[README](../README.md#moving-from-the-airtable-gem).
 
 Then:
 
 ```ruby
-require 'airtable'
+require 'airtable_client'
 ```
 
 The gem has zero runtime dependencies and supports Ruby 3.1 and later.
@@ -42,7 +42,7 @@ token = ENV.fetch('AIRTABLE_ACCESS_TOKEN')
 ## First client and table
 
 ```ruby
-client = Airtable::Client.new(token)
+client = AirtableClient.new(token)
 table  = client.table('appXXXXXXXXXXXXXX', 'Contacts')
 ```
 
@@ -54,7 +54,7 @@ it appears in Airtable.
 applied to connection open, read, and write:
 
 ```ruby
-client = Airtable::Client.new(token, timeout: 10)
+client = AirtableClient.new(token, timeout: 10)
 ```
 
 A `Table` holds its own persistent HTTP connection. Reuse one table object
@@ -67,13 +67,13 @@ for many calls; do not share one instance across threads (see
 
 ```ruby
 page = table.records(limit: 50, sort: ['Name', :asc])
-page.records  # => [Airtable::Record, ...]
+page.records  # => [AirtableClient::Record, ...]
 page.offset   # => "itrXXX..." pagination token, or nil on the last page
 
 next_page = table.records(limit: 50, offset: page.offset)
 ```
 
-`records` returns an `Airtable::RecordSet`, which delegates to its array of
+`records` returns an `AirtableClient::RecordSet`, which delegates to its array of
 records — you can call `each`, `map`, `first`, and so on directly on it.
 Supported options: `limit:`, `offset:`, `sort: [field, direction]`,
 `fields: [...]`, `view:`.
@@ -85,7 +85,7 @@ contacts = table.all                      # follows offsets until done
 contacts = table.all(sort: ['Name', :desc])
 ```
 
-`all` returns a plain array of `Airtable::Record` objects.
+`all` returns a plain array of `AirtableClient::Record` objects.
 
 ### Filtered queries: `select`
 
@@ -115,11 +115,11 @@ record.name     # underscored accessor for the same field
 ### Escaping user input in formulas
 
 Never interpolate raw user input into a formula. Use
-`Airtable.escape_formula_value`, which escapes backslashes and single quotes
+`AirtableClient.escape_formula_value`, which escapes backslashes and single quotes
 and wraps the value in single quotes:
 
 ```ruby
-formula = "{Email} = #{Airtable.escape_formula_value(params[:email])}"
+formula = "{Email} = #{AirtableClient.escape_formula_value(params[:email])}"
 table.select(formula: formula)
 ```
 
@@ -128,7 +128,7 @@ table.select(formula: formula)
 ### Create
 
 ```ruby
-record = Airtable::Record.new('Name' => 'Ada Lovelace', 'Email' => 'ada@example.com')
+record = AirtableClient::Record.new('Name' => 'Ada Lovelace', 'Email' => 'ada@example.com')
 table.create(record)
 record.id  # populated from the API response
 ```
@@ -154,7 +154,7 @@ updated = table.update_record_fields('recXXXXXXXXXXXXXX', 'Name' => 'Ada King')
 ```
 
 `update_record_fields` issues a `PATCH` — only the named fields change. It
-returns a new `Airtable::Record` built from the response.
+returns a new `AirtableClient::Record` built from the response.
 
 ### Destroy
 
@@ -164,19 +164,19 @@ table.destroy('recXXXXXXXXXXXXXX')
 
 ## Batch operations
 
-The batch methods chunk requests automatically — `Airtable.configuration.batch_size`
+The batch methods chunk requests automatically — `AirtableClient.configuration.batch_size`
 records per request (default 10, Airtable's long-documented per-request
 maximum) — so you can pass any number of records. Each
-returns an `Airtable::BatchResult` rather than raising on partial failure —
+returns an `AirtableClient::BatchResult` rather than raising on partial failure —
 one bad chunk doesn't lose the rest.
 
 ```ruby
-records = names.map { |n| Airtable::Record.new('Name' => n) }
+records = names.map { |n| AirtableClient::Record.new('Name' => n) }
 result  = table.create_batch(records)
 
 result.all_succeeded?  # => true / false
-result.successes       # => [Airtable::Record, ...] created records
-result.failures        # => [{ record: <input>, error: Airtable::Error }, ...]
+result.successes       # => [AirtableClient::Record, ...] created records
+result.failures        # => [{ record: <input>, error: AirtableClient::Error }, ...]
 ```
 
 ```ruby
@@ -192,7 +192,7 @@ table.destroy_batch(['recAAA...', 'recBBB...'])
 Find-or-create in one call, keyed on the field(s) you choose:
 
 ```ruby
-records = [Airtable::Record.new('Email' => 'ada@example.com', 'Name' => 'Ada')]
+records = [AirtableClient::Record.new('Email' => 'ada@example.com', 'Name' => 'Ada')]
 result  = table.upsert(records, fields_to_merge_on: ['Email'])
 
 result.successes           # all records, created or updated
@@ -205,7 +205,7 @@ result.failures            # per-record failures, as with the other batch method
 Optional, global:
 
 ```ruby
-Airtable.configure do |config|
+AirtableClient.configure do |config|
   config.logger     = Rails.logger
   config.on_request = ->(event) { StatsD.increment('airtable.request', tags: event) }
 end
@@ -227,14 +227,14 @@ You mostly don't have to think about these:
   so bursts queue instead of triggering 429s.
 - 429 and 503 responses are retried automatically (up to 3 attempts, with
   exponential backoff and jitter).
-- Everything else raises `Airtable::Error`, which carries `message`, `type`
+- Everything else raises `AirtableClient::Error`, which carries `message`, `type`
   (Airtable's error type, e.g. `UNKNOWN_COLUMN_NAME`, or a status-code-derived
   type like `NOT_AUTHORIZED`), and `status_code`.
 
 ```ruby
 begin
   table.create(record)
-rescue Airtable::Error => e
+rescue AirtableClient::Error => e
   e.type         # => "INVALID_REQUEST"
   e.status_code  # => 422
   e.message

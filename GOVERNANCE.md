@@ -2,7 +2,7 @@
 
 ## Current model: solo maintainer (BDFL)
 
-airtable-client has a single maintainer, David Silva
+airtable_client has a single maintainer, David Silva
 ([@Davidslv](https://github.com/Davidslv)), who acts as benevolent dictator:
 he makes all final decisions about the project — features, releases, API
 design, and what gets merged.

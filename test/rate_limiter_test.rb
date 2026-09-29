@@ -1,13 +1,13 @@
 require 'test_helper'
 
-describe Airtable::RateLimiter do
+describe AirtableClient::RateLimiter do
   before do
-    Airtable::RateLimiter.reset!
+    AirtableClient::RateLimiter.reset!
   end
 
   describe "within limit" do
     it "should allow requests up to the max without delay" do
-      limiter = Airtable::RateLimiter.new(max_requests: 5, window_seconds: 1.0)
+      limiter = AirtableClient::RateLimiter.new(max_requests: 5, window_seconds: 1.0)
       start = Process.clock_gettime(Process::CLOCK_MONOTONIC)
       5.times { limiter.wait!("appBase1") }
       elapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - start
@@ -17,7 +17,7 @@ describe Airtable::RateLimiter do
 
   describe "exceeding limit" do
     it "should delay the request that exceeds the limit" do
-      limiter = Airtable::RateLimiter.new(max_requests: 3, window_seconds: 0.5)
+      limiter = AirtableClient::RateLimiter.new(max_requests: 3, window_seconds: 0.5)
       start = Process.clock_gettime(Process::CLOCK_MONOTONIC)
       4.times { limiter.wait!("appBase1") }
       elapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - start
@@ -27,7 +27,7 @@ describe Airtable::RateLimiter do
 
   describe "independent bases" do
     it "should not throttle different bases against each other" do
-      limiter = Airtable::RateLimiter.new(max_requests: 3, window_seconds: 1.0)
+      limiter = AirtableClient::RateLimiter.new(max_requests: 3, window_seconds: 1.0)
       start = Process.clock_gettime(Process::CLOCK_MONOTONIC)
       3.times { limiter.wait!("appBase1") }
       3.times { limiter.wait!("appBase2") }
@@ -40,7 +40,7 @@ describe Airtable::RateLimiter do
     it "should allow requests after the window slides" do
       time = 0.0
       clock = -> { time }
-      limiter = Airtable::RateLimiter.new(max_requests: 3, window_seconds: 1.0, clock: clock)
+      limiter = AirtableClient::RateLimiter.new(max_requests: 3, window_seconds: 1.0, clock: clock)
 
       # Fill the window
       3.times { limiter.wait!("appBase1") }
@@ -58,28 +58,28 @@ describe Airtable::RateLimiter do
 
   describe "singleton" do
     it "should return the same instance" do
-      a = Airtable::RateLimiter.instance
-      b = Airtable::RateLimiter.instance
+      a = AirtableClient::RateLimiter.instance
+      b = AirtableClient::RateLimiter.instance
       assert_same a, b
     end
 
     it "should allow replacing the instance" do
-      custom = Airtable::RateLimiter.new(max_requests: 10)
-      Airtable::RateLimiter.instance = custom
-      assert_same custom, Airtable::RateLimiter.instance
+      custom = AirtableClient::RateLimiter.new(max_requests: 10)
+      AirtableClient::RateLimiter.instance = custom
+      assert_same custom, AirtableClient::RateLimiter.instance
     end
 
     it "should reset to a new instance" do
-      original = Airtable::RateLimiter.instance
-      Airtable::RateLimiter.reset!
-      replacement = Airtable::RateLimiter.instance
+      original = AirtableClient::RateLimiter.instance
+      AirtableClient::RateLimiter.reset!
+      replacement = AirtableClient::RateLimiter.instance
       refute_same original, replacement
     end
   end
 
   describe "thread safety" do
     it "should handle concurrent access without errors" do
-      limiter = Airtable::RateLimiter.new(max_requests: 5, window_seconds: 0.5)
+      limiter = AirtableClient::RateLimiter.new(max_requests: 5, window_seconds: 0.5)
       errors = []
       threads = 5.times.map do
         Thread.new do
@@ -93,7 +93,7 @@ describe Airtable::RateLimiter do
     end
 
     it "should enforce the rate limit across threads" do
-      limiter = Airtable::RateLimiter.new(max_requests: 5, window_seconds: 0.5)
+      limiter = AirtableClient::RateLimiter.new(max_requests: 5, window_seconds: 0.5)
       start = Process.clock_gettime(Process::CLOCK_MONOTONIC)
       threads = 3.times.map do
         Thread.new do

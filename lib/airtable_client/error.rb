@@ -1,5 +1,5 @@
 
-module Airtable
+class AirtableClient
   # Raised for every Airtable API error. Carries the Airtable error type and
   # the HTTP status, so callers can branch on the failure mode.
   #
@@ -9,7 +9,7 @@ module Airtable
   # @example
   #   begin
   #     table.find('recMissing')
-  #   rescue Airtable::Error => e
+  #   rescue AirtableClient::Error => e
   #     e.type         # => "NOT_FOUND"
   #     e.status_code  # => 404
   #   end

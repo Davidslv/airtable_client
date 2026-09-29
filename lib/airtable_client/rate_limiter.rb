@@ -1,4 +1,4 @@
-module Airtable
+class AirtableClient
   # Thread-safe sliding window rate limiter.
   #
   # Airtable enforces a limit of 5 requests per second per base. This limiter

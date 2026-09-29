@@ -1,7 +1,7 @@
-module Airtable
+class AirtableClient
 
   # A table in an Airtable base: querying, single-record CRUD, and batch
-  # operations. Obtain instances via {Client#table}.
+  # operations. Obtain instances via {AirtableClient#table}.
   #
   # Each Table holds its own persistent HTTP connection (opened lazily), so
   # instances are cheap to create and efficient to reuse — but they must not
@@ -67,7 +67,7 @@ module Airtable
     #   raw query parameters
     # @option options [String] :formula an Airtable formula, sent as
     #   +filterByFormula+ — escape user input with
-    #   {Airtable.escape_formula_value}
+    #   {AirtableClient.escape_formula_value}
     # @option options [Array(String, Symbol)] :sort field name and direction
     # @option options [Integer] :limit maximum records, sent as +maxRecords+
     # @option options [Array<String>] :fields only return these fields
@@ -123,7 +123,7 @@ module Airtable
     #   id and any server-computed fields
     # @raise [Error] when the API returns an error
     # @example
-    #   record = Airtable::Record.new('Name' => 'Sarah Jaine')
+    #   record = AirtableClient::Record.new('Name' => 'Sarah Jaine')
     #   table.create(record)
     #   record.id # => "rec03sKOVIzU65eV4"
     def create(record)
@@ -297,7 +297,7 @@ module Airtable
     protected
 
     def batch_size
-      Airtable.configuration.batch_size
+      AirtableClient.configuration.batch_size
     end
 
     def check_and_raise_error(result, status_code: nil)
@@ -329,7 +329,7 @@ module Airtable
 
       emit_log(:info, log_line)
 
-      Airtable.configuration.on_request&.call({
+      AirtableClient.configuration.on_request&.call({
         status_code: status_code,
         table: worksheet_name,
         http_method: http_method,
@@ -384,7 +384,7 @@ module Airtable
           else
             chunk.each { |r| batch_result.add_failure(r, Error.new({ 'type' => 'UNEXPECTED_RESPONSE', 'message' => 'Response contained no records or error' })) }
           end
-        rescue Airtable::Error => e
+        rescue AirtableClient::Error => e
           chunk.each { |r| batch_result.add_failure(r, e) }
         end
       end

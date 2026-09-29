@@ -1,3 +1,3 @@
-module Airtable
+class AirtableClient
   VERSION = "0.1.0"
 end

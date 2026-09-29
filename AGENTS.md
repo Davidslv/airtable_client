@@ -38,8 +38,8 @@ the live Airtable API and must stay that way.
   metaprogramming beyond what already exists (`Record`'s dynamic accessors
   are the current ceiling). No DSLs, no monkey-patching, no `method_missing`
   in new code.
-- **Errors:** raise `Airtable::Error`; keep type names aligned with the
-  airtable.js mapping in `Airtable::Error::STATUS_CODE_ERROR_TYPES`.
+- **Errors:** raise `AirtableClient::Error`; keep type names aligned with the
+  airtable.js mapping in `AirtableClient::Error::STATUS_CODE_ERROR_TYPES`.
 - **Docs:** if you change public behaviour, update `README.md` and
   `docs/getting-started.md` in the same change; if you change internals in a
   way that invalidates `docs/architecture.md`, fix that too.
@@ -48,14 +48,13 @@ the live Airtable API and must stay that way.
 
 ```
 lib/
-  airtable.rb              # requires + Airtable.escape_formula_value
-  airtable/
-    client.rb              # entry point; builds Table instances
+  airtable_client.rb       # AirtableClient: entry point, builds Table instances; requires
+  airtable_client/
     resource.rb            # HTTP machinery: connection, retries, backoff, request builders
     table.rb               # public API surface: read/write/batch/upsert
     record.rb              # record object, field key mapping
     record_set.rb          # one page of results + pagination offset
-    error.rb               # Airtable::Error + status-code type mapping
+    error.rb               # AirtableClient::Error + status-code type mapping
     rate_limiter.rb        # process-global 5 req/s/base sliding window
     batch_result.rb        # successes/failures accumulator for batch calls
     configuration.rb       # logger + on_request hook
@@ -65,7 +64,7 @@ docs/
   getting-started.md       # newcomer guide
   architecture.md          # internals, rationale, thread-safety, known limits
   api/                     # extracted Airtable Web API reference (see hard rule 3)
-airtable-client.gemspec
+airtable_client.gemspec
 llms.txt                   # curated doc index for LLM consumers
 ```
 

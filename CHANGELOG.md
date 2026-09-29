@@ -7,11 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-Planned as 0.1.0, the first release under the `airtable-client` name. Not yet
+Planned as 0.1.0, the first release under the `airtable_client` name. Not yet
 published to RubyGems. This gem is a fork of
 [nesquena/airtable-ruby](https://github.com/nesquena/airtable-ruby), heavily
-reworked. The `Airtable` namespace and `require 'airtable'` entry point are
-retained (a `lib/airtable-client.rb` shim also exists).
+reworked.
 
 ### Added
 
@@ -26,18 +25,23 @@ retained (a `lib/airtable-client.rb` shim also exists).
 - Automatic retry on HTTP 429 and 503 with exponential backoff and full jitter
   (maximum 3 attempts).
 - Automatic reconnect on dropped connections.
-- Error classification via `Airtable::Error`, exposing `type` and
+- Error classification via `AirtableClient::Error`, exposing `type` and
   `status_code`, with type names matching airtable.js status-code types.
 - Batch create, update, and delete with automatic chunking (configurable
   via `batch_size`, default 10) and
   `BatchResult` partial-failure reporting.
 - Upsert support via `performUpsert`.
-- Formula-value escaping helper: `Airtable.escape_formula_value`.
-- Pluggable configuration via `Airtable.configure`: a logger and an
+- Formula-value escaping helper: `AirtableClient.escape_formula_value`.
+- Pluggable configuration via `AirtableClient.configure`: a logger and an
   `on_request` instrumentation callback.
 
 ### Changed
 
+- Namespace renamed from `Airtable` to `AirtableClient`, and the gem from
+  `airtable` to `airtable_client`. `AirtableClient.new(token)` replaces
+  `Airtable::Client.new(token)`; nested classes move with it
+  (`AirtableClient::Table`, `AirtableClient::Error`). The gem no longer
+  conflicts with the `airtable` gem.
 - HTTP transport replaced: HTTParty removed in favour of Ruby's built-in
   `Net::HTTP`, with persistent connections.
 - The gem now has zero runtime dependencies and requires Ruby >= 3.1 (tested
@@ -48,4 +52,4 @@ retained (a `lib/airtable-client.rb` shim also exists).
 - ActiveSupport runtime dependency.
 - NewRelic and Rails coupling.
 
-[unreleased]: https://github.com/Davidslv/airtable-client/commits/main
+[unreleased]: https://github.com/Davidslv/airtable_client/commits/main

@@ -4,7 +4,7 @@ Task-oriented recipes for things the [getting started guide](getting-started.md)
 doesn't cover. Each one is grounded in the gem's actual source and test suite.
 
 - [Using the gem in Rails and Sidekiq](#using-the-gem-in-rails-and-sidekiq)
-- [Testing your application against airtable-client](#testing-your-application-against-airtable-client)
+- [Testing your application against airtable_client](#testing-your-application-against-airtable_client)
 - [Paginating large tables](#paginating-large-tables)
 - [Handling partial batch failures](#handling-partial-batch-failures)
 
@@ -12,11 +12,11 @@ doesn't cover. Each one is grounded in the gem's actual source and test suite.
 
 ### Configuration goes in an initializer
 
-`Airtable.configure` sets process-global state, so run it once at boot:
+`AirtableClient.configure` sets process-global state, so run it once at boot:
 
 ```ruby
 # config/initializers/airtable.rb
-Airtable.configure do |config|
+AirtableClient.configure do |config|
   config.logger = Rails.logger
 
   # Optional: wire request metrics to whatever you use. The event hash is
@@ -60,7 +60,7 @@ class SyncContactJob
   include Sidekiq::Job
 
   def perform(record_id, fields)
-    table = Airtable::Client.new(token).table('appXXXXXXXXXXXXXX', 'Contacts')
+    table = AirtableClient.new(token).table('appXXXXXXXXXXXXXX', 'Contacts')
     table.update_record_fields(record_id, fields)
   end
 
@@ -76,11 +76,11 @@ end
 
 ```ruby
 # BAD — one connection shared by every Sidekiq thread
-CONTACTS = Airtable::Client.new(token).table('appXXX', 'Contacts')
+CONTACTS = AirtableClient.new(token).table('appXXX', 'Contacts')
 
 # BAD for the same reason
 def self.table
-  @table ||= Airtable::Client.new(token).table('appXXX', 'Contacts')
+  @table ||= AirtableClient.new(token).table('appXXX', 'Contacts')
 end
 ```
 
@@ -88,7 +88,7 @@ Sidekiq runs jobs on many threads in one process; a shared `Net::HTTP`
 connection will corrupt in-flight requests.
 
 **The rate limiter is already shared — don't add your own.**
-`Airtable::RateLimiter` is a process-global, thread-safe singleton keyed by
+`AirtableClient::RateLimiter` is a process-global, thread-safe singleton keyed by
 base ID. Ten concurrent jobs hitting the same base collectively respect
 Airtable's 5 requests/second/base limit; you don't need to serialise jobs
 yourself.
@@ -101,7 +101,7 @@ against one base will keep threads occupied mostly waiting — consider a
 dedicated low-concurrency queue for heavy Airtable work rather than letting
 it starve your default queue.
 
-## Testing your application against airtable-client
+## Testing your application against airtable_client
 
 The gem's own suite tests through [WebMock](https://github.com/bblimke/webmock),
 and your application tests can use exactly the same patterns. The gem talks
@@ -159,17 +159,17 @@ stub_request(:get, base_url)
   )
 ```
 
-With the error stub in place, the gem raises `Airtable::Error` and your test
+With the error stub in place, the gem raises `AirtableClient::Error` and your test
 can assert on `e.type` and `e.status_code`.
 
 ### Asserting request counts
 
 Useful for verifying batch chunking — the gem sends
-`Airtable.configuration.batch_size` records per request (default 10), so 15
+`AirtableClient.configuration.batch_size` records per request (default 10), so 15
 records means 2 requests:
 
 ```ruby
-records = 15.times.map { |i| Airtable::Record.new('Name' => "Record #{i}") }
+records = 15.times.map { |i| AirtableClient::Record.new('Name' => "Record #{i}") }
 table.create_batch(records)
 
 assert_requested(:post, base_url, times: 2)
@@ -183,12 +183,12 @@ generous limiter and reset it afterwards.
 
 ```ruby
 before do
-  Airtable::RateLimiter.instance =
-    Airtable::RateLimiter.new(max_requests: 1000, window_seconds: 1.0)
+  AirtableClient::RateLimiter.instance =
+    AirtableClient::RateLimiter.new(max_requests: 1000, window_seconds: 1.0)
 end
 
 after do
-  Airtable::RateLimiter.reset!
+  AirtableClient::RateLimiter.reset!
 end
 ```
 
@@ -207,7 +207,7 @@ Stubs match regardless of the `Authorization` header, so any placeholder
 string works:
 
 ```ruby
-table = Airtable::Client.new('test-token').table('appXXV84Qu', 'Test Table')
+table = AirtableClient.new('test-token').table('appXXV84Qu', 'Test Table')
 ```
 
 A real personal access token in test code is a credential leak waiting to be
@@ -229,7 +229,7 @@ workers.
 
 ### Manual pagination with `records` and `offset`
 
-`records` returns an `Airtable::RecordSet` carrying an `offset` token for
+`records` returns an `AirtableClient::RecordSet` carrying an `offset` token for
 the next page (`nil` on the last page). Loop, process, and discard each page:
 
 ```ruby
@@ -273,24 +273,24 @@ less rate-limiter waiting, less memory.
 ### BatchResult anatomy
 
 `create_batch`, `update_batch`, `destroy_batch`, and `upsert` never raise on
-partial failure. They return an `Airtable::BatchResult`:
+partial failure. They return an `AirtableClient::BatchResult`:
 
 ```ruby
 result = table.create_batch(records)
 
 result.all_succeeded?      # => true when failures is empty
-result.successes           # => [Airtable::Record, ...] from the API responses
-result.failures            # => [{ record: <input>, error: Airtable::Error }, ...]
+result.successes           # => [AirtableClient::Record, ...] from the API responses
+result.failures            # => [{ record: <input>, error: AirtableClient::Error }, ...]
 result.created_record_ids  # => populated by upsert: IDs of newly created records
 ```
 
 Each failure hash pairs the **input you passed** (`record:` — a `Record`
 object, or a record ID string for `destroy_batch`) with the
-`Airtable::Error` that felled it, so you always know exactly what to
+`AirtableClient::Error` that felled it, so you always know exactly what to
 re-submit.
 
 One important property: records are sent in chunks of
-`Airtable.configuration.batch_size` (default 10), and an API error marks the
+`AirtableClient.configuration.batch_size` (default 10), and an API error marks the
 **whole chunk** as failed — Airtable rejects the request, not individual
 rows. The upside is that retrying `failures` re-sends at most chunk-sized
 groups, never the records that already succeeded.

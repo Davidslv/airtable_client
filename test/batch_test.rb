@@ -6,16 +6,16 @@ describe "batch operations" do
     @app_key = "appXXV84Qu"
     @sheet_name = "Test"
     @base_url = "https://api.airtable.com/v0/#{@app_key}/#{@sheet_name}"
-    Airtable::RateLimiter.instance = Airtable::RateLimiter.new(max_requests: 1000, window_seconds: 1.0)
+    AirtableClient::RateLimiter.instance = AirtableClient::RateLimiter.new(max_requests: 1000, window_seconds: 1.0)
   end
 
   after do
-    Airtable::RateLimiter.reset!
+    AirtableClient::RateLimiter.reset!
   end
 
   describe "create_batch" do
     it "should create records in a single request when <= 10" do
-      records = 3.times.map { |i| Airtable::Record.new(name: "Record #{i}") }
+      records = 3.times.map { |i| AirtableClient::Record.new(name: "Record #{i}") }
       stub_request(:post, @base_url)
         .to_return(
           body: { "records" => 3.times.map { |i| { "id" => "rec#{i}", "fields" => { "name" => "Record #{i}" } } } }.to_json,
@@ -23,7 +23,7 @@ describe "batch operations" do
           headers: { 'Content-Type' => 'application/json' }
         )
 
-      table = Airtable::Client.new(@client_key).table(@app_key, @sheet_name)
+      table = AirtableClient.new(@client_key).table(@app_key, @sheet_name)
       result = table.create_batch(records)
 
       assert result.all_succeeded?
@@ -33,7 +33,7 @@ describe "batch operations" do
     end
 
     it "should auto-chunk into groups of 10" do
-      records = 15.times.map { |i| Airtable::Record.new(name: "Record #{i}") }
+      records = 15.times.map { |i| AirtableClient::Record.new(name: "Record #{i}") }
       call_count = 0
       stub_request(:post, @base_url)
         .to_return do |request|
@@ -47,7 +47,7 @@ describe "batch operations" do
           }
         end
 
-      table = Airtable::Client.new(@client_key).table(@app_key, @sheet_name)
+      table = AirtableClient.new(@client_key).table(@app_key, @sheet_name)
       result = table.create_batch(records)
 
       assert_equal 2, call_count, "15 records should produce 2 requests (10 + 5)"
@@ -56,7 +56,7 @@ describe "batch operations" do
     end
 
     it "should handle partial failure across chunks" do
-      records = 15.times.map { |i| Airtable::Record.new(name: "Record #{i}") }
+      records = 15.times.map { |i| AirtableClient::Record.new(name: "Record #{i}") }
       call_count = 0
       stub_request(:post, @base_url)
         .to_return do |_request|
@@ -70,7 +70,7 @@ describe "batch operations" do
           end
         end
 
-      table = Airtable::Client.new(@client_key).table(@app_key, @sheet_name)
+      table = AirtableClient.new(@client_key).table(@app_key, @sheet_name)
       result = table.create_batch(records)
 
       refute result.all_succeeded?
@@ -80,21 +80,21 @@ describe "batch operations" do
     end
 
     it "should return empty result for empty input" do
-      table = Airtable::Client.new(@client_key).table(@app_key, @sheet_name)
+      table = AirtableClient.new(@client_key).table(@app_key, @sheet_name)
       result = table.create_batch([])
       assert result.all_succeeded?
       assert_empty result.successes
     end
 
     it "should return empty result for nil input" do
-      table = Airtable::Client.new(@client_key).table(@app_key, @sheet_name)
+      table = AirtableClient.new(@client_key).table(@app_key, @sheet_name)
       result = table.create_batch(nil)
       assert result.all_succeeded?
       assert_empty result.successes
     end
 
     it "should send correct POST body format" do
-      records = [Airtable::Record.new(name: "Alice", email: "alice@example.com")]
+      records = [AirtableClient::Record.new(name: "Alice", email: "alice@example.com")]
       request_body = nil
       stub_request(:post, @base_url)
         .to_return do |request|
@@ -103,7 +103,7 @@ describe "batch operations" do
             status: 200, headers: { 'Content-Type' => 'application/json' } }
         end
 
-      table = Airtable::Client.new(@client_key).table(@app_key, @sheet_name)
+      table = AirtableClient.new(@client_key).table(@app_key, @sheet_name)
       table.create_batch(records)
 
       assert request_body.key?("records"), "Body should contain 'records' key"
@@ -115,7 +115,7 @@ describe "batch operations" do
 
   describe "update_batch" do
     it "should update records with PATCH" do
-      records = 3.times.map { |i| Airtable::Record.new(name: "Updated #{i}", id: "rec#{i}") }
+      records = 3.times.map { |i| AirtableClient::Record.new(name: "Updated #{i}", id: "rec#{i}") }
       request_body = nil
       stub_request(:patch, @base_url)
         .to_return do |request|
@@ -124,7 +124,7 @@ describe "batch operations" do
             status: 200, headers: { 'Content-Type' => 'application/json' } }
         end
 
-      table = Airtable::Client.new(@client_key).table(@app_key, @sheet_name)
+      table = AirtableClient.new(@client_key).table(@app_key, @sheet_name)
       result = table.update_batch(records)
 
       assert result.all_succeeded?
@@ -134,7 +134,7 @@ describe "batch operations" do
     end
 
     it "should auto-chunk updates into groups of 10" do
-      records = 22.times.map { |i| Airtable::Record.new(name: "R#{i}", id: "rec#{i}") }
+      records = 22.times.map { |i| AirtableClient::Record.new(name: "R#{i}", id: "rec#{i}") }
       call_count = 0
       stub_request(:patch, @base_url)
         .to_return do |request|
@@ -145,7 +145,7 @@ describe "batch operations" do
             status: 200, headers: { 'Content-Type' => 'application/json' } }
         end
 
-      table = Airtable::Client.new(@client_key).table(@app_key, @sheet_name)
+      table = AirtableClient.new(@client_key).table(@app_key, @sheet_name)
       result = table.update_batch(records)
 
       assert_equal 3, call_count, "22 records should produce 3 requests (10 + 10 + 2)"
@@ -163,7 +163,7 @@ describe "batch operations" do
           headers: { 'Content-Type' => 'application/json' }
         )
 
-      table = Airtable::Client.new(@client_key).table(@app_key, @sheet_name)
+      table = AirtableClient.new(@client_key).table(@app_key, @sheet_name)
       result = table.destroy_batch(ids)
 
       assert result.all_succeeded?
@@ -181,7 +181,7 @@ describe "batch operations" do
             status: 200, headers: { 'Content-Type' => 'application/json' } }
         end
 
-      table = Airtable::Client.new(@client_key).table(@app_key, @sheet_name)
+      table = AirtableClient.new(@client_key).table(@app_key, @sheet_name)
       result = table.destroy_batch(ids)
 
       assert_equal 2, call_count, "12 IDs should produce 2 requests (10 + 2)"
@@ -197,7 +197,7 @@ describe "batch operations" do
           headers: { 'Content-Type' => 'application/json' }
         )
 
-      table = Airtable::Client.new(@client_key).table(@app_key, @sheet_name)
+      table = AirtableClient.new(@client_key).table(@app_key, @sheet_name)
       result = table.destroy_batch(ids)
 
       refute result.all_succeeded?
@@ -214,7 +214,7 @@ describe "batch operations" do
           headers: { 'Content-Type' => 'application/json' }
         )
 
-      table = Airtable::Client.new(@client_key).table(@app_key, @sheet_name)
+      table = AirtableClient.new(@client_key).table(@app_key, @sheet_name)
       result = table.destroy_batch(ids)
 
       assert result.all_succeeded?
@@ -223,7 +223,7 @@ describe "batch operations" do
 
   describe "upsert" do
     it "should send performUpsert in request body" do
-      records = [Airtable::Record.new(name: "Alice", email: "alice@example.com")]
+      records = [AirtableClient::Record.new(name: "Alice", email: "alice@example.com")]
       request_body = nil
       stub_request(:patch, @base_url)
         .to_return do |request|
@@ -232,7 +232,7 @@ describe "batch operations" do
             status: 200, headers: { 'Content-Type' => 'application/json' } }
         end
 
-      table = Airtable::Client.new(@client_key).table(@app_key, @sheet_name)
+      table = AirtableClient.new(@client_key).table(@app_key, @sheet_name)
       result = table.upsert(records, fields_to_merge_on: ["Email"])
 
       assert request_body.key?("performUpsert"), "Body should contain performUpsert"
@@ -243,8 +243,8 @@ describe "batch operations" do
 
     it "should track which records were created vs updated" do
       records = [
-        Airtable::Record.new(name: "Alice", email: "alice@example.com"),
-        Airtable::Record.new(name: "Bob", email: "bob@example.com")
+        AirtableClient::Record.new(name: "Alice", email: "alice@example.com"),
+        AirtableClient::Record.new(name: "Bob", email: "bob@example.com")
       ]
       stub_request(:patch, @base_url)
         .to_return(
@@ -259,7 +259,7 @@ describe "batch operations" do
           headers: { 'Content-Type' => 'application/json' }
         )
 
-      table = Airtable::Client.new(@client_key).table(@app_key, @sheet_name)
+      table = AirtableClient.new(@client_key).table(@app_key, @sheet_name)
       result = table.upsert(records, fields_to_merge_on: ["Email"])
 
       assert_equal 2, result.successes.length
@@ -267,7 +267,7 @@ describe "batch operations" do
     end
 
     it "should auto-chunk upserts into groups of 10" do
-      records = 15.times.map { |i| Airtable::Record.new(name: "R#{i}", email: "r#{i}@test.com") }
+      records = 15.times.map { |i| AirtableClient::Record.new(name: "R#{i}", email: "r#{i}@test.com") }
       call_count = 0
       stub_request(:patch, @base_url)
         .to_return do |request|
@@ -279,7 +279,7 @@ describe "batch operations" do
             status: 200, headers: { 'Content-Type' => 'application/json' } }
         end
 
-      table = Airtable::Client.new(@client_key).table(@app_key, @sheet_name)
+      table = AirtableClient.new(@client_key).table(@app_key, @sheet_name)
       result = table.upsert(records, fields_to_merge_on: ["Email"])
 
       assert_equal 2, call_count, "15 records should produce 2 requests"
@@ -287,7 +287,7 @@ describe "batch operations" do
     end
 
     it "should handle upsert partial failure" do
-      records = 15.times.map { |i| Airtable::Record.new(name: "R#{i}") }
+      records = 15.times.map { |i| AirtableClient::Record.new(name: "R#{i}") }
       call_count = 0
       stub_request(:patch, @base_url)
         .to_return do |_request|
@@ -301,7 +301,7 @@ describe "batch operations" do
           end
         end
 
-      table = Airtable::Client.new(@client_key).table(@app_key, @sheet_name)
+      table = AirtableClient.new(@client_key).table(@app_key, @sheet_name)
       result = table.upsert(records, fields_to_merge_on: ["Name"])
 
       refute result.all_succeeded?
@@ -310,7 +310,7 @@ describe "batch operations" do
     end
 
     it "should support multiple merge fields" do
-      records = [Airtable::Record.new(name: "Alice", email: "alice@test.com")]
+      records = [AirtableClient::Record.new(name: "Alice", email: "alice@test.com")]
       request_body = nil
       stub_request(:patch, @base_url)
         .to_return do |request|
@@ -319,7 +319,7 @@ describe "batch operations" do
             status: 200, headers: { 'Content-Type' => 'application/json' } }
         end
 
-      table = Airtable::Client.new(@client_key).table(@app_key, @sheet_name)
+      table = AirtableClient.new(@client_key).table(@app_key, @sheet_name)
       table.upsert(records, fields_to_merge_on: ["Email", "Company"])
 
       assert_equal ["Email", "Company"], request_body["performUpsert"]["fieldsToMergeOn"]
@@ -328,9 +328,9 @@ describe "batch operations" do
 
   describe "BatchResult" do
     it "should track successes and failures" do
-      result = Airtable::BatchResult.new
-      result.add_success(Airtable::Record.new(name: "Alice"))
-      result.add_failure(Airtable::Record.new(name: "Bob"), StandardError.new("fail"))
+      result = AirtableClient::BatchResult.new
+      result.add_success(AirtableClient::Record.new(name: "Alice"))
+      result.add_failure(AirtableClient::Record.new(name: "Bob"), StandardError.new("fail"))
 
       refute result.all_succeeded?
       assert_equal 1, result.successes.length
@@ -339,14 +339,14 @@ describe "batch operations" do
     end
 
     it "should report all_succeeded? when no failures" do
-      result = Airtable::BatchResult.new
-      result.add_success(Airtable::Record.new(name: "Alice"))
+      result = AirtableClient::BatchResult.new
+      result.add_success(AirtableClient::Record.new(name: "Alice"))
 
       assert result.all_succeeded?
     end
 
     it "should track created record IDs" do
-      result = Airtable::BatchResult.new
+      result = AirtableClient::BatchResult.new
       result.add_created_ids(["rec1", "rec2"])
       result.add_created_ids(["rec3"])
 
