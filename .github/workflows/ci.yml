@@ -33,4 +33,4 @@ jobs:
           ruby-version: '4.0'
           bundler-cache: true
       - name: Build gem
-        run: gem build airtable-rb.gemspec
+        run: gem build airtable-client.gemspec

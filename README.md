@@ -1,6 +1,6 @@
-# airtable-rb
+# airtable-client
 
-[![CI](https://github.com/Davidslv/airtable-rb/actions/workflows/ci.yml/badge.svg)](https://github.com/Davidslv/airtable-rb/actions/workflows/ci.yml)
+[![CI](https://github.com/Davidslv/airtable-client/actions/workflows/ci.yml/badge.svg)](https://github.com/Davidslv/airtable-client/actions/workflows/ci.yml)
 
 A resilient Ruby client for the [Airtable Web API](https://airtable.com/developers/web/api/introduction) with **zero runtime dependencies**.
 
@@ -30,10 +30,10 @@ Built on the Ruby standard library (`Net::HTTP`), with the operational behaviour
 
 ## Installation
 
-`airtable-rb` is not published to RubyGems yet. Install it from GitHub:
+`airtable-client` is not published to RubyGems yet. Install it from GitHub:
 
 ```ruby
-gem 'airtable-rb', git: 'https://github.com/Davidslv/airtable-rb'
+gem 'airtable-client', git: 'https://github.com/Davidslv/airtable-client'
 ```
 
 Requires Ruby 3.1+.
@@ -171,8 +171,8 @@ end
 
 Two weekly scheduled workflows guard against silent drift between this gem and the live API:
 
-- **Contract drift** re-extracts Airtable's published OpenAPI contract (`ruby tools/extract_api_contract.rb`) and compares it to the committed snapshot in `docs/api/.contract/`. Divergence opens an [`api-drift` issue](https://github.com/Davidslv/airtable-rb/issues?q=label%3Aapi-drift) containing the diff.
-- **Live smoke** (`bundle exec rake smoke`) runs a real record round-trip — create, find, update, batch, upsert, delete — against a dedicated throwaway base. Failure opens a [`smoke-failure` issue](https://github.com/Davidslv/airtable-rb/issues?q=label%3Asmoke-failure). It is credential-gated and never runs on pull requests.
+- **Contract drift** re-extracts Airtable's published OpenAPI contract (`ruby tools/extract_api_contract.rb`) and compares it to the committed snapshot in `docs/api/.contract/`. Divergence opens an [`api-drift` issue](https://github.com/Davidslv/airtable-client/issues?q=label%3Aapi-drift) containing the diff.
+- **Live smoke** (`bundle exec rake smoke`) runs a real record round-trip — create, find, update, batch, upsert, delete — against a dedicated throwaway base. Failure opens a [`smoke-failure` issue](https://github.com/Davidslv/airtable-client/issues?q=label%3Asmoke-failure). It is credential-gated and never runs on pull requests.
 
 Green silence on Monday mornings means the documented contract is unchanged and the gem still works against the real thing.
 

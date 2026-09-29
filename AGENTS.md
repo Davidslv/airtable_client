@@ -65,7 +65,7 @@ docs/
   getting-started.md       # newcomer guide
   architecture.md          # internals, rationale, thread-safety, known limits
   api/                     # extracted Airtable Web API reference (see hard rule 3)
-airtable-rb.gemspec
+airtable-client.gemspec
 llms.txt                   # curated doc index for LLM consumers
 ```
 

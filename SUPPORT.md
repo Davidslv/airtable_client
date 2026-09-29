@@ -7,7 +7,7 @@
 2. **docs/** — the [docs directory](docs/) contains more detailed
    documentation.
 3. **GitHub Issues** — if the documentation does not answer your question, open
-   an issue at <https://github.com/Davidslv/airtable-rb/issues>. Questions,
+   an issue at <https://github.com/Davidslv/airtable-client/issues>. Questions,
    bug reports, and feature requests are all welcome there.
 
 For security problems, do not open an issue — see [SECURITY.md](SECURITY.md)

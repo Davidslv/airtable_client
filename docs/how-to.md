@@ -4,7 +4,7 @@ Task-oriented recipes for things the [getting started guide](getting-started.md)
 doesn't cover. Each one is grounded in the gem's actual source and test suite.
 
 - [Using the gem in Rails and Sidekiq](#using-the-gem-in-rails-and-sidekiq)
-- [Testing your application against airtable-rb](#testing-your-application-against-airtable-rb)
+- [Testing your application against airtable-client](#testing-your-application-against-airtable-client)
 - [Paginating large tables](#paginating-large-tables)
 - [Handling partial batch failures](#handling-partial-batch-failures)
 
@@ -101,7 +101,7 @@ against one base will keep threads occupied mostly waiting — consider a
 dedicated low-concurrency queue for heavy Airtable work rather than letting
 it starve your default queue.
 
-## Testing your application against airtable-rb
+## Testing your application against airtable-client
 
 The gem's own suite tests through [WebMock](https://github.com/bblimke/webmock),
 and your application tests can use exactly the same patterns. The gem talks

@@ -61,7 +61,7 @@ representative at an online or offline event.
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
 reported to the community leaders responsible for enforcement by contacting
 the maintainer through GitHub ([@Davidslv](https://github.com/Davidslv)) or
-by opening a [private security advisory](https://github.com/Davidslv/airtable-rb/security/advisories/new)
+by opening a [private security advisory](https://github.com/Davidslv/airtable-client/security/advisories/new)
 for sensitive reports.
 All complaints will be reviewed and investigated promptly and fairly.
 

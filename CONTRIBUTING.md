@@ -1,4 +1,4 @@
-# Contributing to airtable-rb
+# Contributing to airtable-client
 
 Thanks for your interest in contributing. This document explains how to get set
 up, what is expected of changes, and how to propose larger work.
@@ -6,8 +6,8 @@ up, what is expected of changes, and how to propose larger work.
 ## Development setup
 
 ```sh
-git clone https://github.com/Davidslv/airtable-rb.git
-cd airtable-rb
+git clone https://github.com/Davidslv/airtable-client.git
+cd airtable-client
 bundle install
 bundle exec rake
 ```

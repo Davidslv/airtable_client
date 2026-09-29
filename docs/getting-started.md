@@ -6,10 +6,10 @@ doesn't work, that's a bug worth reporting.
 
 ## Install
 
-`airtable-rb` is not published to RubyGems yet. In a Gemfile:
+`airtable-client` is not published to RubyGems yet. In a Gemfile:
 
 ```ruby
-gem 'airtable-rb', git: 'https://github.com/Davidslv/airtable-rb'
+gem 'airtable-client', git: 'https://github.com/Davidslv/airtable-client'
 ```
 
 Remove the old `airtable` gem first if you have it. Both gems provide

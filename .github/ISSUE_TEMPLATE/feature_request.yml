@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an improvement or new capability for airtable-rb
+description: Suggest an improvement or new capability for airtable-client
 labels: ["enhancement"]
 body:
   - type: markdown

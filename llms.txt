@@ -1,8 +1,8 @@
-# airtable-rb
+# airtable-client
 
 > Zero-dependency Ruby client for the Airtable Web API: persistent Net::HTTP connections, client-side rate limiting (5 req/s per base), automatic 429/503 retries with backoff, airtable.js-style error classification, batch operations with auto-chunking, and upsert.
 
-Not yet on RubyGems; install with `gem 'airtable-rb', git: 'https://github.com/Davidslv/airtable-rb'`, then `require 'airtable'`. Authenticate with an Airtable personal access token via `Airtable::Client.new(token)`. Ruby >= 3.1, MIT licensed.
+Not yet on RubyGems; install with `gem 'airtable-client', git: 'https://github.com/Davidslv/airtable-client'`, then `require 'airtable'`. Authenticate with an Airtable personal access token via `Airtable::Client.new(token)`. Ruby >= 3.1, MIT licensed.
 
 ## Docs
 

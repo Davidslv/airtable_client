@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a problem with airtable-rb
+description: Report a problem with airtable-client
 labels: ["bug"]
 body:
   - type: textarea
@@ -27,8 +27,8 @@ body:
   - type: input
     id: gem-version
     attributes:
-      label: airtable-rb version
-      description: Output of `gem list airtable-rb` or the version in your Gemfile.lock.
+      label: airtable-client version
+      description: Output of `gem list airtable-client` or the version in your Gemfile.lock.
     validations:
       required: true
   - type: input

@@ -2,7 +2,7 @@
 
 ## Threat model
 
-airtable-rb is a client library for the Airtable REST API. The
+airtable-client is a client library for the Airtable REST API. The
 security-relevant facts about how it behaves:
 
 - The gem sends your Airtable personal access token as an
